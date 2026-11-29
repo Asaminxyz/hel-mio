@@ -13195,6 +13195,7 @@ window.HELMIO_TALENTS = [
 .pro-hero__lead{display:none!important}
 @media(max-width:600px){.hm-pc-br{display:none}}
 .hm-proof-sub{margin:8px 0 0;font-size:14px;line-height:1.8;color:var(--navy,#102f52)}
+.hm-to-packages{font-weight:700;color:var(--navy,#102f52);text-decoration:underline;text-underline-offset:3px}
 .hm-proof-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .hm-proof-badges li{padding:5px 12px;border:1px solid var(--gold,#b18a43);color:var(--navy,#102f52);font-size:13px;font-weight:700;letter-spacing:.03em;background:#fff}
 @media(max-width:600px){.hm-proof-line{font-size:14.5px}.hm-proof-badges li{font-size:12px}}
@@ -13334,7 +13335,16 @@ window.HELMIO_TALENTS = [
     lead.insertAdjacentHTML('beforebegin', '<div id="hm-hero-proof"><p class="hm-proof-line">取材し、構成し、自ら伝えてきた局アナ×展示会マーケターが、<br class="hm-pc-br">台本から本番まで1社で。</p><p class="hm-proof-sub">東京・大阪・名古屋・九州・四国・沖縄の出演者と、英語・中国語・韓国語・スペイン語のMCまで手配します。</p><ul class="hm-proof-badges"><li>局アナ11年・現役ナレーター</li><li>総裁選候補者のスピーチ指導</li><li>元マーケティング責任者</li><li>大阪・関西万博／Jリーグアウォーズ／TOYOTAほか</li></ul></div>');
 
   };
+  const updateCtaPrice = () => {
+    document.querySelectorAll('.service-card__price').forEach((el) => {
+      if (/200,000/.test(el.textContent)) el.innerHTML = '<span>料金</span><a class="hm-to-packages" href="#packages">企画パックで見る →</a>';
+    });
+    const btn = document.querySelector('.pro-hero a.button--primary');
+    if (btn) { btn.textContent = '無料で台本を診断してもらう'; btn.setAttribute('href', '#script-check'); }
+  };
   const apply = () => {
+    updateCtaPrice();
+    [400, 1200].forEach((t) => setTimeout(updateCtaPrice, t));
     updateHeroProof();
     syncTalents();
     updateNote();
@@ -13343,7 +13353,8 @@ window.HELMIO_TALENTS = [
     const service = document.getElementById('service');
     const flow = document.getElementById('flow');
     if (service) service.insertAdjacentHTML('afterend', packages);
-    if (flow) flow.insertAdjacentHTML('beforebegin', check);
+    const cases = document.getElementById('client-cases');
+    if (cases) cases.insertAdjacentHTML('afterend', check); else if (flow) flow.insertAdjacentHTML('beforebegin', check);
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(apply, 0), { once: true });
