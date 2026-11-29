@@ -13190,40 +13190,6 @@ window.HELMIO_TALENTS = [
 })();
 
 </script>
-
-<script id="helmio-exbition-hero-final">
-(() => {
-  'use strict';
-
-  const apply = () => {
-    const visual = document.querySelector('.pro-hero__visual');
-    const image = visual?.querySelector('img');
-
-    if (image) {
-      image.src = 'exbitionhero.png';
-      image.alt = '展示会でプレゼンテーションを行うプロフェッショナル';
-      image.removeAttribute('onerror');
-      image.style.objectFit = 'cover';
-      image.style.objectPosition = 'center center';
-    }
-
-    if (visual) {
-      visual.style.aspectRatio = '16 / 9';
-      visual.style.maxWidth = '560px';
-    }
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', apply, { once: true });
-  } else {
-    apply();
-  }
-
-  setTimeout(apply, 120);
-  setTimeout(apply, 350);
-})();
-</script>
-
 <style id="helmio-pricing-style">
 .hm-packages{background:#fff}
 .hm-plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
