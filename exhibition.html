@@ -13328,7 +13328,8 @@ window.HELMIO_TALENTS = [
     if (document.getElementById('hm-hero-proof')) return;
     const lead = document.querySelector('.pro-hero__lead');
     if (!lead) return;
-    lead.insertAdjacentHTML('beforebegin', '<div id="hm-hero-proof"><p class="hm-proof-line">取材し、構成し、自ら伝えてきた局アナ×展示会マーケターが、台本から本番まで。<br>台本を書ける事務所と、演者を持つ企画会社。その両方を、1社で。</p><ul class="hm-proof-badges"><li>局アナ11年・現役ナレーター</li><li>総裁選候補者のスピーチ指導</li><li>元スタートアップ マーケティング責任者</li><li>TOYOTA・大阪関西万博ほか</li><li>東京・大阪・名古屋・九州・四国・沖縄に出演者</li><li>英語・中国語・韓国語・スペイン語MC</li></ul></div>');
+    lead.insertAdjacentHTML('beforebegin', '<div id="hm-hero-proof"><p class="hm-proof-line">取材し、構成し、自ら伝えてきた局アナ×展示会マーケターが、<br>台本から本番まで1社で。</p><ul class="hm-proof-badges"><li>局アナ11年・現役ナレーター</li><li>総裁選候補者のスピーチ指導</li><li>元マーケティング責任者</li><li>TOYOTA・大阪関西万博ほか</li></ul></div>');
+    lead.textContent = '東京・大阪・名古屋・九州・四国・沖縄の出演者と、英語・中国語・韓国語・スペイン語のMCまで手配します。';
   };
   const apply = () => {
     updateHeroProof();
