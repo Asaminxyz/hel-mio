@@ -13192,6 +13192,8 @@ window.HELMIO_TALENTS = [
 </script>
 <style id="helmio-pricing-style">
 .hm-packages{background:#fff}
+.hm-case-link{display:inline-block;margin-top:6px;color:var(--navy,#102f52);font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid var(--gold,#b18a43)}
+.hm-case-link:hover{color:var(--gold,#b18a43)}
 .hm-plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .hm-plan{position:relative;display:flex;flex-direction:column;padding:28px 24px;border:1px solid var(--line,#e4e0d8);border-top:3px solid var(--navy,#102f52);background:#fff}
 .hm-plan--rec{border-top-color:var(--gold,#b18a43);box-shadow:0 18px 44px rgba(16,47,82,.08)}
@@ -13275,7 +13277,30 @@ window.HELMIO_TALENTS = [
     </ul>
   </div>
 </section>`;
+  const cases = [
+    {
+      title: '来場者との接点を、商談までつなげきれない',
+      body: '<p>商品説明の台本はあるのに、来場者の足が止まらない。資料を読み上げるだけのプレゼンになっている。</p><p>台本の段階から「伝えるプロ」に任せ、営業担当はその先の商談に集中したい。</p>',
+      link: '<a class="hm-case-link" href="#packages">料金パックを見る →</a>'
+    },
+    {
+      title: '出演・プレゼン領域を、安心して任せたい',
+      body: '<p>MC・ナレーターの選定だけでなく、台本の手直し、読み合わせ、リハーサル、本番対応までまとめて任せたい。当日渡しの原稿でも、話し手の側で整えてほしい。</p><p>既存の制作体制と御社名義はそのままに、「伝える領域」の品質を任せられるパートナーがほしい。</p>',
+      link: '<a class="hm-case-link" href="#casting-form">パートナー価格について相談する →</a>'
+    }
+  ];
+  const updateCases = () => {
+    document.querySelectorAll('#client-cases .client-case').forEach((card, i) => {
+      const c = cases[i];
+      if (!c) return;
+      const h = card.querySelector('h3');
+      const body = card.querySelector('.client-case__body');
+      if (h) h.textContent = c.title;
+      if (body) body.innerHTML = c.body + c.link;
+    });
+  };
   const apply = () => {
+    updateCases();
     if (document.getElementById('packages')) return;
     const service = document.getElementById('service');
     const flow = document.getElementById('flow');
