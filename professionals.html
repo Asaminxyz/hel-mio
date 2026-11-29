@@ -1351,5 +1351,32 @@ window.HELMIO_TALENTS = [
 })();
 </script>
 <script src="professionals-update.js"></script>
+<style>.hm-lang{color:var(--ink,#18314d);font-weight:700}</style>
+<script id="helmio-remove-retired-talent">
+(() => {
+  'use strict';
+  const retired = ['haruka-touma'];
+  const clean = () => {
+    if (Array.isArray(window.HELMIO_TALENTS)) {
+      for (let i = window.HELMIO_TALENTS.length - 1; i >= 0; i--) {
+        if (retired.includes(window.HELMIO_TALENTS[i]?.id)) window.HELMIO_TALENTS.splice(i, 1);
+      }
+    }
+    retired.forEach(id => document.querySelectorAll('[data-talent-id="' + id + '"]').forEach(el => el.remove()));
+    const note = document.querySelector('#professionals .talent-note');
+    if (note && !note.querySelector('.hm-lang')) note.innerHTML = '掲載者以外の候補者についても、案件条件に合わせてご提案します。<br><strong class="hm-lang">英語・中国語・韓国語・スペイン語などに堪能なMCも</strong>ご紹介できます。海外からの来場者が多い展示会・国際会議にも対応します。';
+  };
+  const start = () => {
+    clean();
+    const box = document.getElementById('talentCards');
+    if (box) new MutationObserver(clean).observe(box, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
 </body>
 </html>
