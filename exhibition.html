@@ -13200,6 +13200,12 @@ window.HELMIO_TALENTS = [
 .hm-proof-badges li{padding:5px 12px;border:1px solid var(--gold,#b18a43);color:var(--navy,#102f52);font-size:13px;font-weight:700;letter-spacing:.03em;background:#fff}
 @media(max-width:600px){.hm-proof-line{font-size:14.5px}.hm-proof-badges li{font-size:12px}}
 .hm-lang{color:var(--ink,#18314d);font-weight:700}
+.talent-note.hm-note-box{max-width:880px;margin:40px auto 0;padding:28px 32px;border:1px solid var(--gold,#b18a43);background:#fff;text-align:center;font-size:inherit}
+.hm-note-box p{margin:0}
+.hm-note-lead{font-size:16px!important;line-height:1.9;color:var(--ink,#18314d)}
+.hm-note-lang{margin-top:12px!important;font-size:20px!important;line-height:1.8;color:var(--ink,#18314d)}
+.hm-note-box .hm-lang{color:var(--navy,#102f52);font-weight:700;background:linear-gradient(transparent 62%,rgba(177,138,67,.28) 62%)}
+@media(max-width:600px){.talent-note.hm-note-box{padding:20px 18px;text-align:left}.hm-note-lead{font-size:14.5px}.hm-note-lang{font-size:16px}.hm-note-lang br{display:none}}
 .hm-case-link{display:inline-block;margin-top:6px;color:var(--navy,#102f52);font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid var(--gold,#b18a43)}
 .hm-case-link:hover{color:var(--gold,#b18a43)}
 .hm-plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -13210,6 +13216,21 @@ window.HELMIO_TALENTS = [
 .hm-plan__price{margin:10px 0 14px;color:var(--navy,#102f52);font-size:30px;font-weight:700;letter-spacing:.01em}
 .hm-plan__price small{font-size:14px;font-weight:500;color:var(--muted,#667)}
 .hm-plan__body{color:var(--text,#334353);font-size:14px;line-height:1.85}
+.hm-plan__goal{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line,#e4e0d8);color:var(--navy,#102f52);font-size:18px;font-weight:700;line-height:1.5}
+.hm-plan__list{margin:0 0 4px;padding:0;list-style:none;font-size:14px;line-height:1.7;color:var(--text,#334353)}
+.hm-plan__list li{position:relative;padding-left:18px;margin:4px 0}
+.hm-plan__list li::before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--gold,#b18a43);border-radius:50%}
+.hm-plan__list li span{font-weight:700;color:var(--ink,#18314d)}
+.hm-plan__for b{display:block;color:var(--gold,#b18a43);font-size:11.5px;letter-spacing:.08em;margin-bottom:2px}
+.hm-compare-wrap{margin-top:36px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hm-compare{width:100%;min-width:520px;border-collapse:collapse;background:#fff;font-size:14px}
+.hm-compare th,.hm-compare td{padding:11px 14px;border-bottom:1px solid var(--line,#e4e0d8);text-align:center}
+.hm-compare tbody th{text-align:left;font-weight:500;color:var(--text,#334353)}
+.hm-compare thead th{background:var(--navy,#102f52);color:#fff;font-weight:700}
+.hm-compare td{color:var(--navy,#102f52);font-size:15px}
+.hm-compare td.is-rec{background:rgba(177,138,67,.08)}
+.hm-compare thead th.is-rec{background:var(--gold,#b18a43)}
+@media(max-width:600px){.hm-compare{min-width:0;font-size:12.5px}.hm-compare th,.hm-compare td{padding:9px 6px}.hm-compare thead th{font-size:11px;letter-spacing:0;white-space:nowrap;padding:9px 4px}}
 .hm-plan__for{margin-top:auto;padding-top:14px;color:var(--muted,#667);font-size:12.5px;line-height:1.7;border-top:1px solid var(--line,#e4e0d8)}
 .hm-note{margin-top:26px;padding:18px 22px;background:#f6f3ed;color:var(--text,#334353);font-size:14px;line-height:1.9}
 .hm-note strong{color:var(--ink,#18314d)}
@@ -13235,35 +13256,52 @@ window.HELMIO_TALENTS = [
   <div class="container">
     <header class="section-head">
       <div><p class="section-label">PACKAGE</p><h2 id="packages-title">展示会プレゼン企画パック</h2></div>
-      <p>台本づくりから本番まで、必要な範囲でお選びいただけます。内容と会期に合わせてお見積りします（価格は税別の目安です）。</p>
+      <p>「何をしたいか」で選んでください。ライト→スタンダード→成果コミットの順に、できることが増えます（登壇者仕上げは、ご自身で話す方向けの別メニューです）。価格は税別の目安で、内容と会期に合わせてお見積りします。</p>
     </header>
     <div class="hm-plan-grid">
       <article class="hm-plan">
+        <p class="hm-plan__goal">まず台本を直したい</p>
         <p class="hm-plan__name">ライト</p>
         <p class="hm-plan__price">220,000<small>円〜</small></p>
-        <p class="hm-plan__body">台本作成（修正2回まで）と、ナレーター・MCの選定・手配（出演料は別途）。</p>
-        <p class="hm-plan__for">台本の質を上げたい、話し手をまとめて任せたい方に。</p>
+        <ul class="hm-plan__list"><li>台本作成（修正2回まで）</li><li>ナレーター・MCの選定と手配</li></ul>
+        <p class="hm-plan__for"><b>ゴール</b>本番で言いよどまない、耳で聞いて伝わる台本</p>
       </article>
       <article class="hm-plan hm-plan--rec">
         <span class="hm-plan__badge">おすすめ</span>
+        <p class="hm-plan__goal">プレゼン全体を仕上げたい</p>
         <p class="hm-plan__name">スタンダード</p>
         <p class="hm-plan__price">450,000<small>円〜</small></p>
-        <p class="hm-plan__body">ライトに加えて、事前ヒアリング、スライド監修、リハーサル。</p>
-        <p class="hm-plan__for">製品の強みを、来場者に伝わる順番で届けたい方に。</p>
+        <ul class="hm-plan__list"><li><span>ライトの内容すべて</span></li><li>事前ヒアリング</li><li>スライド監修</li><li>リハーサル</li></ul>
+        <p class="hm-plan__for"><b>ゴール</b>製品の強みが、来場者に伝わる順番で並んだプレゼン</p>
       </article>
       <article class="hm-plan">
+        <p class="hm-plan__goal">商談の数まで上げたい</p>
         <p class="hm-plan__name">成果コミット</p>
         <p class="hm-plan__price">850,000<small>円〜</small></p>
-        <p class="hm-plan__body">スタンダードに加えて、ブース動線の設計、当日の立会い、効果計測レポート。</p>
-        <p class="hm-plan__for">足止め数や商談化まで、結果で振り返りたい方に。</p>
+        <ul class="hm-plan__list"><li><span>スタンダードの内容すべて</span></li><li>ブース動線の設計</li><li>当日の立会い</li><li>効果計測レポート</li></ul>
+        <p class="hm-plan__for"><b>ゴール</b>足を止めた人数と商談化を、数字で振り返れる</p>
       </article>
       <article class="hm-plan">
+        <p class="hm-plan__goal">自社の社長・社員が話す</p>
         <p class="hm-plan__name">登壇者仕上げ</p>
         <p class="hm-plan__price">350,000<small>円〜</small></p>
-        <p class="hm-plan__body">登壇レッスン2回、リハーサル1回、台本修正2回。</p>
-        <p class="hm-plan__for">社長や社員の方が、ご自身で話す場合に。</p>
+        <ul class="hm-plan__list"><li>登壇レッスン2回</li><li>リハーサル1回</li><li>台本修正2回</li></ul>
+        <p class="hm-plan__for"><b>ゴール</b>話し手ご本人が、自信を持って本番に立てる</p>
       </article>
     </div>
+    <div class="hm-compare-wrap"><table class="hm-compare">
+      <thead><tr><th>含まれる内容</th><th>ライト</th><th class="is-rec">スタンダード</th><th>成果コミット</th></tr></thead>
+      <tbody>
+        <tr><th>台本作成（修正2回）</th><td>●</td><td class="is-rec">●</td><td>●</td></tr>
+        <tr><th>ナレーター・MCの選定と手配</th><td>●</td><td class="is-rec">●</td><td>●</td></tr>
+        <tr><th>事前ヒアリング</th><td>—</td><td class="is-rec">●</td><td>●</td></tr>
+        <tr><th>スライド監修</th><td>—</td><td class="is-rec">●</td><td>●</td></tr>
+        <tr><th>リハーサル</th><td>—</td><td class="is-rec">●</td><td>●</td></tr>
+        <tr><th>ブース動線の設計</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
+        <tr><th>当日の立会い</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
+        <tr><th>効果計測レポート</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
+      </tbody>
+    </table></div>
     <p class="hm-note"><strong>ナレーター・MCの出演料</strong>　1名1日 80,000円〜（各プランとは別にいただきます）。会期と人数に合わせて手配します。<br><strong>制作会社・代理店の皆さまへ</strong>　パートナー価格をご用意しています。お気軽にお問い合わせください。</p>
   </div>
 </section>`;
@@ -13326,7 +13364,7 @@ window.HELMIO_TALENTS = [
   };
   const updateNote = () => {
     const note = document.querySelector('#professionals .talent-note');
-    if (note && !note.querySelector('.hm-lang')) note.innerHTML = '掲載者以外の候補者についても、案件条件に合わせてご提案します。<br><strong class="hm-lang">英語・中国語・韓国語・スペイン語などに堪能なMCも</strong>ご紹介できます。海外からの来場者が多い展示会・国際会議にも対応します。';
+    if (note && !note.querySelector('.hm-lang')) { note.classList.add('hm-note-box'); note.innerHTML = '<p class="hm-note-lead">掲載者以外にも、東京・大阪・名古屋・九州・四国・沖縄の候補者から、案件に合う人をご提案します。</p><p class="hm-note-lang"><strong class="hm-lang">英語・中国語・韓国語・スペイン語</strong>に堪能なMCも手配できます。<br>海外からの来場者が多い展示会・国際会議にも対応します。</p>'; }
   };
   const updateHeroProof = () => {
     if (document.getElementById('hm-hero-proof')) return;
