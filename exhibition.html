@@ -13189,6 +13189,11 @@ window.HELMIO_TALENTS = [
 </script>
 <style id="helmio-pricing-style">
 .hm-packages{background:#fff}
+#hm-hero-proof{margin-top:22px}
+.hm-proof-line{color:var(--ink,#18314d);font-size:16px;font-weight:700;line-height:1.85}
+.hm-proof-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.hm-proof-badges li{padding:5px 12px;border:1px solid var(--gold,#b18a43);color:var(--navy,#102f52);font-size:13px;font-weight:700;letter-spacing:.03em;background:#fff}
+@media(max-width:600px){.hm-proof-line{font-size:14.5px}.hm-proof-badges li{font-size:12px}}
 .hm-lang{color:var(--ink,#18314d);font-weight:700}
 .hm-case-link{display:inline-block;margin-top:6px;color:var(--navy,#102f52);font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid var(--gold,#b18a43)}
 .hm-case-link:hover{color:var(--gold,#b18a43)}
@@ -13318,7 +13323,14 @@ window.HELMIO_TALENTS = [
     const note = document.querySelector('#professionals .talent-note');
     if (note && !note.querySelector('.hm-lang')) note.innerHTML = '掲載者以外の候補者についても、案件条件に合わせてご提案します。<br><strong class="hm-lang">中国語・韓国語・スペイン語などに堪能なMCも</strong>ご紹介できます。海外からの来場者が多い展示会・国際会議にも対応します。';
   };
+  const updateHeroProof = () => {
+    if (document.getElementById('hm-hero-proof')) return;
+    const lead = document.querySelector('.pro-hero__lead');
+    if (!lead) return;
+    lead.insertAdjacentHTML('beforebegin', '<div id="hm-hero-proof"><p class="hm-proof-line">現役アナウンサー×マーケターが、台本から本番まで。<br>台本を書ける事務所と、演者を持つ企画会社。その両方を、1社で。</p><ul class="hm-proof-badges"><li>局アナウンサー歴11年</li><li>元スタートアップ マーケティング責任者</li><li>TOYOTA・大阪関西万博ほか</li></ul></div>');
+  };
   const apply = () => {
+    updateHeroProof();
     syncTalents();
     updateNote();
     updateCases();
