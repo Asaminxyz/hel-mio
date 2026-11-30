@@ -13259,6 +13259,20 @@ window.HELMIO_TALENTS = [
 .hm-check__list b{color:var(--gold-soft,#d8c18f);font-weight:700}
 .hm-check__btn{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:16px 30px;background:var(--gold,#b18a43);color:#fff;font-weight:700;text-decoration:none;letter-spacing:.04em}
 .hm-check__btn:hover{opacity:.9}
+.hm-check__btn{border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.hm-check__small a{color:#fff}
+.hm-check-form{margin-top:40px;padding:32px;background:#fff;color:var(--ink,#18314d);display:grid;gap:16px}
+.hm-check-form[hidden]{display:none}
+.hm-check-form__grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hm-check-form label{display:block;font-size:14px;font-weight:700}
+.hm-check-form input,.hm-check-form textarea{display:block;margin-top:6px;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line,#d8d3c8);font:inherit;font-weight:400;font-size:15px;color:var(--ink,#18314d);background:#fff}
+.hm-check-form .req,.hm-check-form .opt{margin-left:8px;font-size:11px;font-weight:700;padding:1px 6px;vertical-align:1px}
+.hm-check-form .req{background:#b8432f;color:#fff}.hm-check-form .opt{background:#eee;color:#666}
+.hm-check-form__note{margin:0;font-size:13px;color:var(--muted,#667)}
+.hm-check-form .hm-check__btn{justify-self:start;margin-top:4px}
+.hm-check-form__status{margin:0;font-size:14px;font-weight:700}
+.hm-check-form__status.is-ok{color:#1f6b3a}.hm-check-form__status.is-err{color:#b8432f}
+@media(max-width:700px){.hm-check-form{padding:20px}.hm-check-form__grid{grid-template-columns:1fr}.hm-check-form .hm-check__btn{justify-self:stretch;justify-content:center}}
 .hm-check__small{margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.7)}
 @media(max-width:1050px){.hm-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-check__inner{grid-template-columns:1fr;gap:32px}}
 @media(max-width:600px){.hm-plan-grid{grid-template-columns:1fr}.hm-check__list li{grid-template-columns:1fr;gap:2px}}
@@ -13325,8 +13339,8 @@ window.HELMIO_TALENTS = [
       <p class="section-label">FREE SCRIPT CHECK</p>
       <h2 id="script-check-title">その台本、<br>当日渡しになっていませんか？</h2>
       <p class="hm-check__lead">次の展示会の台本、または前回使った台本を1本お送りください。<br>話し手の目線で「耳で聞くと伝わらない箇所」と「その直し方」を、具体的にお返しします。</p>
-      <a class="hm-check__btn" href="mailto:info@hel-mio.com?subject=%E7%84%A1%E6%96%99%E3%81%AE%E5%8F%B0%E6%9C%AC%E8%A8%BA%E6%96%AD%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF">台本診断を申し込む（無料）</a>
-      <p class="hm-check__small">台本を添付して、メールでお送りください。</p>
+      <button type="button" class="hm-check__btn" id="hmCheckOpen" aria-expanded="false" aria-controls="hmCheckForm">台本診断を申し込む（無料）</button>
+      <p class="hm-check__small">入力は4項目、1分で終わります。</p>
     </div>
     <ul class="hm-check__list">
       <li><b>費用</b><span>無料（月4社まで）</span></li>
@@ -13334,6 +13348,21 @@ window.HELMIO_TALENTS = [
       <li><b>お返しするもの</b><span>A4で1枚の診断メモ（直すべき3点と書き換え例）</span></li>
       <li><b>診断する人</b><span>局アナウンサー出身のメンバーが拝見します</span></li>
     </ul>
+  </div>
+  <div class="container">
+    <form class="hm-check-form" id="hmCheckForm" action="https://formspree.io/f/mykrvjbq" method="post">
+      <input type="hidden" name="_subject" value="【HELMIO】無料の台本診断の申し込み">
+      <input type="hidden" name="お問い合わせ種別" value="無料の台本診断">
+      <div class="hm-check-form__grid">
+        <label>会社名<span class="req">必須</span><input name="会社名" required autocomplete="organization"></label>
+        <label>お名前<span class="req">必須</span><input name="お名前" required autocomplete="name"></label>
+      </div>
+      <label>メールアドレス<span class="req">必須</span><input type="email" name="email" required autocomplete="email" inputmode="email"></label>
+      <label>台本（共有リンク または 本文の貼り付け）<span class="opt">任意</span><textarea name="台本" rows="4" placeholder="GoogleドライブなどのURLか、台本の本文をそのまま貼り付けてください"></textarea></label>
+      <p class="hm-check-form__note">台本のファイルは、後ほどこちらからお送りするメールへの返信で添付していただいても大丈夫です。</p>
+      <button type="submit" class="hm-check__btn">この内容で申し込む</button>
+      <p class="hm-check-form__status" id="hmCheckStatus" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>`;
   const cases = [
@@ -13393,6 +13422,36 @@ window.HELMIO_TALENTS = [
     const btn = document.querySelector('.pro-hero a.button--primary');
     if (btn) { btn.textContent = '無料で台本を診断してもらう'; btn.setAttribute('href', '#script-check'); }
   };
+  document.addEventListener('click', (e) => {
+    const open = e.target.closest('#hmCheckOpen');
+    if (!open) return;
+    const f = document.getElementById('hmCheckForm');
+    if (!f) return;
+    f.hidden = false; open.setAttribute('aria-expanded', 'true');
+    f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => f.querySelector('input:not([type=hidden])')?.focus({ preventScroll: true }), 400);
+  });
+  document.addEventListener('submit', async (e) => {
+    const f = e.target;
+    if (!f || f.id !== 'hmCheckForm') return;
+    e.preventDefault();
+    const st = document.getElementById('hmCheckStatus');
+    const btn = f.querySelector('button[type=submit]');
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    btn.disabled = true; btn.textContent = '送信中です…'; st.className = 'hm-check-form__status'; st.textContent = '';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error('ng');
+      f.reset();
+      st.className = 'hm-check-form__status is-ok';
+      st.textContent = 'お申し込みを受け付けました。ご入力のメールアドレスへ、担当者よりご連絡します。';
+    } catch (err) {
+      st.className = 'hm-check-form__status is-err';
+      st.textContent = '送信できませんでした。お手数ですが info@hel-mio.com へ直接お送りください。';
+    } finally {
+      btn.disabled = false; btn.textContent = 'この内容で申し込む';
+    }
+  });
   const apply = () => {
     updateCtaPrice();
     [400, 1200].forEach((t) => setTimeout(updateCtaPrice, t));
