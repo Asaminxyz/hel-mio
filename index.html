@@ -69,11 +69,23 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .svc-grid--main{grid-template-columns:repeat(2,minmax(0,1fr))}
 .more{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .more__title{color:var(--ink);font-size:14px;font-weight:700;margin-bottom:10px}
-.more__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;list-style:none}
+.more__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;list-style:none}
 .more__list a{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
 .more__list a:hover strong{color:var(--gold)}
 .more__list strong{color:var(--navy);font-size:15px}.more__list strong::after{content:" →";color:var(--gold)}
 .more__list span{color:var(--muted);font-size:13px}
+.one{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;padding:36px;border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:var(--shadow)}
+.one h3{margin-top:6px;color:var(--ink);font-family:"Noto Serif JP",serif;font-size:clamp(22px,2.2vw,28px);font-weight:600;line-height:1.5}
+.one p{margin-top:14px;font-size:14.5px;line-height:1.95}
+.one__points{margin-top:20px;list-style:none;border-top:1px solid var(--line)}
+.one__points li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--navy)}
+.one__points strong{font-family:"Noto Serif JP",serif;font-size:18px}
+.scenes{display:grid;gap:12px;align-content:center}
+.scene{display:block;padding:20px 22px;border:1px solid var(--line);background:#fff;transition:.2s}
+.scene:hover{border-color:var(--gold)}
+.scene strong{display:block;color:var(--navy);font-size:16px}a.scene strong::after{content:" →";color:var(--gold)}.scene--static{border-left:3px solid var(--gold-soft)}
+.scene span{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.7}
+.one--second{margin-top:28px}.one__media{overflow:hidden;background:#e8e2d7}.one__media img{width:100%;height:100%;min-height:300px;object-fit:cover}.one__cta{margin-top:22px}
 /* why */
 .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .why{padding:30px 28px;background:#fff;border:1px solid var(--line)}
@@ -136,7 +148,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
   .other a{margin-left:0}
 }
 @media (max-width:520px){
-  .svc-grid,.svc-grid--main,.more__list{grid-template-columns:1fr}
+  .svc-grid,.svc-grid--main,.more__list,.one{grid-template-columns:1fr}.one{padding:24px 18px}.scene{padding:16px 18px}
   .hero h1{font-size:23px}.hero__lead{font-size:14.5px}
   .badges li{font-size:12px}
   .works{grid-template-columns:1fr}
@@ -153,9 +165,9 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
   </a>
   <button class="menu-button" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
   <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
-    <a href="exhibition.html">展示会プレゼン</a>
-    <a href="professionals.html">司会・キャスティング</a>
+    <a href="#business">サービス</a>
     <a href="#works">実績</a>
+    <a href="#talent">話し手</a>
     <a href="company.html">会社概要</a>
     <a class="nav-contact" href="contact.html">ご相談・お見積り</a>
   </nav>
@@ -171,7 +183,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
           <span><em>企業の「伝える」</em>を</span>
           <span>引き受ける会社です。</span>
         </h1>
-        <p class="hero__lead">HELMIOは、局アナ出身のアナウンサーと展示会マーケターのチームです。展示会のプレゼンと、式典・発表会の司会を、台本づくりから本番の話し手まで1社でお引き受けします。</p>
+        <p class="hero__lead">HELMIOは、局アナ出身のアナウンサーとマーケターのチームです。展示会・式典・発表会には、台本と話し手をまとめて。採用には、学生に届く採用広報を。企業の「伝える」を、話すプロが引き受けます。</p>
         <ul class="badges">
           <li>局アナ出身・アナウンサー歴11年</li>
           <li>総裁選候補者のスピーチ指導</li>
@@ -190,36 +202,39 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
   <section class="section" id="business" aria-labelledby="business-title">
     <div class="container">
       <div class="head">
-        <div><p class="label">Business</p><h2 class="h2" id="business-title">主な事業</h2></div>
-        <p>展示会のプレゼンと、式典・発表会の司会。どちらも局アナ出身の話すプロが、台本から本番までお引き受けします。価格は税別の目安です。</p>
+        <div><p class="label">Business</p><h2 class="h2" id="business-title">サービス</h2></div>
+        <p>話し手と台本のご用意、そして採用広報。どちらも、話すプロが取材と言葉づくりから関わります。</p>
       </div>
-      <div class="svc-grid svc-grid--main">
-        <a class="svc" href="exhibition.html">
-          <div class="svc__media"><img src="assets/top/exhibition.jpg" alt="展示会ブースでプレゼンするナレーター" loading="lazy"></div>
-          <div class="svc__body">
-            <span class="svc__ask">展示会で、商談を増やしたい</span>
-            <h3>展示会プレゼン</h3>
-            <p>通路の3秒で足を止める一言から、商談につなげるトークまで。台本と話し手をまとめてお届けします。</p>
-            <div class="svc__price"><strong>35万円</strong>〜<small>ナレーター・MC 1名1日分の出演料込み</small></div>
-            <span class="svc__more">展示会プレゼンを見る</span>
-          </div>
-        </a>
-        <a class="svc" href="professionals.html">
-          <div class="svc__media"><img src="assets/top/mc.jpg" alt="社員総会の会場" loading="lazy"></div>
-          <div class="svc__body">
-            <span class="svc__ask">式典・発表会の司会を頼みたい</span>
-            <h3>司会・キャスティング</h3>
-            <p>NHK・民放出身のアナウンサーが、式典・発表会・カンファレンスの司会を進行台本から担当します。</p>
-            <div class="svc__price"><strong>10万円</strong>〜<small>1名1日。拘束時間に合わせてお見積り</small></div>
-            <span class="svc__more">キャスティングを見る</span>
-          </div>
-        </a>
+      <div class="one">
+        <div class="one__copy">
+          <span class="svc__ask">展示会・式典・発表会・映像</span>
+          <h3>話し手を、台本ごとお届けします</h3>
+          <p>局アナ出身のアナウンサー・ナレーター・MCを手配し、話す本人が台本づくりから関わります。当日渡しの原稿も、話し手の側で聞き手に届く形に整えます。英語・中国語・韓国語・スペイン語のMCにも対応します。</p>
+          <a class="button button--primary one__cta" href="contact.html">話し手・台本について相談する</a>
+        </div>
+        <div class="scenes">
+          <a class="scene" href="exhibition.html"><div><strong>展示会</strong><span>ブースのプレゼン・ナレーター。台本と商談までの流れも</span></div></a>
+          <a class="scene" href="professionals.html"><div><strong>式典・発表会・カンファレンス</strong><span>入社式・表彰式・新製品発表会などの司会</span></div></a>
+          <a class="scene" href="professionals.html#professionals"><div><strong>映像・ナレーション</strong><span>企業VP・商品紹介動画・WEB広告の出演と声</span></div></a>
+        </div>
+      </div>
+      <div class="one one--second">
+        <div class="one__copy">
+          <span class="svc__ask">採用広報</span>
+          <h3>知らなかった会社を、<br>働いてみたい会社へ。</h3>
+          <p>学生が「この会社、気になる」と思う採用広報を、一緒につくります。学生の視点と、プロの企画・編集・発信で、企業の魅力を学生に届く言葉と形にします。</p>
+          <a class="button button--primary one__cta" href="contact.html?category=recruiting">採用広報について相談する</a>
+        </div>
+        <div class="scenes">
+          <div class="scene scene--static"><div><strong>学生目線の取材</strong><span>学生が知りたいことを、学生の視点で聞き、会社の魅力を引き出します。</span></div></div>
+          <div class="scene scene--static"><div><strong>プロの企画・編集・発信</strong><span>プロが企画・編集し、学生に届く採用コンテンツに仕上げます。</span></div></div>
+          <div class="scene scene--static"><div><strong>学生ネットワーク保有</strong><span>独自のネットワークで、届けたい学生に直接リーチします。</span></div></div>
+        </div>
       </div>
       <div class="more">
         <p class="more__title">そのほかの事業</p>
         <ul class="more__list">
-          <li><a href="senzokunews.html"><strong>広報PR「専属ニュース室」</strong><span>報道経験者が取材し、メディアが取り上げるニュースへ。月額40万円〜</span></a></li>
-          <li><a href="contact.html?category=recruiting"><strong>採用広報支援</strong><span>学生目線の取材とプロの編集で、学生に届く採用コンテンツを。</span></a></li>
+          <li><a href="senzokunews.html"><strong>広報PR「専属ニュース室」</strong><span>報道経験者が取材し、メディアが取り上げるニュースへ。</span></a></li>
           <li><a href="contact.html?category=speech"><strong>研修・スピーチ指導</strong><span>社長や社員の登壇・プレゼンを、本番で伝わる話し方に。</span></a></li>
           <li><a href="mailto:info@hel-mio.com?subject=%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"><strong>AI時代の「伝える力」スクール</strong><span>小学生向けオンライン。青山学院大学 益川弘如教授監修。</span></a></li>
         </ul>
@@ -267,7 +282,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
         <p>NHK・民放出身のアナウンサーを中心に、案件の内容・会場・ご予算に合う話し手をご提案します。</p>
       </div>
       <div class="talents">
-        <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-S__27566083.jpg" alt="新島 麻生" loading="lazy"></div><strong>新島 麻生</strong><small>スポーツとビジネスに強いアナウンサー</small></a>
+        <a class="talent" href="professionals.html#professionals"><div class="talent__img"></div><strong>新島 麻生</strong><small>スポーツとビジネスに強いアナウンサー</small></a>
         <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-S__27557921.jpg" alt="村上 史" loading="lazy"></div><strong>村上 史</strong><small>ラジオアナ→NHK</small></a>
         <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-yurie-imai-main.jpg" alt="今井 友理恵" loading="lazy"></div><strong>今井 友理恵</strong><small>報道×イベントの安定進行</small></a>
         <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-maiko-tojo-main.jpg" alt="東條 麻依子" loading="lazy"></div><strong>東條 麻依子</strong><small>経済番組MC6年</small></a>
