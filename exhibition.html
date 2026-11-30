@@ -13473,9 +13473,28 @@ window.HELMIO_TALENTS = [
       btn.disabled = false; btn.textContent = 'この内容で申し込む';
     }
   });
+  const FEATURES = [
+    ['全国6エリア・4言語から、案件に合うプロを',
+     '東京・大阪・名古屋・九州・四国・沖縄に、局アナ出身のナレーター・MCがいます。英語・中国語・韓国語・スペイン語のMCも手配でき、海外からの来場者にも対応します。'],
+    ['総裁選候補者を指導した話し手が、プレゼンを仕上げる',
+     '大手企業の研修講師も務めるアナウンサーが、台本とスライドの監修から、読み合わせ・リハーサルまで担当します。社長や社員の方がご自身で話す場合も仕上げます。'],
+    ['アナウンサー × マーケターで、商談までの導線を設計',
+     '出展側で展示会を担当してきたマーケターが、足を止める一言から名刺交換・商談までの流れを設計します。局アナの取材力で、製品の強みを来場者の言葉に置き換えます。'],
+    ['御社の体制のまま、足りないところだけ',
+     '制作会社・代理店さまの名義のまま、キャスティング・台本・リハーサルなど必要な部分だけをお手伝いします。若手MC＋局アナ監修など、予算に合わせた組み方もできます。']
+  ];
+  const updateFeatures = () => {
+    document.querySelectorAll('#features .feature-item').forEach((it, i) => {
+      const f = FEATURES[i]; if (!f) return;
+      const h = it.querySelector('h3'), d = it.querySelector('.feature-item__content p');
+      if (h && h.textContent !== f[0]) h.textContent = f[0];
+      if (d && d.textContent !== f[1]) d.textContent = f[1];
+    });
+  };
   const apply = () => {
     updateCtaPrice();
-    [400, 1200].forEach((t) => setTimeout(updateCtaPrice, t));
+    updateFeatures();
+    [400, 1200].forEach((t) => { setTimeout(updateCtaPrice, t); setTimeout(updateFeatures, t); });
     updateHeroProof();
     syncTalents();
     updateNote();
