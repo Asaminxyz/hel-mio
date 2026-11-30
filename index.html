@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>株式会社HELMIO｜展示会プレゼン・司会キャスティング・広報PR</title>
+<title>株式会社HELMIO｜話すプロが、企業の「伝える」を引き受ける会社</title>
 <meta name="description" content="展示会のプレゼン、司会・アナウンサーのキャスティング、広報PR、採用広報、子ども向けスクール。企業が「話す場面」を、局アナ出身のアナウンサーと展示会マーケターのチームが台本から本番まで仕上げます。">
 <link rel="canonical" href="https://hel-mio.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HELMIO">
-<meta property="og:title" content="株式会社HELMIO｜展示会プレゼン・司会キャスティング・広報PR">
+<meta property="og:title" content="株式会社HELMIO｜話すプロが、企業の「伝える」を引き受ける会社">
 <meta property="og:description" content="企業が「話す場面」を、局アナ出身のアナウンサーと展示会マーケターのチームが台本から本番まで仕上げます。">
 <meta property="og:url" content="https://hel-mio.com/">
 <meta property="og:image" content="https://hel-mio.com/assets/top/hero.jpg">
@@ -66,10 +66,14 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .other{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;padding:20px 24px;background:var(--cream);border-left:3px solid var(--gold);font-size:14px}
 .other strong{color:var(--ink)}.other a{margin-left:auto;color:var(--navy);font-weight:700;border-bottom:1px solid var(--gold)}
 
-.biz{margin-top:56px}.biz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.biz-card{display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden;background:#fff;border:1px solid var(--line);transition:.2s}.biz-card:hover{border-color:var(--gold)}
-.biz-card__media{background:#e8e2d7}.biz-card__media img{width:100%;height:100%;object-fit:cover}
-.biz-card__body{padding:22px 24px}.biz-card h3{margin-top:4px;color:var(--ink);font-family:"Noto Serif JP",serif;font-size:19px;font-weight:600;line-height:1.5}.biz-card p{margin-top:8px;font-size:13.5px;line-height:1.85}
+.svc-grid--main{grid-template-columns:repeat(2,minmax(0,1fr))}
+.more{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.more__title{color:var(--ink);font-size:14px;font-weight:700;margin-bottom:10px}
+.more__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;list-style:none}
+.more__list a{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
+.more__list a:hover strong{color:var(--gold)}
+.more__list strong{color:var(--navy);font-size:15px}.more__list strong::after{content:" →";color:var(--gold)}
+.more__list span{color:var(--muted);font-size:13px}
 /* why */
 .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .why{padding:30px 28px;background:#fff;border:1px solid var(--line)}
@@ -125,14 +129,14 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
   .section{padding:72px 0}
   .hero{padding:32px 0 48px}.hero__inner{grid-template-columns:1fr;gap:28px}.hero__visual{justify-self:stretch;max-width:none;aspect-ratio:16/10}
   .head{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
-  .svc-grid,.why-grid,.biz-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.why-grid{grid-template-columns:1fr}
   .works{grid-template-columns:repeat(2,minmax(0,1fr))}
   .talents{grid-template-columns:repeat(3,minmax(0,1fr))}
   .flow{grid-template-columns:1fr 1fr}
   .other a{margin-left:0}
 }
 @media (max-width:520px){
-  .biz-card{grid-template-columns:1fr}.biz-card__media{aspect-ratio:16/9}
+  .svc-grid,.svc-grid--main,.more__list{grid-template-columns:1fr}
   .hero h1{font-size:23px}.hero__lead{font-size:14.5px}
   .badges li{font-size:12px}
   .works{grid-template-columns:1fr}
@@ -150,9 +154,8 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
   <button class="menu-button" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
   <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
     <a href="exhibition.html">展示会プレゼン</a>
-    <a href="professionals.html">キャスティング</a>
-    <a href="senzokunews.html">広報PR</a>
-    <a href="#business">採用広報・スクール</a>
+    <a href="professionals.html">司会・キャスティング</a>
+    <a href="#works">実績</a>
     <a href="company.html">会社概要</a>
     <a class="nav-contact" href="contact.html">ご相談・お見積り</a>
   </nav>
@@ -162,13 +165,13 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
       <div>
-        <p class="label">Presentation &amp; MC Professionals</p>
+        <p class="label">The Communication Company</p>
         <h1 id="hero-title">
-          <span><em>展示会、式典、発表会。</em></span>
-          <span>企業が「話す場面」を、</span>
-          <span>台本から本番まで仕上げます。</span>
+          <span>話すプロが、</span>
+          <span><em>企業の「伝える」</em>を</span>
+          <span>引き受ける会社です。</span>
         </h1>
-        <p class="hero__lead">HELMIOは、局アナ出身のアナウンサーと展示会マーケターのチームです。台本を書き、話し手を手配し、本番まで1社でお引き受けします。</p>
+        <p class="hero__lead">HELMIOは、局アナ出身のアナウンサーと展示会マーケターのチームです。展示会のプレゼンと、式典・発表会の司会を、台本づくりから本番の話し手まで1社でお引き受けします。</p>
         <ul class="badges">
           <li>局アナ出身・アナウンサー歴11年</li>
           <li>総裁選候補者のスピーチ指導</li>
@@ -176,7 +179,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
           <li>大阪・関西万博／Jリーグアウォーズ／TOYOTAほか</li>
         </ul>
         <div class="buttons">
-          <a class="button button--primary" href="#service">ご依頼内容から選ぶ</a>
+          <a class="button button--primary" href="#business">サービスを見る</a>
           <a class="button button--secondary" href="contact.html">ご相談・お見積り</a>
         </div>
       </div>
@@ -184,19 +187,19 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
     </div>
   </section>
 
-  <section class="section" id="service" aria-labelledby="service-title">
+  <section class="section" id="business" aria-labelledby="business-title">
     <div class="container">
       <div class="head">
-        <div><p class="label">Service</p><h2 class="h2" id="service-title">ご依頼の内容から<br>お選びください</h2></div>
-        <p>どの事業も、局アナ出身の話すプロが「伝える」ところから関わります。価格は税別の目安で、内容と日程に合わせてお見積りします。</p>
+        <div><p class="label">Business</p><h2 class="h2" id="business-title">主な事業</h2></div>
+        <p>展示会のプレゼンと、式典・発表会の司会。どちらも局アナ出身の話すプロが、台本から本番までお引き受けします。価格は税別の目安です。</p>
       </div>
-      <div class="svc-grid">
+      <div class="svc-grid svc-grid--main">
         <a class="svc" href="exhibition.html">
           <div class="svc__media"><img src="assets/top/exhibition.jpg" alt="展示会ブースでプレゼンするナレーター" loading="lazy"></div>
           <div class="svc__body">
             <span class="svc__ask">展示会で、商談を増やしたい</span>
-            <h3>展示会プレゼン企画パック</h3>
-            <p>通路の3秒で足を止める一言から、30秒・1分・3分のトーク、名刺交換・商談までの流れを設計。台本と話し手をまとめてお届けします。</p>
+            <h3>展示会プレゼン</h3>
+            <p>通路の3秒で足を止める一言から、商談につなげるトークまで。台本と話し手をまとめてお届けします。</p>
             <div class="svc__price"><strong>35万円</strong>〜<small>ナレーター・MC 1名1日分の出演料込み</small></div>
             <span class="svc__more">展示会プレゼンを見る</span>
           </div>
@@ -205,51 +208,21 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
           <div class="svc__media"><img src="assets/top/mc.jpg" alt="社員総会の会場" loading="lazy"></div>
           <div class="svc__body">
             <span class="svc__ask">式典・発表会の司会を頼みたい</span>
-            <h3>司会・アナウンサーのキャスティング</h3>
-            <p>NHK・民放出身のアナウンサーが、入社式・表彰式・新製品発表会・カンファレンスの司会を担当。進行台本づくりから引き受けます。英語・中国語・韓国語・スペイン語のMCも手配します。</p>
+            <h3>司会・キャスティング</h3>
+            <p>NHK・民放出身のアナウンサーが、式典・発表会・カンファレンスの司会を進行台本から担当します。</p>
             <div class="svc__price"><strong>10万円</strong>〜<small>1名1日。拘束時間に合わせてお見積り</small></div>
             <span class="svc__more">キャスティングを見る</span>
           </div>
         </a>
-        <a class="svc" href="senzokunews.html">
-          <div class="svc__media"><img src="assets/top/pr.jpg" alt="広報の打ち合わせ" loading="lazy"></div>
-          <div class="svc__body">
-            <span class="svc__ask">メディアに取り上げられたい</span>
-            <h3>広報PR「専属ニュース室」</h3>
-            <p>報道経験者が経営者や現場を取材し、社内に埋もれた強みを、メディアが取り上げる理由のあるニュースへ。企画・原稿・メディアへの働きかけまで伴走します。</p>
-            <div class="svc__price"><strong>月額40万円</strong>〜<small>原則6か月から</small></div>
-            <span class="svc__more">専属ニュース室を見る</span>
-          </div>
-        </a>
       </div>
-
-      <div class="biz" id="business">
-        <p class="label">Other Business</p>
-        <div class="biz-grid">
-          <a class="biz-card" href="contact.html?category=recruiting">
-            <div class="biz-card__media"><img style="object-position:75% center" src="assets/service-recruiting.webp" alt="学生目線で企業の魅力を伝える採用広報" loading="lazy"></div>
-            <div class="biz-card__body">
-              <span class="svc__ask">学生に、会社の魅力を届けたい</span>
-              <h3>採用広報支援</h3>
-              <p>学生目線の取材と、プロによる企画・編集・発信で、企業の魅力を学生に届く採用コンテンツへ。独自の学生ネットワーク2,000人以上にリーチします。</p>
-              <span class="svc__more">採用広報について相談する</span>
-            </div>
-          </a>
-          <a class="biz-card" href="mailto:info@hel-mio.com?subject=%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">
-            <div class="biz-card__media"><img style="object-position:8% center" src="assets/service-education.webp" alt="子ども向け 伝える力のオンラインスクール" loading="lazy"></div>
-            <div class="biz-card__body">
-              <span class="svc__ask">子どもの「伝える力」を育てたい</span>
-              <h3>AI時代の「伝える力」スクール</h3>
-              <p>全国の仲間やAIとの対話を通して、自分で考え、自分の言葉で伝える力を育てるオンラインスクール。青山学院大学 教育人間科学部 教育学科・益川弘如教授監修。</p>
-              <span class="svc__more">スクールについて問い合わせる</span>
-            </div>
-          </a>
-        </div>
-      </div>
-      <div class="other">
-        <strong>そのほかのご依頼</strong>
-        <span>登壇者のスピーチ仕上げ（35万円〜）／台本のリライト／企業VP・ナレーション出演／外国語MC</span>
-        <a href="contact.html">相談する</a>
+      <div class="more">
+        <p class="more__title">そのほかの事業</p>
+        <ul class="more__list">
+          <li><a href="senzokunews.html"><strong>広報PR「専属ニュース室」</strong><span>報道経験者が取材し、メディアが取り上げるニュースへ。月額40万円〜</span></a></li>
+          <li><a href="contact.html?category=recruiting"><strong>採用広報支援</strong><span>学生目線の取材とプロの編集で、学生に届く採用コンテンツを。</span></a></li>
+          <li><a href="contact.html?category=speech"><strong>研修・スピーチ指導</strong><span>社長や社員の登壇・プレゼンを、本番で伝わる話し方に。</span></a></li>
+          <li><a href="mailto:info@hel-mio.com?subject=%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"><strong>AI時代の「伝える力」スクール</strong><span>小学生向けオンライン。青山学院大学 益川弘如教授監修。</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -257,18 +230,18 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
   <section class="section section--cream" aria-labelledby="why-title">
     <div class="container">
       <div class="head">
-        <div><p class="label">Why HELMIO</p><h2 class="h2" id="why-title">話し手のプロが、<br>台本の段階から入る。</h2></div>
-        <p>現場の原稿は、短い時間でつくられ、当日に渡されることも少なくありません。話し手が直せないまま読むと、聞き手には届きません。HELMIOは、話すプロが台本を書くところから関わります。</p>
+        <div><p class="label">Why HELMIO</p><h2 class="h2" id="why-title">伝える内容と、<br>伝える人を、分けない。</h2></div>
+        <p>企業の言葉は、つくる人と話す人が別々なことがほとんどです。現場の原稿は短い時間でつくられ、当日に渡されることも少なくありません。HELMIOは、話すプロが言葉づくりの段階から関わり、自ら届けます。</p>
       </div>
       <div class="why-grid">
         <div class="why"><div class="why__no">01</div><h3>取材して、書ける</h3><p>地方局のアナウンサーは、取材する記者、構成する制作者、伝えるプレゼンターを兼ねます。その力で、製品や企業の強みを聞き手の言葉に置き換えます。</p></div>
         <div class="why"><div class="why__no">02</div><h3>話せる、手配できる</h3><p>局アナ出身のアナウンサーが在籍。東京・大阪・名古屋・九州・四国・沖縄の出演者と、英語・中国語・韓国語・スペイン語のMCまで手配できます。</p></div>
-        <div class="why"><div class="why__no">03</div><h3>話した後の成果まで</h3><p>出展側で展示会を担当してきたマーケターが、名刺交換・商談・取材につながる流れまで設計します。話して終わりにしません。</p></div>
+        <div class="why"><div class="why__no">03</div><h3>届いた後の成果まで</h3><p>マーケターの視点で、商談・取材・応募など、話した後に起きてほしい行動まで設計します。話して終わりにしません。</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="works-title">
+  <section class="section" id="works" aria-labelledby="works-title">
     <div class="container">
       <div class="head">
         <div><p class="label">Selected Experience</p><h2 class="h2" id="works-title">主な担当・参画実績</h2></div>
@@ -324,7 +297,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
     <div class="container">
       <p class="label">Contact</p>
       <h2 id="contact-title">まずは、ご相談ください。</h2>
-      <p>展示会、キャスティング、広報PR、採用広報、スクール。どの窓口か迷う場合も、そのままお送りください。</p>
+      <p>どの事業に当たるか迷う場合も、そのままお送りください。</p>
       <div class="buttons">
         <a class="button button--primary" href="contact.html">ご相談・お見積り</a>
         <a class="button button--secondary" href="mailto:info@hel-mio.com">info@hel-mio.com</a>
@@ -342,9 +315,10 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
       </div>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
         <a href="exhibition.html">展示会プレゼン</a>
-        <a href="professionals.html">キャスティング</a>
+        <a href="professionals.html">司会・キャスティング</a>
         <a href="senzokunews.html">広報PR（専属ニュース室）</a>
         <a href="contact.html?category=recruiting">採用広報</a>
+        <a href="contact.html?category=speech">研修・スピーチ指導</a>
         <a href="mailto:info@hel-mio.com?subject=%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">オンラインスクール</a>
         <a href="column/">コラム</a>
         <a href="company.html">会社概要</a>
