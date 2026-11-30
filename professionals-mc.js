@@ -6,15 +6,16 @@
   const DESC = 'NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当。進行台本づくりから当日の原稿の手直しまで引き受けます。英語・中国語・韓国語・スペイン語のMCも手配できます。';
   const H1 = '<span><em class="hero-highlight">式典・発表会・カンファレンスの司会を、</em></span><span>台本から局アナが整えます。</span>';
   const LEAD = 'NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当します。進行台本づくりから、当日渡しの原稿の手直しまで、司会者側で引き受けます。';
-  const BADGES = ['NHK・民放出身のアナウンサー', 'JTB入社式（2023年〜）', 'TOYOTA・いすゞ 新車発表会', 'Google Cloud Next MC', '英・中・韓・西語のMC'];
+  const BADGES = ['大阪・関西万博', 'TOYOTA 新車発表会', 'Google Cloud Next', 'JTB 入社式', 'PwC・Gartner・日経BP', '英・中・韓・西語のMC'];
 
+  // [社名, 内容]。強い名前だけに絞る（2026-11-30 あささん「しょぼく見える」）
   const SCENES = [
-    ['入社式・表彰式', ['JTB 入社式（2023年〜）', 'ソニー生命 社内表彰式', '神戸ダイハツ自動車 社内表彰式', '東京ガス テクニカルコンテスト表彰式']],
-    ['周年・記念式典', ['ケミカル工事 50周年式典', '大阪国際経済振興センター 30周年記念パーティ', 'dynabook 35周年イベント', '習志野市シルバー人材センター 40周年記念式典']],
-    ['新製品発表会・記者発表', ['TOYOTA 新車発表会', 'いすゞ自動車 新車発表会', 'ヤマハ発動機 新製品発表会', '商船三井クルーズ×JTB 連携協定発表会']],
-    ['カンファレンス・セミナー', ['Google Cloud Next Tokyo 2024・2025', 'Gartner シンポジウム 2024', 'Nikkei BP Executive Women カンファレンス', 'PwC All Staff Meeting']],
-    ['展示会・ステージ', ['Japan Mobility Show 2025 主催者ステージ', '東京オートサロン SUZUKIブース', 'CP＋ 主催者ステージ'], '<a class="hm-mc-scene__link" href="exhibition.html">展示会のプレゼンづくりはこちら →</a>'],
-    ['外国語・国際イベント', ['大阪・関西万博 世界海の日特別イベント', '英語・中国語・韓国語・スペイン語のMCを手配', '海外からの来場者が多い国際会議・展示会']]
+    ['公的行事・国際イベント', [['大阪・関西万博', 'ファシリテーター・ステージMC'], ['内閣官房', 'TOKYO 2020 レガシーイベント'], ['経済産業省', 'ピッチコンテスト「アトツギ甲子園」'], ['経団連', '経営層・人事向けセミナー']]],
+    ['新製品発表会・記者発表', [['TOYOTA', '新車発表会'], ['いすゞ自動車', '新車発表会'], ['ヤマハ発動機', '新製品発表会'], ['商船三井クルーズ × JTB', '連携協定発表会']]],
+    ['カンファレンス・社員総会', [['Google Cloud Next Tokyo', '2024・2025 MC'], ['Gartner', 'CIO Leadership Forum ほか'], ['PwC', 'All Staff Meeting'], ['日経BP', 'Executive Women カンファレンス']]],
+    ['入社式・表彰式・審査会', [['JTB', '入社式（2023年〜）'], ['ソニー生命', '社内表彰式'], ['グッドデザイン賞', 'ニューホープ賞 最終審査会'], ['東京ガス', 'テクニカルコンテスト表彰式']]],
+    ['オープニング・周年式典', [['三菱電機', '「Serendie Street YIMP」オープニング'], ['三菱ケミカル', 'Science & Innovation Center お披露目'], ['dynabook', '35周年イベント'], ['Jリーグ', 'Jリーグアウォーズ']]],
+    ['展示会・ステージ', [['Japan Mobility Show 2025', '主催者ステージMC'], ['東京オートサロン', 'SUZUKIブースMC'], ['CP＋', '主催者ステージMC'], ['BMW・OMRON・Canon', 'ブースMC']], '<a class="hm-mc-scene__link" href="exhibition.html">展示会のプレゼンづくりはこちら →</a>']
   ];
 
   const sectionHtml = () => `
@@ -25,7 +26,7 @@
       <p>式典の格を保つ進行から、記者や来場者を前にした発表会、登壇者の多いカンファレンスまで。場面ごとに経験のある司会者をご提案します。</p>
     </header>
     <div class="hm-mc-scenes">
-      ${SCENES.map(([title, items, extra], i) => `<article class="hm-mc-scene"><span class="hm-mc-scene__no">${String(i + 1).padStart(2, '0')}</span><h3>${title}</h3><ul>${items.map(t => `<li>${t}</li>`).join('')}</ul>${extra || ''}</article>`).join('')}
+      ${SCENES.map(([title, items, extra], i) => `<article class="hm-mc-scene"><span class="hm-mc-scene__no">${String(i + 1).padStart(2, '0')}</span><h3>${title}</h3><ul>${items.map(([c, e]) => `<li><strong>${c}</strong><span>${e}</span></li>`).join('')}</ul>${extra || ''}</article>`).join('')}
     </div>
     <p class="hm-mc-note">※代表・参画メンバーの担当実績です（HELMIO設立以前を含みます）。</p>
 
