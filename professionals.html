@@ -1351,7 +1351,14 @@ window.HELMIO_TALENTS = [
 })();
 </script>
 <script src="professionals-update.js"></script>
-<style>.hm-lang{color:var(--ink,#18314d);font-weight:700}</style>
+<style>.hm-lang{color:var(--ink,#18314d);font-weight:700}
+.talent-note.hm-note-box{max-width:880px;margin:40px auto 0;padding:28px 32px;border:1px solid var(--gold,#b18a43);background:#fff;text-align:center;font-size:inherit}
+.hm-note-box p{margin:0}
+.hm-note-lead{font-size:16px!important;line-height:1.9;color:var(--ink,#18314d)}
+.hm-note-lang{margin-top:12px!important;font-size:20px!important;line-height:1.8;color:var(--ink,#18314d)}
+.hm-note-box .hm-lang{color:var(--navy,#102f52);font-weight:700;background:linear-gradient(transparent 62%,rgba(177,138,67,.28) 62%)}
+@media(max-width:600px){.talent-note.hm-note-box{padding:20px 18px;text-align:left}.hm-note-lead{font-size:14.5px}.hm-note-lang{font-size:16px}.hm-note-lang br{display:none}}
+</style>
 <script id="helmio-remove-retired-talent">
 (() => {
   'use strict';
@@ -1364,7 +1371,7 @@ window.HELMIO_TALENTS = [
     }
     retired.forEach(id => document.querySelectorAll('[data-talent-id="' + id + '"]').forEach(el => el.remove()));
     const note = document.querySelector('#professionals .talent-note');
-    if (note && !note.querySelector('.hm-lang')) note.innerHTML = '掲載者以外の候補者についても、案件条件に合わせてご提案します。<br><strong class="hm-lang">英語・中国語・韓国語・スペイン語などに堪能なMCも</strong>ご紹介できます。海外からの来場者が多い展示会・国際会議にも対応します。';
+    if (note && !note.querySelector('.hm-lang')) { note.classList.add('hm-note-box'); note.innerHTML = '<p class="hm-note-lead">掲載者以外にも、東京・大阪・名古屋・九州・四国・沖縄の候補者から、案件に合う人をご提案します。</p><p class="hm-note-lang"><strong class="hm-lang">英語・中国語・韓国語・スペイン語</strong>に堪能なMCも手配できます。<br>海外からの来場者が多い展示会・国際会議にも対応します。</p>'; }
   };
   const start = () => {
     clean();
