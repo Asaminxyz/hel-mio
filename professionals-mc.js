@@ -61,7 +61,7 @@
     const h2 = sec.querySelector('#service-title');
     if (h2 && h2.textContent !== 'ご依頼いただけること') h2.textContent = 'ご依頼いただけること';
     const lead = sec.querySelector('.helmio-service-premium-head p:not(.section-label)');
-    const LEADTXT = '司会を中心に、外国語での進行、映像の出演・ナレーションまで。イベントに合う話し手をご提案します。';
+    const LEADTXT = '司会を中心に、外国語での進行、映像の出演・ナレーションまで。イベントに合うアナウンサー・MCをご提案します。';
     if (lead && lead.textContent !== LEADTXT) lead.textContent = LEADTXT;
     const grid = sec.querySelector('.helmio-service-premium-grid');
     const cards = [...sec.querySelectorAll('.helmio-service-premium-card')];
