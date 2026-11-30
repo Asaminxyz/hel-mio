@@ -182,6 +182,8 @@
                 <option value="speech">スピーチ・プレゼンテーション</option>
                 <option value="event">展示会・イベント</option>
                 <option value="pr">PR支援</option>
+                <option value="recruiting">採用広報</option>
+                <option value="school">オンラインスクール</option>
                 <option value="video">映像制作</option>
                 <option value="other">その他</option>
               </select>
@@ -283,5 +285,12 @@
       });
     })();
   </script>
+<script>
+(() => {
+  const v = new URLSearchParams(location.search).get('category');
+  const sel = document.getElementById('category');
+  if (v && sel && sel.querySelector('option[value="' + CSS.escape(v) + '"]')) sel.value = v;
+})();
+</script>
 </body>
 </html>
