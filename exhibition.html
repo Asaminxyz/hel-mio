@@ -141,7 +141,7 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
           <div class="service-card__body">
             <span class="service-card__number">03</span>
             <h3>バイリンガルMC</h3>
-            <p>英語、中国語などで司会進行を行うバイリンガルMCのキャスティングも可能です。<strong class="service-highlight">多様な言語に対応できるMC</strong>が、国際的なイベントの成功をサポートします。</p>
+            <p>英語・中国語・韓国語・スペイン語で司会進行ができるMCのキャスティングも可能です。<strong class="service-highlight">多様な言語に対応できるMC</strong>が、国際的なイベントの成功をサポートします。</p>
             <a class="service-card__link" href="#casting-form">相談する</a>
           </div>
         </article>
@@ -243,8 +243,8 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
   <section class="section casting-form-section" id="casting-form" aria-labelledby="casting-form-title">
     <div class="container">
       <header class="casting-form-heading">
-        <div><p class="section-label">CASTING REQUEST</p><h2 id="casting-form-title">司会・出演のご相談</h2></div>
-        <p>候補者が決まっていない段階でもご相談いただけます。現時点で分かる範囲をご入力ください。案件内容を確認し、条件に合うプロフェッショナルをご提案します。</p>
+        <div><p class="section-label">CONTACT</p><h2 id="casting-form-title">ご相談・お見積り</h2></div>
+        <p>企画パック・単品メニュー・出演者の手配まで、こちらからご相談いただけます。内容が決まっていない段階でも大丈夫です。分かる範囲でご入力ください。</p>
       </header>
 
       <div class="casting-form-shell">
@@ -255,8 +255,8 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
 
         <!-- 本番公開時は、既存のフォーム受信処理に合わせてactionを設定してください。 -->
         <form class="casting-form" id="castingRequestForm" action="https://formspree.io/f/mykrvjbq" method="post" novalidate>
-          <input type="hidden" name="_subject" value="【HELMIO】司会・出演のご相談">
-          <input type="hidden" name="form_name" value="司会・出演のご相談">
+          <input type="hidden" name="_subject" value="【HELMIO】展示会のご相談・お見積り">
+          <input type="hidden" name="form_name" value="展示会のご相談・お見積り">
           <input type="hidden" name="source" value="professionals-page">
           <input type="hidden" name="request" value="casting">
 
@@ -266,10 +266,15 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
               <fieldset class="form-field form-field--full" data-required-group="service">
                 <legend>ご希望のサービス<span class="required">必須</span></legend>
                 <div class="choice-grid">
-                  <label class="choice-card"><input type="checkbox" name="service[]" value="司会／MC／ナレーター"><span>司会／MC／ナレーター</span></label>
+                  <label class="choice-card"><input type="checkbox" name="service[]" value="展示会プレゼン企画パック"><span>展示会プレゼン企画パック</span></label>
+                  <label class="choice-card"><input type="checkbox" name="service[]" value="説明員トーク研修・登壇者仕上げ"><span>説明員トーク研修・登壇者仕上げ</span></label>
+                  <label class="choice-card"><input type="checkbox" name="service[]" value="台本リライト"><span>台本リライト</span></label>
+                  <label class="choice-card"><input type="checkbox" name="service[]" value="司会／MC／ナレーターの手配"><span>司会／MC／ナレーターの手配</span></label>
+                  <label class="choice-card"><input type="checkbox" name="service[]" value="外国語MC・ナレーター"><span>外国語MC・ナレーター</span></label>
                   <label class="choice-card"><input type="checkbox" name="service[]" value="モデル"><span>モデル</span></label>
-                  <label class="choice-card"><input type="checkbox" name="service[]" value="バイリンガルMC"><span>バイリンガルMC</span></label>
+                  <label class="choice-card"><input type="checkbox" name="service[]" value="まだ決めていない"><span>まだ決めていない</span></label>
                 </div>
+                <label class="simple-check hm-monitor-check"><input type="checkbox" name="monitor" value="事例モニター（先着10社・20%オフ）に応募する"><span>事例モニター（先着10社・20%オフ）に応募する</span></label>
                 <p class="form-error">ご希望のサービスを1つ以上選択してください。</p>
               </fieldset>
 
@@ -315,7 +320,7 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
               <div class="optional-disclosure optional-disclosure--compact">
                 <label class="optional-disclosure__toggle" for="supportToggle">
                   <input id="supportToggle" type="checkbox" aria-controls="supportPanel" aria-expanded="false">
-                  <span><strong>キャスティング以外のサポートも希望する</strong><small>企画・台本・撮影・スタッフ手配など</small></span>
+                  <span><strong>そのほかのサポートも希望する</strong><small>イベント企画・撮影・スタッフ手配など</small></span>
                 </label>
               </div>
 
@@ -332,24 +337,24 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
                 </div>
               </div>
 
-              <fieldset class="form-field form-field--full" data-required-group="budget">
-                <legend>ご予算<span class="required">必須</span></legend>
+              <div class="form-field form-field--full">
+                <label class="form-label" for="budgetSelect">ご予算<span class="optional">任意</span></label>
                 <div class="select-wrap">
-                  <select class="form-control" id="budgetSelect" name="budget" required>
-                    <option value="" selected disabled>選択してください</option>
+                  <select class="form-control" id="budgetSelect" name="budget">
+                    <option value="" selected>選択してください</option>
                     <option value="10万円未満">10万円未満</option>
                     <option value="10万〜30万円">10万〜30万円</option>
-                    <option value="30万〜50万円">30万〜50万円</option>
-                    <option value="50万円以上">50万円以上</option>
+                    <option value="30万〜60万円">30万〜60万円</option>
+                    <option value="60万〜100万円">60万〜100万円</option>
+                    <option value="100万円以上">100万円以上</option>
                     <option value="未定・相談したい">未定・相談したい</option>
                   </select>
                 </div>
-                <p class="form-error">ご予算を選択してください。</p>
-              </fieldset>
+              </div>
 
               <div class="form-field form-field--full">
-                <label class="form-label" for="requestDetails">案件の詳細・ご要望<span class="required">必須</span></label>
-                <textarea class="form-control" id="requestDetails" name="details" required placeholder="開催内容、拘束時間、出演媒体、希望する雰囲気などをご記入ください。"></textarea>
+                <label class="form-label" for="requestDetails">案件の詳細・ご要望<span class="optional">任意</span></label>
+                <textarea class="form-control" id="requestDetails" name="details" placeholder="展示会名、ブースで伝えたいこと、出演時間など、分かる範囲でご記入ください。"></textarea>
                 <p class="form-error">案件の概要をご記入ください。</p>
               </div>
             </div>
@@ -362,11 +367,11 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
               <div class="form-field"><label class="form-label" for="companyName">会社名<span class="required">必須</span></label><input class="form-control" id="companyName" name="company_name" type="text" autocomplete="organization" required></div>
               <div class="form-field"><label class="form-label" for="customerName">お名前<span class="required">必須</span></label><input class="form-control" id="customerName" name="name" type="text" autocomplete="name" required></div>
               <div class="form-field"><label class="form-label" for="customerEmail">メールアドレス<span class="required">必須</span></label><input class="form-control" id="customerEmail" name="email" type="email" autocomplete="email" required></div>
-              <div class="form-field"><label class="form-label" for="customerTel">電話番号<span class="required">必須</span></label><input class="form-control" id="customerTel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+              <div class="form-field"><label class="form-label" for="customerTel">電話番号<span class="optional">任意</span></label><input class="form-control" id="customerTel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
               <div class="form-field form-field--full"><label class="form-label" for="companyWebsite">会社・サービスのWebサイト<span class="optional">任意</span></label><input class="form-control" id="companyWebsite" name="website" type="url" autocomplete="url" placeholder="https://"></div>
             </div>
-            <div class="casting-actions"><button class="button button--secondary" type="button" data-prev-step>戻る</button><button class="button button--primary" type="submit">この内容で相談する <span aria-hidden="true">→</span></button></div>
-            <p class="casting-form-note">ご入力いただいた情報は、ご相談への回答と候補者のご提案に使用します。</p>
+            <div class="casting-actions"><button class="button button--secondary" type="button" data-prev-step>戻る</button><button class="button button--primary" type="submit">この内容で送信する <span aria-hidden="true">→</span></button></div>
+            <p class="casting-form-note">ご入力いただいた情報は、ご相談への回答とご提案にのみ使用します。</p>
             <p class="casting-form-status" id="castingFormStatus" role="status" aria-live="polite"></p>
           </section>
         </form>
@@ -396,19 +401,19 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
         </details>
         <details class="faq-item">
           <summary>全国のイベントに対応していますか？</summary>
-          <div class="faq-answer">全国の案件に対応しています。海外を含む遠方案件についても、日程や会場条件を確認のうえ個別にご案内します。</div>
+          <div class="faq-answer">全国の案件に対応しています。出演者は東京・大阪・名古屋・九州・四国・沖縄にいるため、地方の展示会でも移動費を抑えてご提案できます。海外の案件も、日程や会場条件を確認のうえご案内します。</div>
         </details>
         <details class="faq-item">
           <summary>料金はどのように決まりますか？</summary>
-          <div class="faq-answer">出演時間、業務内容、準備や拘束時間、開催場所などによって異なります。ご相談内容を確認後、候補者とあわせてお見積もりをご案内します。</div>
+          <div class="faq-answer">台本や準備をお任せいただく場合は、<a href="#packages">展示会プレゼン企画パック</a>（ライト22万円〜／スタンダード45万円〜／商談設計85万円〜、税別）が目安です。出演者の手配は1名1日8万円〜で、出演時間・拘束時間・開催場所に合わせてお見積りします。</div>
         </details>
         <details class="faq-item">
           <summary>急ぎの案件でも相談できますか？</summary>
           <div class="faq-answer">候補者のスケジュール次第で対応できる場合があります。開催日が近い場合は、相談フォームに日程と回答希望日をご記載ください。</div>
         </details>
         <details class="faq-item">
-          <summary>バイリンガルMCはどの言語に対応できますか？</summary>
-          <div class="faq-answer">英語、中国語など、案件に必要な言語と進行レベルを確認したうえで候補者をご提案します。逐次通訳の要否などもあわせてお知らせください。</div>
+          <summary>外国語MCはどの言語に対応できますか？</summary>
+          <div class="faq-answer">英語・中国語・韓国語・スペイン語に対応できるMC・ナレーターがいます。案件に必要な言語と進行レベルを伺ったうえで、候補者をご提案します。逐次通訳の要否もあわせてお知らせください。</div>
         </details>
       </div>
     </div>
@@ -1219,7 +1224,7 @@ window.HELMIO_TALENTS = [
     const hasDate = Boolean(dateInput?.value) || Boolean(dateUnknown?.checked);
     dateField?.classList.toggle('has-error', !hasDate);
     if (!hasDate) valid = false;
-    const hasDetails = Boolean(requestDetails?.value.trim());
+    const hasDetails = true;
     requestDetails?.closest('.form-field')?.classList.toggle('has-error', !hasDetails);
     if (!hasDetails) valid = false;
     if (!valid) form.querySelector('.has-error input, .has-error textarea')?.focus();
@@ -3492,8 +3497,8 @@ window.HELMIO_TALENTS = [
           </h3>
 
           <p>
-            元アナウンサーの代表が築いてきた、
-            全国のアナウンサーのネットワークから、
+            局アナ出身のメンバーが築いてきた、
+            東京・大阪・名古屋・九州・四国・沖縄のネットワークから、
             商材や展示会の目的に合う人材をご提案します。
             <br><br>
             大切な展示会だからこそ、
@@ -5492,8 +5497,8 @@ window.HELMIO_TALENTS = [
           </h3>
 
           <p>
-            元アナウンサーの代表が築いた
-            全国のネットワークから、
+            局アナ出身のメンバーが築いた
+            東京・大阪・名古屋・九州・四国・沖縄のネットワークから、
             商材・目的・現場に合う人材を選定。
             <br>
             読みの上手さだけでなく、
@@ -5693,7 +5698,7 @@ window.HELMIO_TALENTS = [
             プレゼン準備など
             必要な部分だけを補完。
             <br>
-            若手MC＋元局アナ監修など、
+            若手MC＋局アナ監修など、
             予算と品質に応じた
             体制設計も可能です。
           </p>
@@ -5969,6 +5974,7 @@ window.HELMIO_TALENTS = [
           開催日・会場・案件内容など、
           現時点で分かる範囲を
           お知らせください。
+          まずは無料の台本診断からでも大丈夫です。
         </p>
 
       </article>
@@ -8431,8 +8437,8 @@ window.HELMIO_TALENTS = [
           </h3>
 
           <p>
-            元アナウンサーの代表が築いた
-            全国のネットワークから、
+            局アナ出身のメンバーが築いた
+            東京・大阪・名古屋・九州・四国・沖縄のネットワークから、
             商材・目的・現場に合う人材を選定。
           </p>
 
@@ -8629,7 +8635,7 @@ window.HELMIO_TALENTS = [
             制作会社・広告代理店の体制に合わせ、
             キャスティング、台本、
             プレゼン準備など必要な部分だけを補完。
-            若手MC＋元局アナ監修など、
+            若手MC＋局アナ監修など、
             予算と品質に応じた体制設計も可能です。
           </p>
 
@@ -8980,6 +8986,7 @@ window.HELMIO_TALENTS = [
           開催日・会場・案件内容など、
           現時点で分かる範囲を
           お知らせください。
+          まずは無料の台本診断からでも大丈夫です。
         </p>
 
       </article>
@@ -13259,6 +13266,7 @@ window.HELMIO_TALENTS = [
 .hm-check__list b{color:var(--gold-soft,#d8c18f);font-weight:700}
 .hm-check__btn{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:16px 30px;background:var(--gold,#b18a43);color:#fff;font-weight:700;text-decoration:none;letter-spacing:.04em}
 .hm-check__btn:hover{opacity:.9}
+.hm-monitor-check{margin-top:12px;font-weight:700;color:var(--navy,#102f52)}
 .hm-check__btn{border:0;cursor:pointer;font-family:inherit;font-size:15px}
 .hm-check__small a{color:#fff}
 .hm-check-form{margin-top:40px;padding:32px;background:#fff;color:var(--ink,#18314d);display:grid;gap:16px}
