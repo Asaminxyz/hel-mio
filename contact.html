@@ -1,287 +1,203 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>法人のお問い合わせ｜HÉLMIO</title>
-  <meta name="description" content="HÉLMIOへの法人お問い合わせページです。企業PR、キャスティング、展示会、イベント、スピーチ支援などをご相談いただけます。">
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .helmio-form-hp {
-      position: absolute !important;
-      left: -9999px !important;
-      width: 1px !important;
-      height: 1px !important;
-      overflow: hidden !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
-
-    .contact-form-status {
-      grid-column: 1 / -1;
-      min-height: 1.7em;
-      margin: 4px 0 0;
-      font-size: 14px;
-      line-height: 1.7;
-      text-align: center;
-    }
-
-    .contact-form-status.is-success { color: #245d42; }
-    .contact-form-status.is-error { color: #9a3a32; }
-
-    .contact-submit-button:disabled {
-      cursor: wait;
-      opacity: 0.68;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご相談・お見積り｜株式会社HELMIO</title>
+<meta name="description" content="株式会社HELMIOへのご相談・お見積りフォームです。展示会プレゼン、司会・アナウンサーのキャスティング、広報PR、採用広報、スクールなど、お気軽にお送りください。">
+<link rel="canonical" href="https://hel-mio.com/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#102f52;--gold:#b18a43;--gold-soft:#d8c18f;--ink:#18314d;--text:#334353;--muted:#66727e;--line:rgba(16,47,82,.16);--cream:#f6f3ed}
+body{background:#fff;color:var(--text);font-family:"Noto Sans JP","Yu Gothic",sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.container{width:min(1080px,calc(100% - 64px));margin:0 auto}
+.label{margin-bottom:14px;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.site-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;min-height:86px;padding:14px 46px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{display:grid;gap:2px}.brand__name{color:var(--navy);font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;line-height:1;letter-spacing:.16em}.brand__sub{color:#74808b;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.site-nav{display:flex;align-items:center;gap:24px}.site-nav a{color:var(--navy);font-size:13px;font-weight:600}.site-nav a:not(.nav-contact):hover{color:var(--gold)}
+.site-nav .nav-contact{padding:11px 17px;color:#fff;background:var(--navy)}
+.menu-button{display:none;width:40px;height:36px;padding:5px;border:0;background:transparent;cursor:pointer}.menu-button span{display:block;height:1px;margin:6px 0;background:var(--navy)}
+.page-head{padding:72px 0 56px;background:var(--cream);border-bottom:1px solid var(--line)}
+.page-head h1{color:var(--ink);font-family:"Noto Serif JP",serif;font-size:clamp(30px,3.4vw,44px);font-weight:500;line-height:1.5}
+.page-head p{margin-top:14px;font-size:15.5px;line-height:2}
+.layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;padding:72px 0 96px}
+.flow{list-style:none;counter-reset:f}
+.flow li{position:relative;padding:0 0 22px 52px;counter-increment:f}
+.flow li::before{content:"0" counter(f);position:absolute;top:0;left:0;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.2}
+.flow strong{display:block;color:var(--ink);font-size:16px}.flow p{margin-top:2px;font-size:14px}
+.side-note{margin-top:12px;padding:20px 22px;background:var(--cream);border-left:3px solid var(--gold);font-size:14px}
+.side-note a{color:var(--navy);font-weight:700;border-bottom:1px solid var(--gold)}
+.form{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:20px 18px;padding:36px;border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:0 18px 48px rgba(16,47,82,.08)}
+.row{display:grid;gap:6px}.row--full{grid-column:1/-1}
+.row label{color:var(--ink);font-size:14px;font-weight:700}
+.row label span{margin-left:6px;padding:1px 7px;color:#fff;background:var(--gold);font-size:11px}
+.row label small{margin-left:6px;color:var(--muted);font-size:11.5px;font-weight:500}
+.row input,.row select,.row textarea{width:100%;padding:12px 14px;border:1px solid rgba(16,47,82,.25);border-radius:6px;background:#fff;font-size:15px}
+.row input:focus,.row select:focus,.row textarea:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+.hint{color:var(--muted);font-size:12px}
+.privacy{grid-column:1/-1;font-size:14px}.privacy label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.submit{grid-column:1/-1;min-height:54px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;cursor:pointer}.submit:hover{background:var(--gold)}.submit:disabled{opacity:.6}
+.status{grid-column:1/-1;min-height:1.7em;font-size:14px;text-align:center}.status.is-success{color:#245d42}.status.is-error{color:#9a3a32}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.site-footer{padding:56px 0 30px;background:#0b2440;color:rgba(255,255,255,.8);font-size:13px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px}
+.footer-logo{color:#fff;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;letter-spacing:.16em}.footer-brand p{margin-top:6px;line-height:1.8}
+.footer-nav{display:grid;grid-template-columns:repeat(2,auto);gap:8px 36px;align-content:start}
+.footer-bottom{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:rgba(255,255,255,.6)}
+@media (max-width:960px){
+  .site-header{padding:12px 20px;min-height:70px}.brand__name{font-size:28px}.menu-button{display:block}
+  .site-nav{position:fixed;top:70px;right:0;left:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;background:#fff;border-bottom:1px solid var(--line)}
+  .site-nav.open{display:flex}.site-nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}.site-nav .nav-contact{margin-top:14px;text-align:center;border:0}
+  .container{width:calc(100% - 32px)}
+  .layout{grid-template-columns:1fr;gap:36px;padding:48px 0 72px}
+  .form{grid-template-columns:1fr;padding:24px 18px}
+}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="logo-wrap" aria-label="HÉLMIO トップページ">
-      <div class="logo">HÉLMIO</div>
-      <div class="logo-sub">Corporate Communication &amp; Casting</div>
-    </a>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="株式会社HELMIO トップページ">
+    <span class="brand__name">HÉLMIO</span>
+    <span class="brand__sub">Announcer × Marketer Team</span>
+  </a>
+  <button class="menu-button" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
+    <a href="exhibition.html">展示会プレゼン</a>
+    <a href="professionals.html">キャスティング</a>
+    <a href="senzokunews.html">広報PR</a>
+    <a href="index.html#business">採用広報・スクール</a>
+    <a href="company.html">会社概要</a>
+    <a class="nav-contact" href="contact.html" aria-current="page">ご相談・お見積り</a>
+  </nav>
+</header>
 
-    <button
-      class="menu-button"
-      id="menuButton"
-      type="button"
-      aria-controls="siteNav"
-      aria-expanded="false"
-      aria-label="メニューを開く"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
-      <a href="index.html#service">サービス</a>
-      <a href="company.html#achievement-index">実績</a>
-      <a href="index.html#talent">アナウンサー</a>
-      <a href="company.html">会社概要</a>
-      <a href="contact.html#request">ご相談の流れ</a>
-      <a href="audition.html" class="nav-audition">オーディション</a>
-      <a href="contact.html" class="nav-contact" aria-current="page">法人のお問い合わせ</a>
-    </nav>
-  </header>
-
-  <main class="contact-page-main">
-    <section class="contact-page-hero">
-      <div class="contact-page-hero-inner">
-        <p class="contact-page-label">For Corporate Clients</p>
-        <h1>CONTACT</h1>
-        <p class="contact-page-ja">法人のお問い合わせ</p>
-        <p class="contact-page-intro">
-          企業PR、キャスティング、展示会、スピーチ・プレゼンテーション、
-          イベント企画運営、映像制作など、案件が具体化していない段階から
-          お気軽にご相談ください。
-        </p>
-      </div>
-    </section>
-
-    <section class="request-section" id="request">
-      <div class="contact-page-container">
-        <div class="contact-section-heading">
-          <p class="contact-section-en">Request</p>
-          <h2>ご依頼の流れ</h2>
-          <p>ご相談から実施後のフォローまで、一貫してサポートします。</p>
-        </div>
-
-        <div class="request-flow">
-          <article class="request-step">
-            <div class="request-step-number"><span>STEP</span><strong>01</strong></div>
-            <div class="request-step-content">
-              <h3>ご相談・お問い合わせ</h3>
-              <p>まずは「何を伝えたいか」をお聞かせください。案件が具体化していない段階からでもご相談いただけます。</p>
-            </div>
-          </article>
-
-          <article class="request-step">
-            <div class="request-step-number"><span>STEP</span><strong>02</strong></div>
-            <div class="request-step-content">
-              <h3>ヒアリング・課題整理</h3>
-              <p>企業やブランドの想い、目的、ターゲット、ご予算、スケジュールなどを整理し、最適な方向性を設計します。</p>
-            </div>
-          </article>
-
-          <article class="request-step">
-            <div class="request-step-number"><span>STEP</span><strong>03</strong></div>
-            <div class="request-step-content">
-              <h3>企画・チーム編成</h3>
-              <p>必要に応じて、映像・デザイン・イベント運営など、各分野のパートナーと連携し、案件ごとに最適なチームを編成します。</p>
-            </div>
-          </article>
-
-          <article class="request-step">
-            <div class="request-step-number"><span>STEP</span><strong>04</strong></div>
-            <div class="request-step-content">
-              <h3>制作・準備</h3>
-              <p>キャスティング、台本・構成作成、進行設計、映像・デザイン制作など、本番に向けた準備を進めます。</p>
-            </div>
-          </article>
-
-          <article class="request-step">
-            <div class="request-step-number"><span>STEP</span><strong>05</strong></div>
-            <div class="request-step-content">
-              <h3>本番・運営・アフターフォロー</h3>
-              <p>イベント運営、司会、メディア対応まで一貫してサポート。終了後の振り返りや改善提案まで伴走します。</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="corporate-contact-section" id="contact-form">
-      <div class="contact-page-container">
-        <div class="contact-form-layout">
-          <div class="contact-form-message">
-            <p class="contact-section-en">For Corporate Clients</p>
-            <h2>CONTACT</h2>
-            <p class="contact-form-ja">法人のお問い合わせ</p>
-            <p>企業PR、キャスティング、展示会、スピーチ・プレゼンテーションなど、案件が具体化していない段階からでもご相談いただけます。</p>
-            <p class="contact-form-note">通常、内容を確認後、3営業日以内を目安にご連絡いたします。</p>
-          </div>
-
-          <form class="corporate-contact-form" id="corporateContactForm" action="https://formspree.io/f/mgojeynq" method="post">
-            <input type="hidden" name="_subject" value="【HÉLMIO】法人お問い合わせ">
-            <input type="hidden" name="form_name" value="法人お問い合わせ">
-            <input type="hidden" name="source" value="corporate-contact">
-
-            <div class="helmio-form-hp" aria-hidden="true">
-              <label for="website">ウェブサイト</label>
-              <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div class="contact-form-row">
-              <label for="company">会社名・団体名 <span>必須</span></label>
-              <input type="text" id="company" name="company" autocomplete="organization" required>
-            </div>
-
-            <div class="contact-form-row">
-              <label for="name">お名前 <span>必須</span></label>
-              <input type="text" id="name" name="name" autocomplete="name" required>
-            </div>
-
-            <div class="contact-form-row">
-              <label for="email">メールアドレス <span>必須</span></label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
-            </div>
-
-            <div class="contact-form-row">
-              <label for="phone">電話番号 <small>任意</small></label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel">
-            </div>
-
-            <div class="contact-form-row contact-form-row-full">
-              <label for="category">ご相談内容 <span>必須</span></label>
-              <select id="category" name="category" required>
-                <option value="">選択してください</option>
-                <option value="communication">企業コミュニケーション支援</option>
-                <option value="casting">キャスティング</option>
-                <option value="speech">スピーチ・プレゼンテーション</option>
-                <option value="event">展示会・イベント</option>
-                <option value="pr">PR支援</option>
-                <option value="video">映像制作</option>
-                <option value="other">その他</option>
-              </select>
-            </div>
-
-            <div class="contact-form-row contact-form-row-full">
-              <label for="message">お問い合わせ内容 <span>必須</span></label>
-              <textarea id="message" name="message" rows="8" required></textarea>
-            </div>
-
-            <div class="contact-form-privacy">
-              <label>
-                <input type="checkbox" name="privacy" value="agreed" required>
-                <span>入力内容を確認し、個人情報の取り扱いに同意します。</span>
-              </label>
-            </div>
-
-            <button type="submit" class="contact-submit-button">法人のお問い合わせを送信する</button>
-            <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-logo">HÉLMIO</div>
-        <p>Corporate Communication &amp; Casting</p>
-      </div>
-      <nav class="footer-nav">
-        <a href="index.html">トップ</a>
-        <a href="index.html#service">サービス</a>
-        <a href="company.html#achievement-index">実績</a>
-        <a href="index.html#talent">アナウンサー</a>
-        <a href="company.html">会社概要</a>
-        <a href="audition.html">オーディション</a>
-        <a href="contact.html">法人のお問い合わせ</a>
-      </nav>
+<main>
+  <section class="page-head">
+    <div class="container">
+      <p class="label">Contact</p>
+      <h1>ご相談・お見積り</h1>
+      <p>日程やご予算が決まっていない段階でも大丈夫です。通常、3営業日以内を目安にご連絡いたします。</p>
     </div>
-  </footer>
+  </section>
 
-  <script src="main.js"></script>
-  <script>
-    (() => {
-      "use strict";
+  <div class="container layout">
+    <aside>
+      <p class="label">Flow</p>
+      <ol class="flow">
+        <li><strong>ご相談</strong><p>このフォームから、目的・日程・会場などをお知らせください。</p></li>
+        <li><strong>お見積り・ご提案</strong><p>内容に合うプランと話し手をご提案します。</p></li>
+        <li><strong>台本・準備</strong><p>取材・台本づくり・読み合わせを進めます。</p></li>
+        <li><strong>本番・振り返り</strong><p>当日の変更にもその場で対応し、終了後の改善までご一緒します。</p></li>
+      </ol>
+      <div class="side-note">メールでのご相談は <a href="mailto:info@hel-mio.com">info@hel-mio.com</a> まで。出演をご希望の方は<a href="audition.html">オーディション</a>のページからお送りください。</div>
+    </aside>
 
-      const form = document.getElementById("corporateContactForm");
-      const status = document.getElementById("contactFormStatus");
-      const submitButton = form?.querySelector('button[type="submit"]');
+    <form class="form" id="corporateContactForm" action="https://formspree.io/f/mgojeynq" method="post">
+      <input type="hidden" name="_subject" value="【HELMIO】ご相談・お見積り">
+      <input type="hidden" name="form_name" value="ご相談・お見積り">
+      <input type="hidden" name="source" value="corporate-contact">
+      <div class="hp" aria-hidden="true"><label for="website">ウェブサイト</label><input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 
-      form?.addEventListener("submit", async (event) => {
-        event.preventDefault();
+      <div class="row row--full">
+        <label for="category">ご相談内容<span>必須</span></label>
+        <select id="category" name="category" required>
+          <option value="">選択してください</option>
+          <option value="event">展示会プレゼン</option>
+          <option value="casting">司会・アナウンサーのキャスティング</option>
+          <option value="pr">広報PR（専属ニュース室）</option>
+          <option value="recruiting">採用広報</option>
+          <option value="school">オンラインスクール</option>
+          <option value="speech">スピーチ・プレゼン指導、研修</option>
+          <option value="video">企業VP・ナレーション出演</option>
+          <option value="other">その他</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="company">会社名・団体名<span>必須</span></label>
+        <input type="text" id="company" name="company" autocomplete="organization" required>
+        <p class="hint">個人の方は「個人」とご記入ください。</p>
+      </div>
+      <div class="row">
+        <label for="name">お名前<span>必須</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="row">
+        <label for="email">メールアドレス<span>必須</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="row">
+        <label for="phone">電話番号<small>任意</small></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel">
+      </div>
+      <div class="row row--full">
+        <label for="message">ご相談の内容<span>必須</span></label>
+        <textarea id="message" name="message" rows="8" required placeholder="例）2月の展示会で、3分のブースプレゼンをお願いしたい。日程・会場・ご予算など、わかる範囲でお書きください。"></textarea>
+      </div>
+      <div class="privacy"><label><input type="checkbox" name="privacy" value="agreed" required><span>入力内容を確認し、個人情報の取り扱いに同意します。</span></label></div>
+      <button type="submit" class="submit">送信する</button>
+      <p class="status" id="contactFormStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
 
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html">HÉLMIO</a>
+        <p>株式会社HELMIO<br>〒107-0062 東京都港区南青山3丁目1番36号 青山丸竹ビル6F</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターナビゲーション"><a href="exhibition.html">展示会プレゼン</a><a href="professionals.html">キャスティング</a><a href="senzokunews.html">広報PR（専属ニュース室）</a><a href="index.html#business">採用広報・スクール</a><a href="column/">コラム</a><a href="company.html">会社概要</a><a href="audition.html">オーディション</a><a href="contact.html">ご相談・お見積り</a></nav>
+    </div>
+    <div class="footer-bottom">© 2026 HELMIO Inc.</div>
+  </div>
+</footer>
 
-        if (status) {
-          status.textContent = "送信しています…";
-          status.className = "contact-form-status";
-        }
+<script>
+(() => {
+  "use strict";
+  const btn = document.querySelector(".menu-button");
+  const nav = document.getElementById("siteNav");
+  btn?.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+  });
 
-        if (submitButton) submitButton.disabled = true;
+  const sel = document.getElementById("category");
+  const v = new URLSearchParams(location.search).get("category");
+  if (v && sel && sel.querySelector('option[value="' + CSS.escape(v) + '"]')) sel.value = v;
 
-        try {
-          const response = await fetch(form.action, {
-            method: "POST",
-            body: new FormData(form),
-            headers: { Accept: "application/json" }
-          });
-
-          const data = await response.json().catch(() => ({}));
-
-          if (!response.ok) {
-            const details = Array.isArray(data.errors)
-              ? data.errors.map((item) => item.message).filter(Boolean).join("\n")
-              : "";
-            throw new Error(details || data.error || "送信に失敗しました。時間を置いて再度お試しください。");
-          }
-
-          form.reset();
-          if (status) {
-            status.textContent = "お問い合わせを送信しました。内容を確認後、担当者よりご連絡します。";
-            status.className = "contact-form-status is-success";
-          }
-        } catch (error) {
-          if (status) {
-            status.textContent = error instanceof Error
-              ? error.message
-              : "送信に失敗しました。時間を置いて再度お試しください。";
-            status.className = "contact-form-status is-error";
-          }
-        } finally {
-          if (submitButton) submitButton.disabled = false;
-        }
-      });
-    })();
-  </script>
+  const form = document.getElementById("corporateContactForm");
+  const status = document.getElementById("contactFormStatus");
+  const submit = form?.querySelector('button[type="submit"]');
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    status.textContent = "送信しています…";
+    status.className = "status";
+    if (submit) submit.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const d = Array.isArray(data.errors) ? data.errors.map(e => e.message).filter(Boolean).join("\n") : "";
+        throw new Error(d || data.error || "送信に失敗しました。時間を置いて再度お試しください。");
+      }
+      form.reset();
+      status.textContent = "送信しました。内容を確認のうえ、担当よりご連絡します。";
+      status.className = "status is-success";
+    } catch (e) {
+      status.textContent = e instanceof Error ? e.message : "送信に失敗しました。時間を置いて再度お試しください。";
+      status.className = "status is-error";
+    } finally {
+      if (submit) submit.disabled = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>

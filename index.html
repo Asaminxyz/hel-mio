@@ -1,1810 +1,374 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HELMIO | 可能性は、想像の先にある。</title>
-  <meta name="description" content="株式会社HELMIO。採用広報支援、展示会・営業コミュニケーション支援、AI時代の「伝える力」教育を通して、人や企業のまだ伝わっていない価値を見つけ、言葉にし、届く形にします。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株式会社HELMIO｜展示会プレゼン・司会キャスティング・広報PR</title>
+<meta name="description" content="展示会のプレゼン、司会・アナウンサーのキャスティング、広報PR、採用広報、子ども向けスクール。企業が「話す場面」を、局アナ出身のアナウンサーと展示会マーケターのチームが台本から本番まで仕上げます。">
+<link rel="canonical" href="https://hel-mio.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HELMIO">
+<meta property="og:title" content="株式会社HELMIO｜展示会プレゼン・司会キャスティング・広報PR">
+<meta property="og:description" content="企業が「話す場面」を、局アナ出身のアナウンサーと展示会マーケターのチームが台本から本番まで仕上げます。">
+<meta property="og:url" content="https://hel-mio.com/">
+<meta property="og:image" content="https://hel-mio.com/assets/top/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#102f52;--gold:#b18a43;--gold-soft:#d8c18f;--ink:#18314d;--text:#334353;--muted:#66727e;--line:rgba(16,47,82,.16);--cream:#f6f3ed;--shadow:0 18px 48px rgba(16,47,82,.09)}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--text);font-family:"Noto Sans JP","Yu Gothic",sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.container{width:min(1180px,calc(100% - 64px));margin:0 auto}
+.section{padding:100px 0}.section--cream{background:var(--cream)}
+.label{margin-bottom:14px;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.h2{color:var(--ink);font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.4vw,44px);font-weight:500;line-height:1.5}
+.head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);gap:60px;align-items:end;margin-bottom:48px}
+.head>p{font-size:15.5px;line-height:2}
 
-  <style>
-    :root{
-      --paper:#f7f4ee;
-      --paper-soft:#fbfaf7;
-      --ink:#3e5863;
-      --ink-deep:#294752;
-      --muted:#5d737c;
-      --blue:#bfd3da;
-      --blue-mid:#9ebfca;
-      --blue-soft:#e6eef0;
-      --white:rgba(255,255,255,.90);
-      --line:rgba(82,106,116,.14);
-      --serif:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;
-      --sans:"Noto Sans JP","Yu Gothic",sans-serif;
-      --max:1180px;
-    }
+/* header */
+.site-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;min-height:86px;padding:14px 46px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{display:grid;gap:2px}.brand__name{color:var(--navy);font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;line-height:1;letter-spacing:.16em}.brand__sub{color:#74808b;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.site-nav{display:flex;align-items:center;gap:24px}.site-nav a{color:var(--navy);font-size:13px;font-weight:600}.site-nav a:not(.nav-contact):hover{color:var(--gold)}
+.site-nav .nav-contact{padding:11px 17px;color:#fff;background:var(--navy)}.site-nav .nav-contact:hover{background:var(--gold)}
+.menu-button{display:none;width:40px;height:36px;padding:5px;border:0;background:transparent;cursor:pointer}.menu-button span{display:block;height:1px;margin:6px 0;background:var(--navy)}
 
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      color:var(--ink);
-      background:var(--paper);
-      font-family:var(--serif);
-      -webkit-font-smoothing:antialiased;
-      text-rendering:optimizeLegibility;
-    }
-    img{max-width:100%;display:block}
-    a{color:inherit;text-decoration:none}
-    button,input,textarea{font:inherit}
-    [hidden]{display:none!important}
+/* hero */
+.hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+.hero__inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:52px;align-items:center}
+.hero h1{color:var(--ink);font-family:"Noto Serif JP",serif;font-size:clamp(30px,2.9vw,44px);font-weight:500;line-height:1.6}
+.hero h1 span{display:block}.hero h1 em{color:var(--gold);font-style:normal}
+.hero__lead{margin-top:22px;color:var(--ink);font-size:15.5px;font-weight:700;line-height:1.95}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none}
+.badges li{padding:5px 12px;border:1px solid var(--gold);color:var(--navy);font-size:13px;font-weight:700;background:#fff}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:700;transition:.2s}
+.button--primary{color:#fff;background:var(--navy)}.button--primary:hover{background:var(--gold)}
+.button--secondary{color:var(--navy);background:#fff;border-color:rgba(16,47,82,.34)}.button--secondary:hover{color:var(--gold);border-color:var(--gold)}
+.hero__visual{justify-self:end;width:100%;max-width:470px;aspect-ratio:1049/856;overflow:hidden;border:1px solid rgba(16,47,82,.08);background:#e8e2d7}
+.hero__visual img{width:100%;height:100%;object-fit:cover}
 
-    .wrap{width:min(var(--max),calc(100% - 96px));margin:0 auto}
-    .eyebrow{
-      font-family:var(--sans);
-      font-size:10px;
-      letter-spacing:.28em;
-      text-transform:uppercase;
-      color:#78909a;
-    }
-    .section-head{text-align:center;margin-bottom:70px}
-    .section-head .eyebrow{display:block;margin-bottom:21px}
-    .section-head h2{
-      margin:0;
-      color:var(--ink-deep);
-      font-weight:500;
-      font-size:clamp(28px,2.35vw,35px);
-      line-height:1.55;
-      letter-spacing:.12em;
-    }
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.svc{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:var(--shadow);transition:.2s}
+.svc:hover{transform:translateY(-3px)}
+.svc__media{aspect-ratio:16/10;overflow:hidden;background:#e8e2d7}.svc__media img{width:100%;height:100%;object-fit:cover}
+.svc__body{display:flex;flex:1;flex-direction:column;padding:26px 26px 24px}
+.svc__ask{color:var(--gold);font-size:13.5px;font-weight:700;letter-spacing:.04em}
+.svc h3{margin-top:6px;color:var(--ink);font-family:"Noto Serif JP",serif;font-size:clamp(19px,1.7vw,22px);font-weight:600;line-height:1.5}
+.svc p{margin-top:12px;font-size:14px;line-height:1.9}
+.svc__price{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);color:var(--navy);font-size:13px}
+.svc__price strong{font-family:"Noto Serif JP",serif;font-size:24px;font-weight:600;margin-right:2px}
+.svc__price small{display:block;color:var(--muted);font-size:12px}
+.svc__more{margin-top:14px;color:var(--navy);font-size:13.5px;font-weight:700}.svc__more::after{content:" →";color:var(--gold)}
+.other{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;padding:20px 24px;background:var(--cream);border-left:3px solid var(--gold);font-size:14px}
+.other strong{color:var(--ink)}.other a{margin-left:auto;color:var(--navy);font-weight:700;border-bottom:1px solid var(--gold)}
 
-    /* ---------- Header ---------- */
-    .site-header{
-      position:fixed;
-      z-index:50;
-      inset:0 0 auto;
-      height:68px;
-      border-bottom:1px solid rgba(82,106,116,.08);
-      background:rgba(247,244,238,.90);
-      backdrop-filter:blur(14px);
-    }
-    .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-    .logo{
-      font-family:var(--sans);
-      font-weight:600;
-      font-size:16px;
-      letter-spacing:.19em;
-      color:var(--ink-deep);
-    }
-    .nav-links{display:flex;align-items:center;gap:30px}
-    .nav-links a{
-      font-family:var(--sans);
-      font-size:10px;
-      letter-spacing:.17em;
-      color:#71858d;
-    }
+.biz{margin-top:56px}.biz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.biz-card{display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden;background:#fff;border:1px solid var(--line);transition:.2s}.biz-card:hover{border-color:var(--gold)}
+.biz-card__media{background:#e8e2d7}.biz-card__media img{width:100%;height:100%;object-fit:cover}
+.biz-card__body{padding:22px 24px}.biz-card h3{margin-top:4px;color:var(--ink);font-family:"Noto Serif JP",serif;font-size:19px;font-weight:600;line-height:1.5}.biz-card p{margin-top:8px;font-size:13.5px;line-height:1.85}
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.why{padding:30px 28px;background:#fff;border:1px solid var(--line)}
+.why__no{color:var(--gold-soft);font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1}
+.why h3{margin:12px 0 10px;color:var(--ink);font-family:"Noto Serif JP",serif;font-size:20px;font-weight:600;line-height:1.55}
+.why p{font-size:14px;line-height:1.95}
 
-    /* ---------- Hero ---------- */
-    .hero{
-      min-height:740px;
-      height:100svh;
-      position:relative;
-      display:flex;
-      align-items:center;
-      overflow:hidden;
-      isolation:isolate;
-    }
-    .hero-inner{position:relative;z-index:3;padding-top:34px}
-    .hero-meta{display:flex;align-items:center;gap:24px;margin-bottom:35px}
-    .hero-meta .eyebrow{font-size:11px;letter-spacing:.16em}
-    .hero-partner{
-      font-family:var(--sans);
-      font-size:13px;
-      letter-spacing:.07em;
-      color:#647a83;
-      padding-left:24px;
-      border-left:1px solid rgba(82,106,116,.18);
-    }
-    .hero-title{
-      margin:0;
-      color:var(--ink-deep);
-      font-size:clamp(48px,4.55vw,68px);
-      font-weight:500;
-      line-height:1.58;
-      letter-spacing:.07em;
-    }
-    .hero-title span{display:block}
-    .hero-note{
-      margin-top:28px;
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.31em;
-      color:#8ba0a8;
-    }
-    .hero-field{
-      position:absolute;
-      right:-2%;
-      bottom:3%;
-      width:min(58vw,840px);
-      height:340px;
-      z-index:1;
-      pointer-events:none;
-      transition:transform .5s cubic-bezier(.2,.8,.2,1);
-    }
-    .hero-current{width:100%;height:100%;overflow:visible}
-    .current-line,.route-line{fill:none;stroke-linecap:round}
-    .current-line{
-      stroke:#9ebfca;
-      stroke-width:1.15;
-      opacity:.55;
-      stroke-dasharray:1;
-      stroke-dashoffset:1;
-      animation:draw 1.9s ease forwards;
-    }
-    .current-line.b{opacity:.28;animation-delay:.25s}
-    .route-line{
-      stroke:#aac8d1;
-      stroke-width:1;
-      opacity:.78;
-      stroke-dasharray:1;
-      stroke-dashoffset:1;
-      animation:draw 1.8s ease .55s forwards;
-    }
-    .route-point{
-      fill:#92b3bf;
-      opacity:0;
-      animation:pointIn .5s ease forwards,pulse 4.2s ease-in-out infinite;
-    }
-    .p1{animation-delay:1.45s,2.3s}.p2{animation-delay:1.65s,2.7s}.p3{animation-delay:1.9s,3.1s}
-    .orb{position:absolute;border-radius:50%;background:#c5dbe2;opacity:.35;animation:float 7.5s ease-in-out infinite}
-    .orb.a{width:76px;height:76px;right:13%;top:19%;opacity:.25}
-    .orb.b{width:18px;height:18px;right:35%;top:10%;animation-delay:-2.2s}
-    .orb.c{width:9px;height:9px;right:5%;top:50%;opacity:.56;animation-delay:-4s}
-    .hero-field-word{
-      position:absolute;
-      right:4%;
-      bottom:3%;
-      font-family:var(--sans);
-      font-size:8px;
-      letter-spacing:.42em;
-      color:#9bb1b9;
-    }
-    .scroll{
-      position:absolute;
-      right:48px;
-      bottom:28px;
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.25em;
-      color:#91a2a9;
-      animation:scrollPulse 2.4s ease-in-out infinite;
-    }
+/* works */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.work{padding:24px 24px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.work span{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.work strong{display:block;margin-top:4px;color:var(--navy);font-family:"Noto Serif JP",serif;font-size:19px;font-weight:600;line-height:1.5}
+.work small{display:block;color:var(--muted);font-size:12.5px}
+.note{margin-top:16px;color:var(--muted);font-size:12px}
+.center{display:flex;justify-content:center;margin-top:30px}
 
-    /* ---------- Message ---------- */
-    .message{
-      min-height:590px;
-      padding:96px 24px 82px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      overflow:hidden;
-    }
-    .message-inner{max-width:920px}
-    .message-copy{
-      margin:0;
-      font-size:clamp(21px,1.8vw,28px);
-      line-height:2.5;
-      letter-spacing:.10em;
-      color:#5b717b;
-    }
-    .message-line{display:block}
-    .message-line:last-child{font-weight:600;color:var(--ink-deep)}
-    .message-art{
-      width:min(500px,72vw);
-      margin:36px auto 0;
-      opacity:.76;
-      animation:float 8s ease-in-out infinite;
-    }
+/* talents */
+.talents{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.talent{display:block}.talent__img{aspect-ratio:4/5;overflow:hidden;background:#ece7de}.talent__img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:.3s}
+.talent:hover img{transform:scale(1.04)}
+.talent strong{display:block;margin-top:10px;color:var(--ink);font-family:"Noto Serif JP",serif;font-size:16px;font-weight:600}
+.talent small{display:block;color:var(--muted);font-size:12px;line-height:1.6}
 
-    /* ---------- About ---------- */
-    .about{padding:126px 0 142px}
-    .about-grid{max-width:1030px;margin:0 auto}
-    .about-row{
-      display:grid;
-      grid-template-columns:1fr 1.18fr;
-      align-items:center;
-      gap:74px;
-      min-height:325px;
-    }
-    .about-row + .about-row{margin-top:78px}
-    .about-row.reverse{grid-template-columns:1.18fr 1fr}
-    .about-visual{
-      height:300px;
-      border-radius:15px;
-      overflow:hidden;
-      border:1px solid rgba(82,106,116,.10);
-      background:#edf0ef;
-    }
-    .about-visual img{width:100%;height:100%;object-fit:cover}
-    .mission-visual img{object-position:center 53%}
-    .vision-visual img{object-position:center center}
-    .about-copy .eyebrow{display:block;margin-bottom:28px}
-    .about-copy h3,.value h3{
-      margin:0;
-      color:var(--ink-deep);
-      font-size:clamp(27px,2.25vw,34px);
-      font-weight:500;
-      line-height:1.9;
-      letter-spacing:.072em;
-    }
-    .value{max-width:860px;margin:108px auto 0;text-align:center}
-    .value .eyebrow{display:block;margin-bottom:27px}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;counter-reset:f}
+.flow li{position:relative;padding:24px 22px;background:#fff;border:1px solid var(--line);counter-increment:f}
+.flow li::before{content:"0" counter(f);display:block;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1;margin-bottom:10px}
+.flow strong{display:block;color:var(--ink);font-size:16px}.flow p{margin-top:6px;font-size:13.5px;line-height:1.85}
 
-    /* ---------- Service ---------- */
-    .service{padding:122px 0 146px;background:var(--paper-soft)}
-    .service .section-head{margin-bottom:38px}
-    .service-intro{
-      max-width:760px;
-      margin:0 auto 60px;
-      text-align:center;
-      font-size:14px;
-      line-height:2.15;
-      letter-spacing:.05em;
-      color:#64777f;
-    }
-    .service-grid{
-      max-width:980px;
-      margin:0 auto;
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:24px;
-    }
-    .service-card{
-      min-height:340px;
-      padding:42px 34px 30px;
-      display:flex;
-      flex-direction:column;
-      border:1px solid rgba(82,106,116,.13);
-      border-radius:18px;
-      background:var(--white);
-      transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
-    }
-    .service-card:hover{
-      transform:translateY(-4px);
-      box-shadow:0 18px 48px rgba(82,106,116,.08);
-      border-color:rgba(82,106,116,.19);
-    }
-    .service-no{
-      font-family:var(--sans);
-      font-size:10px;
-      letter-spacing:.22em;
-      color:#67838d;
-      margin-bottom:24px;
-    }
-    .service-card h3{
-      margin:0 0 22px;
-      color:var(--ink-deep);
-      font-size:clamp(20px,1.6vw,26px);
-      line-height:1.62;
-      letter-spacing:.065em;
-      font-weight:500;
-    }
-    .service-card p{
-      margin:0;
-      color:#5d727b;
-      font-size:13px;
-      line-height:2.03;
-      letter-spacing:.04em;
-    }
-    .service-link{
-      margin-top:auto;
-      padding-top:22px;
-      border-top:1px solid var(--line);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      font-family:var(--sans);
-      font-size:10px;
-      letter-spacing:.14em;
-      color:#67838d;
-    }
+/* contact */
+.contact{padding:96px 0;background:var(--navy);color:#fff;text-align:center}
+.contact .label{color:var(--gold-soft)}
+.contact h2{font-family:"Noto Serif JP",serif;font-size:clamp(26px,3vw,38px);font-weight:500;line-height:1.6}
+.contact p{margin-top:16px;color:rgba(255,255,255,.82);font-size:15px}
+.contact .buttons{justify-content:center}
+.contact .button--primary{background:var(--gold)}.contact .button--primary:hover{background:#fff;color:var(--navy)}
+.contact .button--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 
-    /* ---------- Story ---------- */
-    .story{padding:128px 0 150px;background:#f9f8f4}
-    .story-layout{
-      max-width:1080px;
-      margin:0 auto;
-      display:grid;
-      grid-template-columns:minmax(300px,.82fr) minmax(0,1.18fr);
-      gap:82px;
-      align-items:start;
-    }
-    .story-portrait{position:sticky;top:112px}
-    .portrait-photo{
-      aspect-ratio:4/5;
-      border-radius:16px;
-      overflow:hidden;
-      border:1px solid rgba(82,106,116,.10);
-      background:#edf0ef;
-    }
-    .portrait-photo img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      object-position:center 28%;
-    }
-    .portrait-caption{padding:24px 4px 0}
-    .founder-name{
-      margin:0 0 8px;
-      color:var(--ink-deep);
-      font-size:22px;
-      font-weight:500;
-      letter-spacing:.11em;
-    }
-    .portrait-caption small{
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.13em;
-      color:#85949b;
-    }
-    .founder-intro{
-      margin:23px 0 0;
-      color:#64777f;
-      font-size:13px;
-      line-height:2;
-      letter-spacing:.035em;
-    }
-    .story-history{position:relative;padding-right:64px}
-    .story-history:after{
-      content:"";
-      position:absolute;
-      right:24px;
-      top:3px;
-      bottom:3px;
-      width:1px;
-      background:#abc5ce;
-    }
-    .story-chapter{
-      position:relative;
-      padding:0 46px 42px 0;
-      margin-bottom:34px;
-      border-bottom:1px solid rgba(82,106,116,.09);
-    }
-    .story-chapter:last-child{margin-bottom:0;border-bottom:0}
-    .story-dot{
-      position:absolute;
-      right:19px;
-      top:8px;
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      border:1.5px solid #75929d;
-      background:#f9f8f4;
-      transform:translateX(50%);
-      z-index:2;
-    }
-    .story-chapter:last-child .story-dot{background:#9ebfca}
-    .story-meta{
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.17em;
-      color:#829ba5;
-      margin-bottom:13px;
-    }
-    .story-chapter h3{
-      margin:0 0 17px;
-      color:var(--ink-deep);
-      font-size:20px;
-      line-height:1.65;
-      letter-spacing:.055em;
-      font-weight:500;
-    }
-    .story-chapter p{
-      margin:0;
-      color:#627780;
-      font-size:13px;
-      line-height:2.05;
-      letter-spacing:.035em;
-    }
-    .story-chapter p + p{margin-top:13px}
-    .story-chapter .em{color:#526f7a;font-weight:500}
+/* footer */
+.site-footer{padding:56px 0 30px;background:#0b2440;color:rgba(255,255,255,.8);font-size:13px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px}
+.footer-logo{color:#fff;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;letter-spacing:.16em}
+.footer-brand p{margin-top:6px;line-height:1.8}
+.footer-nav{display:grid;grid-template-columns:repeat(2,auto);gap:8px 36px;align-content:start}.footer-nav a:hover{color:var(--gold-soft)}
+.footer-bottom{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:rgba(255,255,255,.6)}
 
-    .story-end{
-      max-width:840px;
-      margin:94px auto 0;
-      padding-top:56px;
-      border-top:1px solid var(--line);
-      text-align:center;
-    }
-    .story-belief{
-      margin:0 0 48px;
-      color:var(--ink-deep);
-      font-size:clamp(27px,2.35vw,36px);
-      line-height:1.85;
-      letter-spacing:.085em;
-      font-weight:500;
-    }
-    .take{
-      margin:0 0 28px;
-      color:var(--ink-deep);
-      font-family:var(--sans);
-      font-size:clamp(38px,4vw,58px);
-      letter-spacing:.08em;
-    }
-    .story-end p{
-      margin:0;
-      color:#627780;
-      font-size:14px;
-      line-height:2.15;
-      letter-spacing:.035em;
-    }
-    .story-end p + p{margin-top:8px}
-    .profile-link{
-      display:inline-block;
-      margin-top:28px;
-      padding-bottom:6px;
-      border-bottom:1px solid #70858e;
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.16em;
-      color:#647a83;
-    }
-
-    /* ---------- Personal note ---------- */
-    .note{padding:124px 0 146px;background:var(--paper)}
-    .note-head{
-      display:flex;
-      align-items:flex-end;
-      justify-content:space-between;
-      gap:36px;
-      margin-bottom:48px;
-    }
-    .note-head-left .eyebrow{display:block;margin-bottom:18px}
-    .note-head h2{
-      margin:0;
-      color:var(--ink-deep);
-      font-size:clamp(34px,3.3vw,50px);
-      line-height:1.2;
-      letter-spacing:.12em;
-      font-weight:500;
-    }
-    .note-owner{
-      margin:14px 0 0;
-      font-family:var(--sans);
-      color:#87979d;
-      font-size:11px;
-      letter-spacing:.06em;
-    }
-    .note-all{
-      padding-bottom:8px;
-      font-family:var(--sans);
-      font-size:11px;
-      font-weight:600;
-      letter-spacing:.08em;
-      color:#6f8b96;
-      white-space:nowrap;
-    }
-    .note-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:24px;
-    }
-    .note-card{
-      min-width:0;
-      border-radius:18px;
-      overflow:hidden;
-      background:rgba(255,255,255,.78);
-      border:1px solid rgba(82,106,116,.08);
-      box-shadow:0 12px 30px rgba(82,106,116,.05);
-      transition:transform .24s ease,box-shadow .24s ease;
-    }
-    .note-card:hover{
-      transform:translateY(-4px);
-      box-shadow:0 18px 38px rgba(82,106,116,.09);
-    }
-    .note-thumb{
-      aspect-ratio:1.55/1;
-      position:relative;
-      overflow:hidden;
-      background:#edf2f3;
-    }
-    .note-thumb img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-    }
-    .note-thumb--placeholder:before,
-    .note-thumb--placeholder:after{
-      content:"";
-      position:absolute;
-      border-radius:50%;
-    }
-    .note-thumb--placeholder:before{
-      width:74%;
-      height:74%;
-      right:-20%;
-      top:-32%;
-      background:rgba(157,192,203,.40);
-    }
-    .note-thumb--placeholder:after{
-      width:72%;
-      height:72%;
-      left:-30%;
-      bottom:-42%;
-      background:rgba(218,229,232,.82);
-    }
-    .note-thumb .thumb-line{
-      position:absolute;
-      left:10%;
-      right:10%;
-      bottom:28%;
-      height:1px;
-      background:#93b6c2;
-      transform:rotate(-7deg);
-      z-index:2;
-    }
-    .note-thumb .thumb-kicker{
-      position:absolute;
-      left:20px;
-      top:18px;
-      z-index:3;
-      font-family:var(--sans);
-      font-size:8px;
-      letter-spacing:.23em;
-      color:#78939e;
-    }
-    .note-thumb .thumb-title{
-      position:absolute;
-      left:20px;
-      right:18px;
-      bottom:22px;
-      z-index:3;
-      color:#46626e;
-      font-size:16px;
-      line-height:1.55;
-      letter-spacing:.045em;
-      font-weight:500;
-    }
-    .note-body{padding:22px 21px 20px}
-    .note-body h3{
-      margin:0;
-      color:var(--ink-deep);
-      font-family:var(--sans);
-      font-size:14px;
-      line-height:1.75;
-      letter-spacing:.025em;
-      font-weight:600;
-      display:-webkit-box;
-      -webkit-line-clamp:3;
-      -webkit-box-orient:vertical;
-      overflow:hidden;
-    }
-    .note-meta{
-      margin-top:13px;
-      font-family:var(--sans);
-      font-size:10px;
-      letter-spacing:.05em;
-      color:#94a1a6;
-    }
-    .note-empty{
-      grid-column:1/-1;
-      padding:44px 0 12px;
-      color:#8a999f;
-      font-family:var(--sans);
-      font-size:12px;
-      letter-spacing:.06em;
-      border-top:1px solid var(--line);
-    }
-
-    /* ---------- Contact ---------- */
-    .contact{padding:116px 0;text-align:center;background:var(--blue)}
-    .contact .eyebrow{display:block;margin-bottom:21px;color:#66818c}
-    .contact h2{
-      margin:0 0 27px;
-      color:var(--ink-deep);
-      font-size:clamp(28px,2.35vw,36px);
-      line-height:1.8;
-      letter-spacing:.085em;
-      font-weight:500;
-    }
-    .contact p{
-      margin:0 0 34px;
-      color:#617984;
-      font-size:13px;
-      line-height:2.1;
-      letter-spacing:.04em;
-    }
-    .contact-link{
-      display:inline-block;
-      padding-bottom:7px;
-      border-bottom:1px solid var(--ink-deep);
-      font-family:var(--sans);
-      font-size:10px;
-      letter-spacing:.18em;
-      color:var(--ink-deep);
-    }
-
-    /* ---------- Footer ---------- */
-    footer{
-      padding:56px 0 28px;
-      background:#607985;
-      color:#f7fafb;
-      font-family:var(--sans);
-    }
-    .footer-top{
-      display:flex;
-      justify-content:space-between;
-      gap:44px;
-      margin-bottom:52px;
-    }
-    .footer-logo{font-size:21px;font-weight:600;letter-spacing:.22em}
-    .footer-copy{
-      margin-top:12px;
-      font-family:var(--serif);
-      font-size:12px;
-      letter-spacing:.05em;
-      color:#dce5e8;
-    }
-    .footer-links{
-      display:grid;
-      grid-template-columns:repeat(2,auto);
-      gap:11px 34px;
-      font-size:10px;
-      color:#e2e9eb;
-    }
-    .legal{
-      padding-top:21px;
-      border-top:1px solid rgba(255,255,255,.13);
-      font-size:9px;
-      line-height:1.9;
-      color:#d7e0e3;
-    }
-
-    /* ---------- Motion ---------- */
-    .reveal{
-      opacity:0;
-      transform:translateY(14px);
-      transition:opacity .75s ease,transform .75s ease;
-    }
-    .reveal.show{opacity:1;transform:none}
-    .hero-reveal{
-      opacity:0;
-      transform:translateY(12px);
-      animation:heroIn .75s ease forwards;
-    }
-    .hero-reveal.r1{animation-delay:.18s}
-    .hero-reveal.r2{animation-delay:.34s}
-    .hero-reveal.r3{animation-delay:.56s}
-    .hero-reveal.r4{animation-delay:.76s}
-    .hero-reveal.r5{animation-delay:1s}
-
-    @keyframes heroIn{to{opacity:1;transform:none}}
-    @keyframes draw{to{stroke-dashoffset:0}}
-    @keyframes pointIn{to{opacity:.84}}
-    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.32)}}
-    @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,-7px)}}
-    @keyframes scrollPulse{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:.9;transform:translateY(5px)}}
-
-    @media(max-width:1000px){
-      .wrap{width:min(var(--max),calc(100% - 64px))}
-      .note-grid{grid-template-columns:repeat(2,1fr)}
-    }
-
-    @media(max-width:760px){
-      .wrap{width:calc(100% - 40px)}
-      .site-header{height:58px}
-      .nav-links{display:none}
-
-      .hero{min-height:680px;height:100svh}
-      .hero-meta{display:block;margin-bottom:31px}
-      .hero-partner{border:0;padding:10px 0 0;font-size:12px}
-      .hero-title{font-size:42px;line-height:1.53;letter-spacing:.052em}
-      .hero-field{width:118vw;height:325px;right:-46vw;bottom:2vh;opacity:.78}
-      .hero-field-word{display:none}
-      .scroll{right:20px}
-
-      .message{min-height:540px;padding:78px 20px 70px}
-      .message-copy{font-size:20px;line-height:2.25;letter-spacing:.065em}
-
-      .about{padding:98px 0 112px}
-      .section-head{margin-bottom:56px}
-      .section-head h2{font-size:27px}
-      .about-row,.about-row.reverse{grid-template-columns:1fr;gap:42px;min-height:0}
-      .about-row + .about-row{margin-top:88px}
-      .about-row.reverse .about-copy{order:2}
-      .about-row.reverse .about-visual{order:1}
-      .about-visual{height:220px}
-      .about-copy h3,.value h3{font-size:25px}
-      .value{text-align:left;margin-top:88px}
-
-      .service{padding:98px 0 112px}
-      .service-intro{text-align:left;font-size:13px;margin-bottom:48px}
-      .service-grid{grid-template-columns:1fr}
-      .service-card{min-height:326px;padding:36px 27px 28px}
-      .service-card h3{font-size:23px}
-
-      .story{padding:102px 0 118px}
-      .story-layout{display:block}
-      .story-portrait{position:relative;top:auto;margin-bottom:60px}
-      .portrait-photo{max-width:360px}
-      .story-history{padding:0 0 0 24px;border-left:1.5px solid #abc5ce}
-      .story-history:after{display:none}
-      .story-chapter{padding:0!important;margin:0 0 48px;border:0}
-      .story-dot{left:-25px;right:auto;top:8px;transform:translateX(-50%)}
-      .story-meta,.story-chapter h3,.story-chapter p{margin-left:16px}
-      .story-chapter h3{font-size:19px}
-      .story-end{margin-top:68px;padding-top:48px;text-align:left}
-      .story-belief{font-size:27px}
-      .take{font-size:39px}
-
-      .note{padding:96px 0 108px}
-      .note-head{align-items:flex-start;margin-bottom:38px}
-      .note-head h2{font-size:34px}
-      .note-all{padding-top:34px}
-      .note-grid{
-        display:flex;
-        gap:16px;
-        overflow-x:auto;
-        padding:0 20px 12px;
-        margin:0 -20px;
-        scroll-snap-type:x mandatory;
-        scrollbar-width:none;
-      }
-      .note-grid::-webkit-scrollbar{display:none}
-      .note-card{flex:0 0 78vw;scroll-snap-align:start}
-      .note-empty{min-width:100%}
-
-      .contact{padding:88px 0}
-      .contact h2{font-size:27px}
-
-      .footer-top{display:block}
-      .footer-links{margin-top:34px}
-    }
-
-    @media(prefers-reduced-motion:reduce){
-      *,*:before,*:after{
-        animation:none!important;
-        transition:none!important;
-        scroll-behavior:auto!important;
-      }
-      .reveal,.hero-reveal{opacity:1;transform:none}
-      .current-line,.route-line{stroke-dashoffset:0}
-      .route-point{opacity:.84}
-    }
-
-    /* ---------- v16: conversion-oriented top page ---------- */
-    .hero-subcopy{
-      max-width:720px;
-      margin:30px 0 0;
-      color:#667c85;
-      font-size:15px;
-      line-height:2;
-      letter-spacing:.04em;
-    }
-    .hero-services{
-      margin-top:15px;
-      font-family:var(--sans);
-      font-size:10px;
-      letter-spacing:.16em;
-      color:#879aa2;
-    }
-    .hero-actions{
-      display:flex;
-      gap:14px;
-      margin-top:32px;
-    }
-    .hero-button{
-      min-width:150px;
-      padding:14px 20px 13px;
-      border:1px solid rgba(64,93,105,.30);
-      border-radius:999px;
-      font-family:var(--sans);
-      font-size:10px;
-      letter-spacing:.14em;
-      text-align:center;
-      transition:background .2s ease,color .2s ease,transform .2s ease;
-    }
-    .hero-button.primary{
-      background:var(--ink-deep);
-      color:#fff;
-      border-color:var(--ink-deep);
-    }
-    .hero-button:hover{transform:translateY(-2px)}
-    .service-lead{
-      max-width:820px;
-      margin:0 auto 62px;
-      text-align:center;
-    }
-    .service-lead strong{
-      display:block;
-      margin-bottom:17px;
-      color:var(--ink-deep);
-      font-size:clamp(22px,1.8vw,28px);
-      font-weight:500;
-      letter-spacing:.06em;
-      line-height:1.8;
-    }
-    .service-lead p{
-      margin:0;
-      color:#657981;
-      font-size:13px;
-      line-height:2;
-      letter-spacing:.04em;
-    }
-
-    .expertise{
-      padding:132px 0 142px;
-      background:var(--paper);
-    }
-    .expertise-grid{
-      max-width:1030px;
-      margin:0 auto;
-      display:grid;
-      grid-template-columns:.88fr 1.12fr;
-      gap:92px;
-      align-items:center;
-    }
-    .expertise-steps{
-      display:grid;
-      gap:3px;
-    }
-    .expertise-word{
-      color:var(--ink-deep);
-      font-size:clamp(34px,3.1vw,49px);
-      line-height:1.5;
-      letter-spacing:.10em;
-      font-weight:500;
-    }
-    .expertise-word:nth-child(2){padding-left:30px}
-    .expertise-word:nth-child(3){padding-left:60px}
-    .expertise-word:nth-child(4){padding-left:90px}
-    .expertise-copy .eyebrow{display:block;margin-bottom:26px}
-    .expertise-copy h2{
-      margin:0 0 28px;
-      color:var(--ink-deep);
-      font-size:clamp(26px,2.15vw,33px);
-      line-height:1.8;
-      letter-spacing:.07em;
-      font-weight:500;
-    }
-    .expertise-copy p{
-      margin:0;
-      color:#62767e;
-      font-size:14px;
-      line-height:2.15;
-      letter-spacing:.035em;
-    }
-    .expertise-copy p + p{margin-top:15px}
-
-    .message-v16{
-      min-height:620px;
-      padding:112px 24px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      background:var(--paper-soft);
-    }
-    .message-v16 .message-copy{line-height:2.35}
-    .message-v16 .message-line:last-child{
-      margin-top:8px;
-      font-weight:600;
-      color:var(--ink-deep);
-    }
-
-    .story-intro{
-      max-width:720px;
-      margin:-24px auto 74px;
-      text-align:center;
-      color:#778990;
-      font-size:13px;
-      line-height:2;
-      letter-spacing:.04em;
-    }
-    .story-end .vision-line{
-      margin-top:36px;
-      padding-top:34px;
-      border-top:1px solid var(--line);
-      color:#607983;
-      font-size:16px;
-      line-height:1.9;
-      letter-spacing:.07em;
-    }
-    .story-end .vision-line strong{
-      color:var(--ink-deep);
-      font-weight:500;
-    }
-
-    .note-caption{
-      margin:14px 0 0;
-      color:#87979d;
-      font-family:var(--sans);
-      font-size:11px;
-      letter-spacing:.04em;
-    }
-
-    @media(max-width:760px){
-      .hero-subcopy{font-size:13px;line-height:1.9}
-      .hero-services{line-height:1.9}
-      .hero-actions{flex-wrap:wrap}
-      .hero-button{min-width:0;flex:1 1 140px}
-      .service-lead{text-align:left;margin-bottom:46px}
-      .service-lead strong{font-size:22px}
-      .expertise{padding:98px 0 108px}
-      .expertise-grid{grid-template-columns:1fr;gap:58px}
-      .expertise-word{font-size:34px}
-      .expertise-word:nth-child(2){padding-left:18px}
-      .expertise-word:nth-child(3){padding-left:36px}
-      .expertise-word:nth-child(4){padding-left:54px}
-      .message-v16{min-height:540px;padding:88px 20px}
-      .story-intro{text-align:left;margin:-18px 0 54px}
-    }
-
-
-    /* ---------- v17: service hierarchy / experience / visible note ---------- */
-    .service-grid--primary{
-      grid-template-columns:repeat(3,1fr);
-      max-width:1120px;
-    }
-    .service-card.primary-service{
-      min-height:390px;
-    }
-    .service-card .service-kicker{
-      margin:-6px 0 18px;
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.16em;
-      color:#8aa0a8;
-    }
-    .other-service{
-      max-width:1120px;
-      margin:26px auto 0;
-      padding:26px 30px;
-      border-top:1px solid rgba(82,106,116,.15);
-      border-bottom:1px solid rgba(82,106,116,.15);
-      display:grid;
-      grid-template-columns:180px 1fr auto;
-      align-items:center;
-      gap:28px;
-    }
-    .other-service-label{
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.18em;
-      color:#81959d;
-    }
-    .other-service h3{
-      margin:0 0 6px;
-      color:var(--ink-deep);
-      font-size:19px;
-      font-weight:500;
-      letter-spacing:.055em;
-    }
-    .other-service p{
-      margin:0;
-      color:#687c84;
-      font-size:12px;
-      line-height:1.9;
-      letter-spacing:.03em;
-    }
-    .other-service a{
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.14em;
-      color:#6f8892;
-      white-space:nowrap;
-    }
-
-    .experience{
-      padding:112px 0 122px;
-      background:#fcfbf8;
-    }
-    .experience-top{
-      margin-bottom:62px;
-    }
-    .experience-top .eyebrow{
-      display:block;
-      margin-bottom:24px;
-      color:#a57f4e;
-    }
-    .experience-top h2{
-      margin:0;
-      color:var(--ink-deep);
-      font-size:clamp(28px,2.35vw,35px);
-      font-weight:500;
-      letter-spacing:.12em;
-      line-height:1.55;
-    }
-    .experience-top p{
-      margin:0 0 7px;
-      color:#5c727b;
-      font-size:14px;
-      line-height:2;
-      letter-spacing:.035em;
-    }
-    .experience-note{
-      margin-top:10px!important;
-      font-family:var(--sans);
-      font-size:9px!important;
-      letter-spacing:.04em!important;
-      color:#94a2a8!important;
-    }
-    .experience-list{
-      display:grid;
-      grid-template-columns:repeat(5,1fr);
-      border-top:1px solid #cfd9dd;
-      border-bottom:1px solid #cfd9dd;
-    }
-    .experience-item{
-      min-height:156px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      padding:22px 16px;
-      border-right:1px solid #d8e0e3;
-      color:#425f6b;
-      font-family:var(--sans);
-      font-size:16px;
-      font-weight:600;
-      letter-spacing:.03em;
-    }
-    .experience-item:last-child{border-right:0}
-
-    .note{
-      display:block!important;
-    }
-    .note[hidden]{display:block!important}
-    .note-grid{
-      grid-template-columns:repeat(3,1fr);
-    }
-    .note-empty{
-      padding:0;
-      border:0;
-    }
-    .note-placeholder-card{
-      border-radius:18px;
-      overflow:hidden;
-      background:rgba(255,255,255,.76);
-      border:1px solid rgba(82,106,116,.08);
-      box-shadow:0 12px 30px rgba(82,106,116,.05);
-    }
-    .note-placeholder-card .note-thumb{
-      aspect-ratio:1.55/1;
-    }
-    .note-placeholder-card .note-body{
-      min-height:128px;
-    }
-    .note-placeholder-card .note-body h3{
-      color:#607983;
-      font-family:var(--serif);
-      font-weight:500;
-    }
-    .note-soon{
-      margin-top:13px;
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.08em;
-      color:#9aa7ac;
-    }
-
-    @media(max-width:1000px){
-      .service-grid--primary{grid-template-columns:1fr}
-      .experience-list{grid-template-columns:repeat(2,1fr)}
-      .experience-item:nth-child(2n){border-right:0}
-      .experience-item:nth-child(n+3){border-top:1px solid #d8e0e3}
-      .experience-item:last-child{
-        grid-column:1/-1;
-        border-right:0;
-      }
-    }
-
-    @media(max-width:760px){
-      .other-service{
-        grid-template-columns:1fr;
-        gap:10px;
-        padding:24px 4px;
-      }
-      .experience{padding:92px 0 102px}
-      .experience-top{
-        margin-bottom:42px;
-      }
-      .experience-top h2{font-size:27px}
-      .experience-list{grid-template-columns:1fr}
-      .experience-item{
-        min-height:100px;
-        justify-content:flex-start;
-        text-align:left;
-        border-right:0!important;
-        border-top:1px solid #d8e0e3;
-        padding:20px 4px;
-      }
-      .experience-item:first-child{border-top:0}
-      .experience-item:last-child{grid-column:auto}
-      .note-grid{
-        display:flex;
-        grid-template-columns:none;
-      }
-      .note-placeholder-card{flex:0 0 78vw}
-    }
-
-
-    .service-card p strong{
-      color:var(--ink-deep);
-      font-weight:500;
-    }
-    .education-credit{
-      display:block;
-      margin-top:12px;
-      font-family:var(--sans);
-      font-size:10px;
-      line-height:1.8;
-      letter-spacing:.03em;
-      color:#70858d;
-    }
-
-
-    /* ======================================================
-       v22 FINAL OVERRIDES
-       ====================================================== */
-
-    /* Slightly deeper body copy, without using pure black */
-    body{color:#3e5863}
-    .service-card p,
-    .expertise-copy p,
-    .story-chapter p,
-    .story-end p,
-    .service-lead p,
-    .contact p{color:#506a74}
-
-    /* SERVICE: 3 main pillars + one secondary service */
-    .service-grid--primary{
-      grid-template-columns:repeat(3,1fr);
-      max-width:1120px;
-    }
-    .service-card.primary-service{min-height:420px}
-    .service-card .service-kicker{
-      margin:-6px 0 18px;
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.16em;
-      color:#6f8790;
-    }
-    .service-card p strong{
-      color:var(--ink-deep);
-      font-weight:500;
-    }
-
-    .other-service{
-      max-width:1120px;
-      margin:28px auto 0;
-      padding:27px 30px;
-      border-top:1px solid rgba(70,95,105,.16);
-      border-bottom:1px solid rgba(70,95,105,.16);
-      display:grid;
-      grid-template-columns:180px 1fr auto;
-      align-items:center;
-      gap:28px;
-    }
-    .other-service-label{
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.18em;
-      color:#6d858e;
-    }
-    .other-service h3{
-      margin:0 0 6px;
-      color:var(--ink-deep);
-      font-size:19px;
-      font-weight:500;
-      letter-spacing:.055em;
-    }
-    .other-service p{
-      margin:0;
-      color:#536d76;
-      font-size:12px;
-      line-height:1.9;
-      letter-spacing:.03em;
-    }
-    .other-service a{
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.14em;
-      color:#667f89;
-      white-space:nowrap;
-    }
-
-    /* OUR EXPERTISE */
-    .expertise-copy h2{
-      white-space:nowrap;
-    }
-
-    /* SELECTED EXPERIENCE */
-    .experience{
-      padding:112px 0 122px;
-      background:#fcfbf8;
-    }
-    .experience-top{
-      margin-bottom:52px;
-    }
-    .experience-top .eyebrow{
-      display:block;
-      margin-bottom:21px;
-      color:#9b7d55;
-    }
-    .experience-top h2{
-      margin:0;
-      color:var(--ink-deep);
-      font-size:clamp(28px,2.35vw,35px);
-      font-weight:500;
-      line-height:1.55;
-      letter-spacing:.12em;
-    }
-    .experience-list{
-      display:grid;
-      grid-template-columns:repeat(5,1fr);
-      border-top:1px solid #cfd9dd;
-      border-bottom:1px solid #cfd9dd;
-    }
-    .experience-item{
-      min-height:156px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      padding:22px 16px;
-      border-right:1px solid #d8e0e3;
-      color:#385763;
-      font-family:var(--sans);
-      font-size:15px;
-      font-weight:600;
-      letter-spacing:.03em;
-    }
-    .experience-item:last-child{border-right:0}
-
-    /* STORY: slightly calmer, editorial */
-    .story-intro{
-      max-width:760px;
-      margin:-24px auto 74px;
-      text-align:center;
-      color:#687c84;
-      font-size:13px;
-      line-height:2;
-      letter-spacing:.04em;
-    }
-
-    /* NOTE stays visible before CONTACT */
-    .note{display:block!important}
-    .note[hidden]{display:block!important}
-    .note-grid{grid-template-columns:repeat(3,1fr)}
-    .note-placeholder-card{
-      border-radius:18px;
-      overflow:hidden;
-      background:rgba(255,255,255,.76);
-      border:1px solid rgba(70,95,105,.08);
-      box-shadow:0 12px 30px rgba(70,95,105,.05);
-    }
-    .note-placeholder-card .note-body{min-height:128px}
-    .note-placeholder-card .note-body h3{
-      color:#556d76;
-      font-family:var(--serif);
-      font-weight:500;
-    }
-    .note-soon{
-      margin-top:13px;
-      font-family:var(--sans);
-      font-size:9px;
-      letter-spacing:.08em;
-      color:#95a2a7;
-    }
-
-    @media(max-width:1000px){
-      .service-grid--primary{grid-template-columns:1fr}
-      .experience-list{grid-template-columns:repeat(2,1fr)}
-      .experience-item:nth-child(2n){border-right:0}
-      .experience-item:nth-child(n+3){border-top:1px solid #d8e0e3}
-      .experience-item:last-child{
-        grid-column:1/-1;
-        border-right:0;
-      }
-    }
-
-    @media(max-width:760px){
-      .other-service{
-        grid-template-columns:1fr;
-        gap:10px;
-        padding:24px 4px;
-      }
-      .expertise-copy h2{white-space:normal}
-      .experience{padding:92px 0 102px}
-      .experience-top{margin-bottom:38px}
-      .experience-top h2{font-size:27px}
-      .experience-list{grid-template-columns:1fr}
-      .experience-item{
-        min-height:96px;
-        justify-content:flex-start;
-        text-align:left;
-        border-right:0!important;
-        border-top:1px solid #d8e0e3;
-        padding:20px 4px;
-      }
-      .experience-item:first-child{border-top:0}
-      .experience-item:last-child{grid-column:auto}
-      .story-intro{text-align:left;margin:-18px 0 54px}
-      .note-grid{
-        display:flex;
-        grid-template-columns:none;
-      }
-      .note-placeholder-card{flex:0 0 78vw}
-    }
-
-
-    /* Service card visuals — unified size */
-    .service-card{
-      overflow:hidden;
-      padding-top:0;
-    }
-    .service-card-media{
-      width:calc(100% + 48px);
-      margin:0 -24px 26px;
-      aspect-ratio:16/9;
-      background:#faf9f6;
-      border-bottom:1px solid rgba(70,95,105,.08);
-      overflow:hidden;
-    }
-    .service-card-media img{
-      width:100%;
-      height:100%;
-      display:block;
-      object-fit:cover;
-    }
-    @media(max-width:760px){
-      .service-card-media{
-        width:calc(100% + 36px);
-        margin:0 -18px 22px;
-      }
-    }
-
-
-    /* v25 — equal service card rhythm */
-    .service-card.primary-service{
-      height:100%;
-    }
-    .service-card.primary-service > p{
-      min-height:188px;
-    }
-    @media(max-width:1000px){
-      .service-card.primary-service > p{min-height:auto}
-    }
-
-
-    /* v27 — streamlined expertise */
-    .expertise-grid{grid-template-columns:1fr;max-width:780px;margin:0 auto;}
-    .expertise-copy{max-width:780px;}
-
-  </style>
+@media (max-width:960px){
+  .site-header{padding:12px 20px;min-height:70px}.brand__name{font-size:28px}
+  .menu-button{display:block}
+  .site-nav{position:fixed;top:70px;right:0;left:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;background:#fff;border-bottom:1px solid var(--line)}
+  .site-nav.open{display:flex}.site-nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}.site-nav .nav-contact{margin-top:14px;text-align:center;border:0}
+  .container{width:calc(100% - 32px)}
+  .section{padding:72px 0}
+  .hero{padding:32px 0 48px}.hero__inner{grid-template-columns:1fr;gap:28px}.hero__visual{justify-self:stretch;max-width:none;aspect-ratio:16/10}
+  .head{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+  .svc-grid,.why-grid,.biz-grid{grid-template-columns:1fr}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talents{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow{grid-template-columns:1fr 1fr}
+  .other a{margin-left:0}
+}
+@media (max-width:520px){
+  .biz-card{grid-template-columns:1fr}.biz-card__media{aspect-ratio:16/9}
+  .hero h1{font-size:23px}.hero__lead{font-size:14.5px}
+  .badges li{font-size:12px}
+  .works{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .buttons .button{flex:1 1 100%}
+}
+</style>
 </head>
-
 <body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="logo" href="#top">HELMIO</a>
-      <nav class="nav-links" aria-label="主要ナビゲーション">
-        <a href="#service">SERVICE</a>
-        <a href="#expertise">EXPERTISE</a>
-        <a href="#story">STORY</a>
-        <a href="#note">NOTE</a>
-        <a href="#contact">CONTACT</a>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="株式会社HELMIO トップページ">
+    <span class="brand__name">HÉLMIO</span>
+    <span class="brand__sub">Announcer × Marketer Team</span>
+  </a>
+  <button class="menu-button" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
+    <a href="exhibition.html">展示会プレゼン</a>
+    <a href="professionals.html">キャスティング</a>
+    <a href="senzokunews.html">広報PR</a>
+    <a href="#business">採用広報・スクール</a>
+    <a href="company.html">会社概要</a>
+    <a class="nav-contact" href="contact.html">ご相談・お見積り</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div>
+        <p class="label">Presentation &amp; MC Professionals</p>
+        <h1 id="hero-title">
+          <span><em>展示会、式典、発表会。</em></span>
+          <span>企業が「話す場面」を、</span>
+          <span>台本から本番まで仕上げます。</span>
+        </h1>
+        <p class="hero__lead">HELMIOは、局アナ出身のアナウンサーと展示会マーケターのチームです。台本を書き、話し手を手配し、本番まで1社でお引き受けします。</p>
+        <ul class="badges">
+          <li>局アナ出身・アナウンサー歴11年</li>
+          <li>総裁選候補者のスピーチ指導</li>
+          <li>元マーケティング責任者</li>
+          <li>大阪・関西万博／Jリーグアウォーズ／TOYOTAほか</li>
+        </ul>
+        <div class="buttons">
+          <a class="button button--primary" href="#service">ご依頼内容から選ぶ</a>
+          <a class="button button--secondary" href="contact.html">ご相談・お見積り</a>
+        </div>
+      </div>
+      <figure class="hero__visual"><img src="assets/top/hero.jpg" alt="HELMIOのアナウンサー" width="1049" height="856"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="service" aria-labelledby="service-title">
+    <div class="container">
+      <div class="head">
+        <div><p class="label">Service</p><h2 class="h2" id="service-title">ご依頼の内容から<br>お選びください</h2></div>
+        <p>どの事業も、局アナ出身の話すプロが「伝える」ところから関わります。価格は税別の目安で、内容と日程に合わせてお見積りします。</p>
+      </div>
+      <div class="svc-grid">
+        <a class="svc" href="exhibition.html">
+          <div class="svc__media"><img src="assets/top/exhibition.jpg" alt="展示会ブースでプレゼンするナレーター" loading="lazy"></div>
+          <div class="svc__body">
+            <span class="svc__ask">展示会で、商談を増やしたい</span>
+            <h3>展示会プレゼン企画パック</h3>
+            <p>通路の3秒で足を止める一言から、30秒・1分・3分のトーク、名刺交換・商談までの流れを設計。台本と話し手をまとめてお届けします。</p>
+            <div class="svc__price"><strong>35万円</strong>〜<small>ナレーター・MC 1名1日分の出演料込み</small></div>
+            <span class="svc__more">展示会プレゼンを見る</span>
+          </div>
+        </a>
+        <a class="svc" href="professionals.html">
+          <div class="svc__media"><img src="assets/top/mc.jpg" alt="社員総会の会場" loading="lazy"></div>
+          <div class="svc__body">
+            <span class="svc__ask">式典・発表会の司会を頼みたい</span>
+            <h3>司会・アナウンサーのキャスティング</h3>
+            <p>NHK・民放出身のアナウンサーが、入社式・表彰式・新製品発表会・カンファレンスの司会を担当。進行台本づくりから引き受けます。英語・中国語・韓国語・スペイン語のMCも手配します。</p>
+            <div class="svc__price"><strong>10万円</strong>〜<small>1名1日。拘束時間に合わせてお見積り</small></div>
+            <span class="svc__more">キャスティングを見る</span>
+          </div>
+        </a>
+        <a class="svc" href="senzokunews.html">
+          <div class="svc__media"><img src="assets/top/pr.jpg" alt="広報の打ち合わせ" loading="lazy"></div>
+          <div class="svc__body">
+            <span class="svc__ask">メディアに取り上げられたい</span>
+            <h3>広報PR「専属ニュース室」</h3>
+            <p>報道経験者が経営者や現場を取材し、社内に埋もれた強みを、メディアが取り上げる理由のあるニュースへ。企画・原稿・メディアへの働きかけまで伴走します。</p>
+            <div class="svc__price"><strong>月額40万円</strong>〜<small>原則6か月から</small></div>
+            <span class="svc__more">専属ニュース室を見る</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="biz" id="business">
+        <p class="label">Other Business</p>
+        <div class="biz-grid">
+          <a class="biz-card" href="contact.html?category=recruiting">
+            <div class="biz-card__media"><img style="object-position:75% center" src="assets/service-recruiting.webp" alt="学生目線で企業の魅力を伝える採用広報" loading="lazy"></div>
+            <div class="biz-card__body">
+              <span class="svc__ask">学生に、会社の魅力を届けたい</span>
+              <h3>採用広報支援</h3>
+              <p>学生目線の取材と、プロによる企画・編集・発信で、企業の魅力を学生に届く採用コンテンツへ。独自の学生ネットワーク2,000人以上にリーチします。</p>
+              <span class="svc__more">採用広報について相談する</span>
+            </div>
+          </a>
+          <a class="biz-card" href="mailto:info@hel-mio.com?subject=%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">
+            <div class="biz-card__media"><img style="object-position:8% center" src="assets/service-education.webp" alt="子ども向け 伝える力のオンラインスクール" loading="lazy"></div>
+            <div class="biz-card__body">
+              <span class="svc__ask">子どもの「伝える力」を育てたい</span>
+              <h3>AI時代の「伝える力」スクール</h3>
+              <p>全国の仲間やAIとの対話を通して、自分で考え、自分の言葉で伝える力を育てるオンラインスクール。青山学院大学 教育人間科学部 教育学科・益川弘如教授監修。</p>
+              <span class="svc__more">スクールについて問い合わせる</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="other">
+        <strong>そのほかのご依頼</strong>
+        <span>登壇者のスピーチ仕上げ（35万円〜）／台本のリライト／企業VP・ナレーション出演／外国語MC</span>
+        <a href="contact.html">相談する</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" aria-labelledby="why-title">
+    <div class="container">
+      <div class="head">
+        <div><p class="label">Why HELMIO</p><h2 class="h2" id="why-title">話し手のプロが、<br>台本の段階から入る。</h2></div>
+        <p>現場の原稿は、短い時間でつくられ、当日に渡されることも少なくありません。話し手が直せないまま読むと、聞き手には届きません。HELMIOは、話すプロが台本を書くところから関わります。</p>
+      </div>
+      <div class="why-grid">
+        <div class="why"><div class="why__no">01</div><h3>取材して、書ける</h3><p>地方局のアナウンサーは、取材する記者、構成する制作者、伝えるプレゼンターを兼ねます。その力で、製品や企業の強みを聞き手の言葉に置き換えます。</p></div>
+        <div class="why"><div class="why__no">02</div><h3>話せる、手配できる</h3><p>局アナ出身のアナウンサーが在籍。東京・大阪・名古屋・九州・四国・沖縄の出演者と、英語・中国語・韓国語・スペイン語のMCまで手配できます。</p></div>
+        <div class="why"><div class="why__no">03</div><h3>話した後の成果まで</h3><p>出展側で展示会を担当してきたマーケターが、名刺交換・商談・取材につながる流れまで設計します。話して終わりにしません。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="works-title">
+    <div class="container">
+      <div class="head">
+        <div><p class="label">Selected Experience</p><h2 class="h2" id="works-title">主な担当・参画実績</h2></div>
+        <p>公的行事から新製品発表会、カンファレンス、展示会まで。場面ごとに経験のある話し手がお引き受けします。</p>
+      </div>
+      <div class="works">
+        <div class="work"><span>公的行事・国際イベント</span><strong>大阪・関西万博</strong><small>ファシリテーター・ステージMC</small></div>
+        <div class="work"><span>新製品発表会</span><strong>TOYOTA</strong><small>新車発表会</small></div>
+        <div class="work"><span>カンファレンス</span><strong>Google Cloud Next Tokyo</strong><small>2024・2025 MC</small></div>
+        <div class="work"><span>入社式・表彰式</span><strong>JTB</strong><small>入社式（2023年〜）</small></div>
+        <div class="work"><span>アワード</span><strong>Jリーグアウォーズ</strong><small>司会進行ほか</small></div>
+        <div class="work"><span>展示会・ステージ</span><strong>Japan Mobility Show 2025</strong><small>主催者ステージMC</small></div>
+      </div>
+      <p class="note">※代表・参画メンバーの担当実績です（HELMIO設立以前を含みます）。</p>
+      <div class="center"><a class="button button--secondary" href="company.html">実績をすべて見る</a></div>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="talent" aria-labelledby="talent-title">
+    <div class="container">
+      <div class="head">
+        <div><p class="label">Professionals</p><h2 class="h2" id="talent-title">在籍する話し手</h2></div>
+        <p>NHK・民放出身のアナウンサーを中心に、案件の内容・会場・ご予算に合う話し手をご提案します。</p>
+      </div>
+      <div class="talents">
+        <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-S__27566083.jpg" alt="新島 麻生" loading="lazy"></div><strong>新島 麻生</strong><small>スポーツとビジネスに強いアナウンサー</small></a>
+        <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-S__27557921.jpg" alt="村上 史" loading="lazy"></div><strong>村上 史</strong><small>ラジオアナ→NHK</small></a>
+        <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-yurie-imai-main.jpg" alt="今井 友理恵" loading="lazy"></div><strong>今井 友理恵</strong><small>報道×イベントの安定進行</small></a>
+        <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-maiko-tojo-main.jpg" alt="東條 麻依子" loading="lazy"></div><strong>東條 麻依子</strong><small>経済番組MC6年</small></a>
+        <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-asuka-nakashima.jpg" alt="中島 あすか" loading="lazy"></div><strong>中島 あすか</strong><small>情報番組MC5年</small></a>
+        <a class="talent" href="professionals.html#professionals"><div class="talent__img"><img src="assets/top/t-airi-yamakita.jpg" alt="山北 愛琳" loading="lazy"></div><strong>山北 愛琳</strong><small>NHK約10年・金融に強い</small></a>
+      </div>
+      <div class="center"><a class="button button--secondary" href="professionals.html#professionals">すべての話し手を見る</a></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="flow-title">
+    <div class="container">
+      <div class="head">
+        <div><p class="label">Flow</p><h2 class="h2" id="flow-title">ご依頼の流れ</h2></div>
+        <p>日程やご予算が決まっていない段階でも、ご相談いただけます。</p>
+      </div>
+      <ol class="flow">
+        <li><strong>ご相談</strong><p>フォームから、日程・会場・目的をお知らせください。</p></li>
+        <li><strong>お見積り</strong><p>内容に合うプランと話し手をご提案します。</p></li>
+        <li><strong>台本・準備</strong><p>取材・台本づくり・読み合わせを進めます。</p></li>
+        <li><strong>本番</strong><p>当日の変更にも、その場で言葉と尺を合わせます。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <p class="label">Contact</p>
+      <h2 id="contact-title">まずは、ご相談ください。</h2>
+      <p>展示会、キャスティング、広報PR、採用広報、スクール。どの窓口か迷う場合も、そのままお送りください。</p>
+      <div class="buttons">
+        <a class="button button--primary" href="contact.html">ご相談・お見積り</a>
+        <a class="button button--secondary" href="mailto:info@hel-mio.com">info@hel-mio.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html">HÉLMIO</a>
+        <p>株式会社HELMIO<br>〒107-0062 東京都港区南青山3丁目1番36号 青山丸竹ビル6F</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="exhibition.html">展示会プレゼン</a>
+        <a href="professionals.html">キャスティング</a>
+        <a href="senzokunews.html">広報PR（専属ニュース室）</a>
+        <a href="contact.html?category=recruiting">採用広報</a>
+        <a href="mailto:info@hel-mio.com?subject=%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">オンラインスクール</a>
+        <a href="column/">コラム</a>
+        <a href="company.html">会社概要</a>
+        <a href="audition.html">オーディション</a>
+        <a href="contact.html">ご相談・お見積り</a>
       </nav>
     </div>
-  </header>
-
-
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-field" aria-hidden="true">
-        <span class="orb a"></span>
-        <span class="orb b"></span>
-        <span class="orb c"></span>
-
-        <svg class="hero-current" viewBox="0 0 860 330" preserveAspectRatio="none">
-          <path class="current-line" pathLength="1" d="M18 206 C112 178 171 220 267 198 S438 166 548 195 S714 225 840 183"/>
-          <path class="current-line b" pathLength="1" d="M42 244 C138 225 201 254 295 237 S467 211 572 237 S724 255 830 225"/>
-          <path class="route-line" pathLength="1" d="M515 214 C560 179 592 142 626 106 S698 58 771 45"/>
-          <circle class="route-point p1" cx="515" cy="214" r="4"/>
-          <circle class="route-point p2" cx="626" cy="106" r="3.5"/>
-          <circle class="route-point p3" cx="771" cy="45" r="4"/>
-        </svg>
-
-        <span class="hero-field-word">BEYOND THE HORIZON</span>
-      </div>
-
-      <div class="wrap hero-inner">
-        <div class="hero-meta">
-          <div class="eyebrow hero-reveal r1">HELMIO — TAKE THE HELM OF YOUR LIFE</div>
-        </div>
-
-        <h1 id="hero-title" class="hero-title">
-          <span class="hero-reveal r3">可能性は、</span>
-          <span class="hero-reveal r4">想像の先にある。</span>
-        </h1>
-
-        <p class="hero-subcopy hero-reveal r5">
-          人や企業の、まだ伝わっていない価値を見つけ、<br>
-          言葉にし、届く形にする。
-        </p>
-        <div class="hero-services hero-reveal r5">採用広報　｜　展示会・営業支援　｜　教育</div>
-        <div class="hero-actions hero-reveal r5">
-          <a class="hero-button primary" href="#service">SERVICEを見る</a>
-          <a class="hero-button" href="#contact">相談する</a>
-        </div>
-      </div>
-
-      <div class="scroll">SCROLL</div>
-    </section>
-
-
-
-    <section class="service" id="service">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">SERVICE</span>
-          <h2>私たちができること</h2>
-        </div>
-
-        <div class="service-lead reveal">
-          <strong>まだ伝わっていない価値を、届く形へ。</strong>
-          <p>
-            HELMIOは「伝える」を軸に、人や企業の魅力を引き出し、<br>
-            新しい出会いと選択肢をつくります。
-          </p>
-        </div>
-
-        <div class="service-grid service-grid--primary">
-          <a class="service-card primary-service reveal" href="/recruiting/">
-            <div class="service-card-media">
-              <img src="assets/service-recruiting.webp" alt="学生目線で企業の魅力を伝える採用広報支援">
-            </div>
-            <div class="service-no">01</div>
-            <div class="service-kicker">RECRUITING PR</div>
-            <h3>採用広報支援</h3>
-            <p>
-              「知らなかった会社を、働いてみたい会社へ。」<br><br>
-              学生目線の取材と、プロによる企画・編集・発信で、企業の魅力を学生に届く採用コンテンツへ。
-              <strong>独自の学生ネットワーク2,000人以上にリーチします。</strong>
-            </p>
-            <div class="service-link"><span>詳しく見る</span><span>→</span></div>
-          </a>
-
-          <a class="service-card primary-service reveal" href="https://hel-mio.com/exhibition.html">
-            <div class="service-card-media">
-              <img src="assets/service-exhibition.webp" alt="展示会で来場者にプレゼンテーションを行う様子">
-            </div>
-            <div class="service-no">02</div>
-            <div class="service-kicker">EXHIBITION / SALES COMMUNICATION</div>
-            <h3>展示会・営業コミュニケーション支援</h3>
-            <p>
-              「5秒で足を止め、1分で理解させ、商談につなげる。」<br><br>
-              展示会プレゼンの構成、営業資料・スライド、台本、登壇レッスン、リハーサルまで。
-              <strong>「伝わる」を、次のアクションにつなげます。</strong>
-            </p>
-            <div class="service-link"><span>詳しく見る</span><span>→</span></div>
-          </a>
-
-          <a class="service-card primary-service reveal" href="/school/">
-            <div class="service-card-media">
-              <img src="assets/service-education.webp" alt="子ども向けAI時代の伝える力スクール">
-            </div>
-            <div class="service-no">03</div>
-            <div class="service-kicker">EDUCATION</div>
-            <h3>AI時代の「伝える力」教育</h3>
-            <p>
-              「自分で考え、自分の言葉で伝える。その力が、未来をひらく。」<br><br>
-              全国の仲間やAIとの対話を通して、自分なりに考え、言葉にして相手へ届ける力を育てます。<br><br>
-              <strong>青山学院大学 教育人間科学部 教育学科・益川弘如教授監修。</strong>
-            </p>
-            <div class="service-link"><span>詳しく見る</span><span>→</span></div>
-          </a>
-        </div>
-
-        <div class="other-service reveal">
-          <div class="other-service-label">OTHER SERVICE</div>
-          <div>
-            <h3>アナウンサー・プロ人材キャスティング</h3>
-            <p>
-              企画・イベント・映像など、目的に合う「伝え手」を企業の現場へ。
-              放送局経験者を中心としたプロ人材をご紹介します。
-            </p>
-          </div>
-          <a href="https://hel-mio.com/professionals.html">詳しく見る →</a>
-        </div>
-      </div>
-    </section>
-
-
-
-    <section class="expertise" id="expertise">
-      <div class="wrap">
-        <div class="expertise-grid">
-          <div class="expertise-copy reveal">
-            <span class="eyebrow">OUR EXPERTISE</span>
-            <h2>「伝える」を、事業の力に。</h2>
-            <p>
-              アナウンサーとして培った「聞く・引き出す・言葉にする・届ける」力に、
-              教育スタートアップのPR、コンテンツマーケティング、スタートアップのマーケティング責任者として培った事業視点を掛け合わせています。
-            </p>
-            <p>
-              人や企業の価値を言葉にするだけでなく、
-              <strong>誰に、どこで、どう届ければ行動につながるのかまで考える。</strong>
-              その専門性を、HELMIOのすべての事業の土台にしています。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-
-    <section class="experience" id="experience">
-      <div class="wrap">
-        <div class="experience-top reveal">
-          <span class="eyebrow">SELECTED EXPERIENCE</span>
-          <h2>主な実績</h2>
-        </div>
-
-        <div class="experience-list reveal" aria-label="主な実績">
-          <div class="experience-item">大阪・関西万博</div>
-          <div class="experience-item">JTB</div>
-          <div class="experience-item">J.LEAGUE</div>
-          <div class="experience-item">笹川平和財団</div>
-          <div class="experience-item">TOYOTA</div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="message-v16">
-      <div class="message-inner reveal">
-        <p class="message-copy">
-          <span class="message-line">誰かの言葉で、知らなかった世界に出会う。</span>
-          <span class="message-line">自分の言葉で、次の一歩を選ぶ。</span>
-          <span class="message-line">言葉は、まだ見えていない選択肢をひらく。</span>
-        </p>
-        <img class="message-art" src="assets/message-current.svg" alt="">
-      </div>
-    </section>
-
-        <div class="story-end reveal">
-          <p class="story-belief">可能性は、想像の先にある。</p>
-          <div class="take">TAKE THE HELM.</div>
-          <p>
-            HELMIOという名前には、<strong>「自分の人生の舵を取る」</strong>という思いを込めています。
-          </p>
-          <p>
-            誰かに決められた未来ではなく、自分で知り、自分で考え、自分で選ぶ。<br>
-            そのための出会いを、つくっていきたい。
-          </p>
-          <a class="profile-link" href="/profile/">PROFILE &amp; STORY →</a>
-        </div>
-      </div>
-    </section>
-
-
-    <!--
-      NOTE placement:
-      STORYで人物理解をつくった直後に、継続発信へつなげる。
-      SERVICEより前に置くと外部離脱が増えるため、CONTACT直前を採用。
-      NOTE_CONFIGを有効にすると本人記事へ差し替え可能。
-    -->
-
-
-    <section class="note" id="note">
-      <div class="wrap">
-        <div class="note-head reveal">
-          <div class="note-head-left">
-            <span class="eyebrow">ASAMI'S NOTE</span>
-            <h2>NOTE</h2>
-            <p class="note-caption">仕事のこと。教育のこと。人と出会って、考えたこと。</p>
-          </div>
-          <a class="note-all" id="noteAll" href="#" target="_blank" rel="noopener" hidden>もっと読む　→</a>
-        </div>
-
-        <div class="note-grid" id="noteGrid">
-          <div class="note-placeholder-card reveal">
-            <div class="note-thumb note-thumb--placeholder">
-              <span class="thumb-kicker">CAREER / WORK</span>
-              <span class="thumb-line"></span>
-              <span class="thumb-title">ASAMI'S<br>NOTE</span>
-            </div>
-            <div class="note-body">
-              <h3>仕事やキャリアについて、考えていること。</h3>
-              <div class="note-soon">NOTE ARTICLE — COMING SOON</div>
-            </div>
-          </div>
-
-          <div class="note-placeholder-card reveal">
-            <div class="note-thumb note-thumb--placeholder">
-              <span class="thumb-kicker">EDUCATION</span>
-              <span class="thumb-line"></span>
-              <span class="thumb-title">ASAMI'S<br>NOTE</span>
-            </div>
-            <div class="note-body">
-              <h3>教育と「伝える力」について。</h3>
-              <div class="note-soon">NOTE ARTICLE — COMING SOON</div>
-            </div>
-          </div>
-
-          <div class="note-placeholder-card reveal">
-            <div class="note-thumb note-thumb--placeholder">
-              <span class="thumb-kicker">PEOPLE / ENCOUNTERS</span>
-              <span class="thumb-line"></span>
-              <span class="thumb-title">ASAMI'S<br>NOTE</span>
-            </div>
-            <div class="note-body">
-              <h3>人と出会って、考えたこと。</h3>
-              <div class="note-soon">NOTE ARTICLE — COMING SOON</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-
-    <section class="contact" id="contact">
-      <div class="wrap reveal">
-        <span class="eyebrow">CONTACT</span>
-        <h2>まずは、話すことから。</h2>
-        <p>
-          採用広報、展示会・営業コミュニケーション、教育、キャスティング。<br>
-          「こんなことは相談できる？」という段階でも、お気軽にお聞かせください。
-        </p>
-        <a class="contact-link" href="mailto:info@hel-mio.com">相談する →</a>
-      </div>
-    </section>
-  </main>
-
-
-  <footer>
-    <div class="wrap">
-      <div class="footer-top">
-        <div>
-          <div class="footer-logo">HELMIO</div>
-          <div class="footer-copy">可能性は、想像の先にある。</div>
-        </div>
-
-        <div class="footer-links">
-          <a href="/recruiting/">採用広報</a>
-          <a href="/profile/">PROFILE</a>
-          <a href="/casting/">キャスティング</a>
-          <a href="#contact">CONTACT</a>
-          <a href="/training/">社員研修</a>
-          <a href="#">PRIVACY POLICY</a>
-          <a href="/school/">オンラインスクール</a>
-          <a href="#">COMPANY</a>
-        </div>
-      </div>
-
-      <div class="legal">
-        株式会社HELMIO　代表取締役 新島 麻生　所在地 東京都港区<br>
-        © HELMIO Inc.
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    /*
-      ============================================================
-      NOTE CONFIG — ここだけ変えれば、新島麻生さん本人のnoteを表示できます
-      ============================================================
-
-      例：
-      const NOTE_CONFIG = {
-        enabled: true,
-        accountUrl: "https://note.com/xxxxx",
-        articles: [
-          {
-            title: "記事タイトル",
-            date: "2026.10.02",
-            url: "https://note.com/xxxxx/n/xxxxx",
-            image: "https://assets.st-note.com/xxxxx.jpg",
-            kicker: "CAREER"
-          }
-        ]
-      };
-
-      image が空なら、HELMIOトーンの仮サムネイルを自動表示します。
-    */
-    const NOTE_CONFIG = {
-      enabled: false,
-      accountUrl: "",
-      articles: []
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("show");
-      });
-    }, { threshold: 0.08 });
-
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    const hero = document.querySelector(".hero");
-    const field = document.querySelector(".hero-field");
-    const finePointer = window.matchMedia("(pointer:fine)").matches;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (hero && field && finePointer && !reduceMotion) {
-      hero.addEventListener("pointermove", (event) => {
-        const rect = hero.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        field.style.transform = `translate3d(${x * 10}px, ${y * 7}px, 0)`;
-      });
-
-      hero.addEventListener("pointerleave", () => {
-        field.style.transform = "translate3d(0,0,0)";
-      });
-    }
-
-    function escapeHtml(value = "") {
-      return value.replace(/[&<>"']/g, (char) => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-      }[char]));
-    }
-
-    function renderNote() {
-      const noteAll = document.getElementById("noteAll");
-      const noteGrid = document.getElementById("noteGrid");
-
-      if (!NOTE_CONFIG.enabled) return;
-
-      if (NOTE_CONFIG.accountUrl) {
-        noteAll.hidden = false;
-        noteAll.href = NOTE_CONFIG.accountUrl;
-      }
-
-      const articles = NOTE_CONFIG.articles.slice(0, 3);
-      if (!articles.length) return;
-
-      noteGrid.innerHTML = articles.map((article, index) => {
-        const title = escapeHtml(article.title || "Untitled");
-        const date = escapeHtml(article.date || "");
-        const url = article.url || "#";
-        const kicker = escapeHtml(article.kicker || `NOTE / ${String(index + 1).padStart(2, "0")}`);
-
-        const thumb = article.image
-          ? `<div class="note-thumb"><img src="${article.image}" alt=""></div>`
-          : `
-            <div class="note-thumb note-thumb--placeholder">
-              <span class="thumb-kicker">${kicker}</span>
-              <span class="thumb-line"></span>
-              <span class="thumb-title">ASAMI'S<br>NOTE</span>
-            </div>
-          `;
-
-        return `
-          <a class="note-card reveal" href="${url}" target="_blank" rel="noopener">
-            ${thumb}
-            <div class="note-body">
-              <h3>${title}</h3>
-              <div class="note-meta">${date}</div>
-            </div>
-          </a>
-        `;
-      }).join("");
-
-      noteGrid.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-    }
-
-    renderNote();
-  </script>
+    <div class="footer-bottom">© 2026 HELMIO Inc.</div>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.querySelector('.menu-button');
+  const nav = document.getElementById('siteNav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }));
+})();
+</script>
 </body>
 </html>
