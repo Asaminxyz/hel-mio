@@ -5,7 +5,7 @@
   const TITLE = '司会者・MCのキャスティング｜局アナ出身の司会｜HELMIO';
   const DESC = 'NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当。進行台本づくりから当日の原稿の手直しまで引き受けます。英語・中国語・韓国語・スペイン語のMCも手配できます。';
   const H1 = '<span><em class="hero-highlight">式典・発表会・カンファレンスの司会を、</em></span><span>台本から局アナが整えます。</span>';
-  const LEAD = 'NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当します。進行台本づくりから、当日渡しの原稿の手直しまで、司会者側で引き受けます。';
+  const LEAD = 'NHK・民放出身のアナウンサーを中心に、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当します。進行台本づくりから、当日渡しの原稿の手直しまで、司会者側で引き受けます。';
   const BADGES = ['NHK・TBS「Nスタ」ほか出演', '大阪・関西万博', 'TOYOTA 新車発表会', 'Google Cloud Next', 'JTB 入社式', 'PwC・Gartner・日経BP', '英・中・韓・西語のMC'];
 
   // [社名, 内容]。強い名前だけに絞る（2026-11-30 あささん「しょぼく見える」）
@@ -14,7 +14,7 @@
     ['新製品発表会・記者発表', [['TOYOTA', '新車発表会'], ['いすゞ自動車', '新車発表会'], ['ヤマハ発動機', '新製品発表会'], ['商船三井クルーズ × JTB', '連携協定発表会']]],
     ['カンファレンス・社員総会', [['Google Cloud Next Tokyo', '2024・2025 MC'], ['Gartner', 'CIO Leadership Forum ほか'], ['PwC', 'All Staff Meeting'], ['日経BP', 'Executive Women カンファレンス']]],
     ['入社式・表彰式・審査会', [['JTB', '入社式（2023年〜）'], ['ソニー生命', '社内表彰式'], ['グッドデザイン賞', 'ニューホープ賞 最終審査会'], ['東京ガス', 'テクニカルコンテスト表彰式']]],
-    ['オープニング・周年式典', [['三菱電機', '「Serendie Street YIMP」オープニング'], ['三菱ケミカル', 'Science & Innovation Center お披露目'], ['dynabook', '35周年イベント'], ['Jリーグ', 'Jリーグアウォーズ']]],
+    ['オープニング・周年・アワード', [['三菱電機', '「Serendie Street YIMP」オープニング'], ['三菱ケミカル', 'Science & Innovation Center お披露目'], ['dynabook', '35周年イベント'], ['Jリーグ', 'Jリーグアウォーズ']]],
     ['展示会・ステージ', [['Japan Mobility Show 2025', '主催者ステージMC'], ['東京オートサロン', 'SUZUKIブースMC'], ['CP＋', '主催者ステージMC'], ['BMW・OMRON・Canon', 'ブースMC']], '<a class="hm-mc-scene__link" href="exhibition.html">展示会のプレゼンづくりはこちら →</a>']
   ];
 
@@ -47,7 +47,55 @@
   </div>
 </section>`;
 
+  const FAQ = {
+    '出演者のみの依頼も可能ですか？': '可能です。司会者の手配のみ、進行台本の作成のみなど、必要な部分だけご依頼いただけます。',
+    '全国のイベントに対応していますか？': '全国の案件に対応しています。東京・大阪・名古屋・九州・四国・沖縄に司会者がいるため、地方の案件も現地の司会者で手配できます。海外の案件も、日程や会場条件を確認のうえご案内します。',
+    '料金はどのように決まりますか？': '司会は1名1日100,000円〜が目安で、拘束時間・事前準備・開催場所によって決まります。ご相談内容を確認後、候補者とあわせてお見積もりをお送りします。',
+    'バイリンガルMCはどの言語に対応できますか？': '英語・中国語・韓国語・スペイン語に対応できます。必要な言語と進行レベル、逐次通訳の要否を伺ったうえで候補者をご提案します。'
+  };
+  const LANGS = '英語・中国語・韓国語・スペイン語に対応できるアナウンサーも在籍しています。';
+
+  const fixServices = () => {
+    const sec = document.getElementById('service');
+    if (!sec) return;
+    const h2 = sec.querySelector('#service-title');
+    if (h2 && h2.textContent !== 'ご依頼いただけること') h2.textContent = 'ご依頼いただけること';
+    const lead = sec.querySelector('.helmio-service-premium-head p:not(.section-label)');
+    const LEADTXT = '司会を中心に、外国語での進行、映像の出演・ナレーションまで。イベントに合う話し手をご提案します。';
+    if (lead && lead.textContent !== LEADTXT) lead.textContent = LEADTXT;
+    const grid = sec.querySelector('.helmio-service-premium-grid');
+    const cards = [...sec.querySelectorAll('.helmio-service-premium-card')];
+    if (!grid || cards.length === 0) return;
+    let n = 0;
+    cards.forEach(card => {
+      const h3 = (card.querySelector('h3')?.textContent || '').trim();
+      const off = h3 === '広報・PR支援' || h3 === '企業研修';
+      if (off) { if (card.style.display !== 'none') card.style.display = 'none'; return; }
+      n += 1;
+      const num = card.querySelector('.helmio-service-premium-number');
+      const label = String(n).padStart(2, '0');
+      if (num && num.textContent.trim() !== label) num.textContent = label;
+      card.querySelectorAll('.helmio-service-premium-emphasis').forEach(e => {
+        if (e.textContent.includes('英語・中国語・韓国語に対応') && e.textContent.trim() !== LANGS) e.textContent = LANGS;
+      });
+    });
+    if (!grid.classList.contains('hm-two')) grid.classList.add('hm-two');
+    if (!document.getElementById('hm-other-services')) {
+      grid.insertAdjacentHTML('afterend', '<p class="hm-other-services" id="hm-other-services">広報・PR支援や企業研修のご相談は、<a href="senzokunews.html">専属ニュース室</a>または<a href="#casting-form">相談フォーム</a>からお気軽にどうぞ。</p>');
+    }
+  };
+
+  const fixFaq = () => {
+    document.querySelectorAll('#faq details').forEach(d => {
+      const q = d.querySelector('summary')?.textContent.trim();
+      const a = d.querySelector('.faq-answer');
+      if (q && a && FAQ[q] && a.textContent.trim() !== FAQ[q]) a.textContent = FAQ[q];
+    });
+  };
+
   const apply = () => {
+    fixServices();
+    fixFaq();
     if (document.title !== TITLE) document.title = TITLE;
     const desc = document.querySelector('meta[name="description"]');
     if (desc && desc.getAttribute('content') !== DESC) desc.setAttribute('content', DESC);
