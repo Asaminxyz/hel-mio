@@ -13208,7 +13208,7 @@ window.HELMIO_TALENTS = [
 @media(max-width:600px){.talent-note.hm-note-box{padding:20px 18px;text-align:left}.hm-note-lead{font-size:14.5px}.hm-note-lang{font-size:16px}.hm-note-lang br{display:none}}
 .hm-case-link{display:inline-block;margin-top:6px;color:var(--navy,#102f52);font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid var(--gold,#b18a43)}
 .hm-case-link:hover{color:var(--gold,#b18a43)}
-.hm-plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hm-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .hm-plan{position:relative;display:flex;flex-direction:column;padding:28px 24px;border:1px solid var(--line,#e4e0d8);border-top:3px solid var(--navy,#102f52);background:#fff}
 .hm-plan--rec{border-top-color:var(--gold,#b18a43);box-shadow:0 18px 44px rgba(16,47,82,.08)}
 .hm-plan__badge{position:absolute;top:-13px;right:18px;padding:3px 12px;background:var(--gold,#b18a43);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em}
@@ -13232,9 +13232,14 @@ window.HELMIO_TALENTS = [
 .hm-compare thead th.is-rec{background:var(--gold,#b18a43)}
 @media(max-width:600px){.hm-compare{min-width:0;font-size:12.5px}.hm-compare th,.hm-compare td{padding:9px 6px}.hm-compare thead th{font-size:11px;letter-spacing:0;white-space:nowrap;padding:9px 4px}}
 .hm-plan__for{margin-top:auto;padding-top:14px;color:var(--muted,#667);font-size:12.5px;line-height:1.7;border-top:1px solid var(--line,#e4e0d8)}
+.hm-monitor{display:flex;gap:18px;align-items:flex-start;margin:0 0 30px;padding:18px 22px;border:2px solid var(--gold,#b18a43);background:#fffaf0}
+.hm-monitor__label{flex:none;margin:0;padding:4px 10px;background:var(--gold,#b18a43);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.hm-monitor__title{margin:0 0 4px;color:var(--navy,#102f52);font-size:18px;font-weight:700}
+.hm-monitor__body{margin:0;color:var(--text,#334353);font-size:13.5px;line-height:1.8}
+@media(max-width:600px){.hm-monitor{flex-direction:column;gap:10px;padding:16px}.hm-monitor__title{font-size:16px}}
 .hm-addons{margin-top:40px}
 .hm-addons__title{margin:0 0 14px;color:var(--navy,#102f52);font-size:18px;font-weight:700}
-.hm-addon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hm-addon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .hm-addon{padding:22px 22px 20px;border:1px solid var(--line,#e4e0d8);background:#fff}
 .hm-addon__tag{margin:0 0 8px;color:var(--gold,#b18a43);font-size:12.5px;font-weight:700;letter-spacing:.04em}
 .hm-addon__name{margin:0;color:var(--ink,#18314d);font-size:16.5px;font-weight:700}
@@ -13266,8 +13271,9 @@ window.HELMIO_TALENTS = [
   <div class="container">
     <header class="section-head">
       <div><p class="section-label">PACKAGE</p><h2 id="packages-title">展示会プレゼン企画パック</h2></div>
-      <p>司会の進行台本ではなく、<strong>商談につなげるためのプレゼン</strong>をつくります。「何をしたいか」で選んでください。ライト→スタンダード→成果コミットの順に、できることが増えます（登壇者仕上げは、ご自身で話す方向けの別メニューです）。価格は税別の目安で、内容と会期に合わせてお見積りします。</p>
+      <p>司会の進行台本ではなく、<strong>商談につなげるためのプレゼン</strong>をつくります。「何をしたいか」で選んでください。ライト→スタンダード→商談設計の順に、できることが増えます。価格は税別の目安で、内容と会期に合わせてお見積りします。</p>
     </header>
+    <div class="hm-monitor"><p class="hm-monitor__label">立ち上げ記念</p><div><p class="hm-monitor__title">事例モニター募集　先着10社さま 各プラン20%オフ</p><p class="hm-monitor__body">2026年12月31日までにお申し込みいただき、事例としての掲載（社名なしも可）とアンケートにご協力いただける企業さまが対象です。単品メニューも対象です。制作会社・代理店さま向けのパートナー価格とは併用できません。</p></div></div>
     <div class="hm-plan-grid">
       <article class="hm-plan">
         <p class="hm-plan__goal">まず台本を直したい</p>
@@ -13285,34 +13291,30 @@ window.HELMIO_TALENTS = [
         <p class="hm-plan__for"><b>ゴール</b>製品の強みが、来場者に伝わる順番で並んだプレゼン</p>
       </article>
       <article class="hm-plan">
-        <p class="hm-plan__goal">商談の数まで上げたい</p>
-        <p class="hm-plan__name">成果コミット</p>
+        <p class="hm-plan__goal">商談の数まで上げたい（おまかせ）</p>
+        <p class="hm-plan__name">商談設計</p>
         <p class="hm-plan__price">850,000<small>円〜</small></p>
-        <ul class="hm-plan__list"><li><span>スタンダードの内容すべて</span></li><li>ブース動線の設計</li><li>当日の立会い</li><li>効果計測レポート</li></ul>
-        <p class="hm-plan__for"><b>ゴール</b>足を止めた人数と商談化を、数字で振り返れる</p>
-      </article>
-      <article class="hm-plan">
-        <p class="hm-plan__goal">自社の社長・社員が話す</p>
-        <p class="hm-plan__name">登壇者仕上げ</p>
-        <p class="hm-plan__price">350,000<small>円〜</small></p>
-        <ul class="hm-plan__list"><li>登壇レッスン2回</li><li>リハーサル1回</li><li>台本修正2回</li></ul>
-        <p class="hm-plan__for"><b>ゴール</b>話し手ご本人が、自信を持って本番に立てる</p>
+        <ul class="hm-plan__list"><li><span>スタンダードの内容すべて</span></li><li>競合ブースと来場者層の事前取材</li><li>ブース内の話す位置と動線の設計（施工会社と連携）</li><li>説明員トーク研修（単品30万円相当）</li><li>会期中の毎日改善（夜に台本とトークを修正）</li><li>展示会後のフォローメール文面</li><li>計測と次回への改善レポート</li></ul>
+        <p class="hm-plan__for"><b>ゴール</b>足を止めた人数・名刺・商談の数を上げ、次回に生かせる</p>
       </article>
     </div>
     <div class="hm-compare-wrap"><table class="hm-compare">
-      <thead><tr><th>含まれる内容</th><th>ライト</th><th class="is-rec">スタンダード</th><th>成果コミット</th></tr></thead>
+      <thead><tr><th>含まれる内容</th><th>ライト</th><th class="is-rec">スタンダード</th><th>商談設計</th></tr></thead>
       <tbody>
         <tr><th>台本作成（修正2回）</th><td>●</td><td class="is-rec">●</td><td>●</td></tr>
         <tr><th>ナレーター・MCの選定と手配</th><td>●</td><td class="is-rec">●</td><td>●</td></tr>
         <tr><th>事前ヒアリング</th><td>—</td><td class="is-rec">●</td><td>●</td></tr>
         <tr><th>スライド監修</th><td>—</td><td class="is-rec">●</td><td>●</td></tr>
         <tr><th>リハーサル</th><td>—</td><td class="is-rec">●</td><td>●</td></tr>
-        <tr><th>ブース動線の設計</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
-        <tr><th>当日の立会い</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
-        <tr><th>効果計測レポート</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
+        <tr><th>競合ブースと来場者層の事前取材</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
+        <tr><th>話す位置と動線の設計</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
+        <tr><th>説明員トーク研修</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
+        <tr><th>会期中の毎日改善</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
+        <tr><th>展示会後のフォローメール文面</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
+        <tr><th>計測と次回への改善レポート</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
       </tbody>
     </table></div>
-    <div class="hm-addons"><p class="hm-addons__title">単品メニュー</p><div class="hm-addon-grid"><article class="hm-addon"><p class="hm-addon__tag">まず1本だけ試したい</p><p class="hm-addon__name">台本リライト</p><p class="hm-addon__price">80,000<small>円〜</small></p><p class="hm-addon__body">お手持ちの台本1本を、耳で聞いて伝わる言葉に書き直します（修正1回）。無料の台本診断のあとに、そのままご依頼いただけます。</p></article><article class="hm-addon"><p class="hm-addon__tag">説明員が自分で話す</p><p class="hm-addon__name">説明員トーク研修</p><p class="hm-addon__price">300,000<small>円〜</small></p><p class="hm-addon__body">ブースで話す社員の方向けに、声かけと30秒・1分の説明トークをつくり、半日の研修とロールプレイで仕上げます。トーク集は社内に残り、次の展示会でもそのまま使えます。</p></article><article class="hm-addon"><p class="hm-addon__tag">海外からの来場者が多い</p><p class="hm-addon__name">外国語MC・ナレーター</p><p class="hm-addon__price">100,000<small>円〜／1名1日</small></p><p class="hm-addon__body">英語・中国語・韓国語・スペイン語に対応します。日本語の台本をもとに、現地の言葉で伝わる表現に整えます。</p></article></div></div>
+    <div class="hm-addons"><p class="hm-addons__title">単品メニュー</p><div class="hm-addon-grid"><article class="hm-addon"><p class="hm-addon__tag">説明員が自分で話す</p><p class="hm-addon__name">説明員トーク研修</p><p class="hm-addon__price">300,000<small>円〜</small></p><p class="hm-addon__body">ブースで話す社員の方向けに、声かけと30秒・1分の説明トークをつくり、半日の研修とロールプレイで仕上げます。トーク集は社内に残り、次の展示会でもそのまま使えます。</p></article><article class="hm-addon"><p class="hm-addon__tag">社長・社員がご自身で話す</p><p class="hm-addon__name">登壇者仕上げ</p><p class="hm-addon__price">350,000<small>円〜</small></p><p class="hm-addon__body">登壇レッスン2回、リハーサル1回、台本修正2回。話し手ご本人が、自信を持って本番に立てるように仕上げます。</p></article><article class="hm-addon"><p class="hm-addon__tag">まず1本だけ試したい</p><p class="hm-addon__name">台本リライト</p><p class="hm-addon__price">80,000<small>円〜</small></p><p class="hm-addon__body">お手持ちの台本1本を、耳で聞いて伝わる言葉に書き直します（修正1回）。無料の台本診断のあとに、そのままご依頼いただけます。</p></article><article class="hm-addon"><p class="hm-addon__tag">海外からの来場者が多い</p><p class="hm-addon__name">外国語MC・ナレーター</p><p class="hm-addon__price">100,000<small>円〜／1名1日</small></p><p class="hm-addon__body">英語・中国語・韓国語・スペイン語に対応します。日本語の台本をもとに、現地の言葉で伝わる表現に整えます。</p></article></div></div>
     <p class="hm-note"><strong>ナレーター・MCの出演料</strong>　1名1日 80,000円〜（各プランとは別にいただきます）。会期と人数に合わせて手配します。<br><strong>制作会社・代理店の皆さまへ</strong>　パートナー価格をご用意しています。お気軽にお問い合わせください。</p>
   </div>
 </section>`;
