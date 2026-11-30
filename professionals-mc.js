@@ -6,7 +6,7 @@
   const DESC = 'NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当。進行台本づくりから当日の原稿の手直しまで引き受けます。英語・中国語・韓国語・スペイン語のMCも手配できます。';
   const H1 = '<span><em class="hero-highlight">式典・発表会・カンファレンスの司会を、</em></span><span>台本から局アナが整えます。</span>';
   const LEAD = 'NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当します。進行台本づくりから、当日渡しの原稿の手直しまで、司会者側で引き受けます。';
-  const BADGES = ['大阪・関西万博', 'TOYOTA 新車発表会', 'Google Cloud Next', 'JTB 入社式', 'PwC・Gartner・日経BP', '英・中・韓・西語のMC'];
+  const BADGES = ['NHK・TBS「Nスタ」ほか出演', '大阪・関西万博', 'TOYOTA 新車発表会', 'Google Cloud Next', 'JTB 入社式', 'PwC・Gartner・日経BP', '英・中・韓・西語のMC'];
 
   // [社名, 内容]。強い名前だけに絞る（2026-11-30 あささん「しょぼく見える」）
   const SCENES = [
