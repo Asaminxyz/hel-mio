@@ -1,0 +1,91 @@
+/* HELMIO 司会・キャスティング専用ページ化（professionals-update.js の後に読み込む） */
+(() => {
+  'use strict';
+
+  const TITLE = '司会者・MCのキャスティング｜局アナ出身の司会｜HELMIO';
+  const DESC = 'NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当。進行台本づくりから当日の原稿の手直しまで引き受けます。英語・中国語・韓国語・スペイン語のMCも手配できます。';
+  const H1 = '<span><em class="hero-highlight">式典・発表会・カンファレンスの司会を、</em></span><span>台本から局アナが整えます。</span>';
+  const LEAD = 'NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当します。進行台本づくりから、当日渡しの原稿の手直しまで、司会者側で引き受けます。';
+  const BADGES = ['NHK・民放出身のアナウンサー', 'JTB入社式（2023年〜）', 'TOYOTA・いすゞ 新車発表会', 'Google Cloud Next MC', '英・中・韓・西語のMC'];
+
+  const SCENES = [
+    ['入社式・表彰式', ['JTB 入社式（2023年〜）', 'ソニー生命 社内表彰式', '神戸ダイハツ自動車 社内表彰式', '東京ガス テクニカルコンテスト表彰式']],
+    ['周年・記念式典', ['ケミカル工事 50周年式典', '大阪国際経済振興センター 30周年記念パーティ', 'dynabook 35周年イベント', '習志野市シルバー人材センター 40周年記念式典']],
+    ['新製品発表会・記者発表', ['TOYOTA 新車発表会', 'いすゞ自動車 新車発表会', 'ヤマハ発動機 新製品発表会', '商船三井クルーズ×JTB 連携協定発表会']],
+    ['カンファレンス・セミナー', ['Google Cloud Next Tokyo 2024・2025', 'Gartner シンポジウム 2024', 'Nikkei BP Executive Women カンファレンス', 'PwC All Staff Meeting']],
+    ['展示会・ステージ', ['Japan Mobility Show 2025 主催者ステージ', '東京オートサロン SUZUKIブース', 'CP＋ 主催者ステージ'], '<a class="hm-mc-scene__link" href="exhibition.html">展示会のプレゼンづくりはこちら →</a>'],
+    ['外国語・国際イベント', ['大阪・関西万博 世界海の日特別イベント', '英語・中国語・韓国語・スペイン語のMCを手配', '海外からの来場者が多い国際会議・展示会']]
+  ];
+
+  const sectionHtml = () => `
+<section class="section hm-mc" id="mc-scenes" aria-labelledby="mc-scenes-title">
+  <div class="container">
+    <header class="section-head">
+      <div><p class="section-label">MC FOR EVERY OCCASION</p><h2 id="mc-scenes-title">こんな場面の司会を<br>お任せください</h2></div>
+      <p>式典の格を保つ進行から、記者や来場者を前にした発表会、登壇者の多いカンファレンスまで。場面ごとに経験のある司会者をご提案します。</p>
+    </header>
+    <div class="hm-mc-scenes">
+      ${SCENES.map(([title, items, extra], i) => `<article class="hm-mc-scene"><span class="hm-mc-scene__no">${String(i + 1).padStart(2, '0')}</span><h3>${title}</h3><ul>${items.map(t => `<li>${t}</li>`).join('')}</ul>${extra || ''}</article>`).join('')}
+    </div>
+    <p class="hm-mc-note">※代表・参画メンバーの担当実績です（HELMIO設立以前を含みます）。</p>
+
+    <div class="hm-mc-script">
+      <div class="hm-mc-script__head"><p class="section-label">FROM THE SCRIPT</p><h3>司会を、台本から整える</h3><p>現場の原稿は、短い時間でつくられ、当日に渡されることも少なくありません。HELMIOの司会者は、原稿を読むだけでなく、聞き手に伝わる形に整えるところから関わります。</p></div>
+      <ol class="hm-mc-points">
+        <li><strong>進行台本をつくる</strong><span>目的・来賓・時間割を伺い、司会者が進行台本を書き起こします。</span></li>
+        <li><strong>当日渡しの原稿も整える</strong><span>直前の差し替えや時間の変更にも、その場で言葉と尺を合わせます。</span></li>
+        <li><strong>名前の読みと時間を守る</strong><span>来賓・受賞者のお名前の読み、肩書き、挨拶の時間を事前に確認します。</span></li>
+      </ol>
+    </div>
+
+    <div class="hm-mc-who">
+      <article><p class="hm-mc-who__label">事業会社の総務・人事・広報の方へ</p><h3>社内の式典を、安心して任せたい</h3><p>入社式・表彰式・周年式典など、社長や来賓が登壇する場の進行を、台本から一緒に整えます。</p></article>
+      <article><p class="hm-mc-who__label">イベント制作会社・PR会社の方へ</p><h3>司会と台本の部分だけ、任せたい</h3><p>御社の体制・名義のまま、司会者の手配と進行台本の作成・修正をお引き受けします。継続のご依頼はお気軽にご相談ください。</p></article>
+    </div>
+    <div class="hm-mc-cta"><a class="button button--primary" href="#casting-form">司会を相談する <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>`;
+
+  const apply = () => {
+    if (document.title !== TITLE) document.title = TITLE;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc && desc.getAttribute('content') !== DESC) desc.setAttribute('content', DESC);
+
+    const sub = document.querySelector('.site-header .brand__sub');
+    if (sub && sub.textContent !== 'Announcer & MC Casting') sub.textContent = 'Announcer & MC Casting';
+
+    const eyebrow = document.querySelector('.pro-hero .eyebrow');
+    if (eyebrow && eyebrow.textContent !== 'EVENT MC CASTING') eyebrow.textContent = 'EVENT MC CASTING';
+
+    const title = document.getElementById('professionals-title');
+    if (title && title.dataset.hmMc !== '1') { title.innerHTML = H1; title.dataset.hmMc = '1'; }
+    if (title && !title.textContent.includes('台本から局アナ')) { title.innerHTML = H1; }
+
+    const lead = document.querySelector('.pro-hero__lead');
+    if (lead && lead.textContent !== LEAD) lead.textContent = LEAD;
+    if (lead && !document.getElementById('hm-mc-badges')) {
+      lead.insertAdjacentHTML('afterend', `<ul class="hm-proof-badges" id="hm-mc-badges">${BADGES.map(b => `<li>${b}</li>`).join('')}</ul>`);
+    }
+
+    const cta = document.querySelector('.pro-hero .button--primary');
+    if (cta && cta.textContent.trim() !== '司会を相談する') cta.textContent = '司会を相談する';
+
+    // 実績ロゴ（#selected-clients）の直後、なければサービスの直前に置く
+    let mc = document.getElementById('mc-scenes');
+    const clients = document.getElementById('selected-clients');
+    const service = document.getElementById('service');
+    if (!mc && (clients || service)) {
+      (clients || service).insertAdjacentHTML(clients ? 'afterend' : 'beforebegin', sectionHtml());
+      mc = document.getElementById('mc-scenes');
+    }
+    if (mc && clients && clients.nextElementSibling !== mc) clients.after(mc);
+  };
+
+  const start = () => {
+    apply();
+    new MutationObserver(apply).observe(document.body, { childList: true, subtree: true, characterData: true });
+    [300, 800, 1500, 2500, 3600].forEach(d => setTimeout(apply, d));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();
