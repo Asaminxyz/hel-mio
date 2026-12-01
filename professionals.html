@@ -1418,8 +1418,27 @@ window.HELMIO_TALENTS = [
 .hm-other-services a{color:var(--navy,#102f52);font-weight:700;border-bottom:1px solid var(--gold,#b18a43)}
 @media(max-width:700px){.helmio-service-premium-grid.hm-two{grid-template-columns:1fr!important}}
 @media(max-width:960px){.hm-mc-scenes{grid-template-columns:1fr 1fr}.hm-mc-script{grid-template-columns:1fr;gap:20px;padding:32px 26px}}
-#professionals-title{font-size:clamp(24px,2.3vw,33px)!important}#professionals-title>span{white-space:normal!important}
-@media(max-width:600px){#professionals-title{font-size:25px!important;line-height:1.6!important}.hm-mc-scenes,.hm-mc-who{grid-template-columns:1fr}.hm-proof-badges li{font-size:12px}.hm-mc-script h3{font-size:22px}.hm-mc-note{text-align:left}}
+/* HM type scale: H1 48 / H2 40 / group 26 / lead 15 / eyebrow 14 (index.html と同系) */
+#professionals-title{font-size:clamp(30px,3.35vw,48px)!important;line-height:1.5!important;letter-spacing:.02em!important}
+#professionals-title>span{display:block!important;white-space:nowrap!important}
+.pro-hero .eyebrow,.section-label,.talent-group__eyebrow{font-size:14px!important;letter-spacing:.24em!important}
+.helmio-clients-header h2,#mc-scenes-title,#service-title,#talent-list-title,.helmio-achievements__header h2,#flow-title,#faq-title,#casting-form-title,.helmio-company-profile>h2{font-size:clamp(28px,2.8vw,40px)!important;line-height:1.5!important;letter-spacing:.02em!important}
+.helmio-clients-header h2{white-space:nowrap!important}
+.talent-group__title{font-size:clamp(21px,1.9vw,26px)!important;line-height:1.55!important}
+.helmio-clients-header>p,#mc-scenes .section-head>p,.helmio-service-premium-head>p,.talent-group__lead,#flow .section-head>p,.faq-heading>p,.casting-form-heading>p{font-size:15px!important;line-height:1.9!important;font-weight:400!important}
+.helmio-achievements__header p{font-size:15px!important;line-height:1.9!important}.helmio-achievements__header p+p{font-size:12px!important;line-height:1.8!important}
+.helmio-clients-header>p,#mc-scenes .section-head>p,.helmio-service-premium-head>p,.talent-group__lead,#flow .section-head>p,.faq-heading>p,.casting-form-heading>p,.helmio-achievements__header p,.pro-hero__lead{text-wrap:pretty}
+.helmio-clients-header h2,#mc-scenes-title,#service-title,#talent-list-title,.helmio-achievements__header h2,#flow-title,#faq-title,#casting-form-title,.talent-group__title{text-wrap:balance}
+#talent-list-title{margin-bottom:48px!important}
+#professionals-title,.helmio-clients-header h2,#mc-scenes-title,#service-title,#talent-list-title,.helmio-achievements__header h2,#flow-title,#faq-title,#casting-form-title,.talent-group__title,.hm-mc-script h3,.hm-mc-who h3,.faq-question,.helmio-clients-header>p,#mc-scenes .section-head>p,.helmio-service-premium-head>p,.talent-group__lead,#flow .section-head>p,.faq-heading>p,.casting-form-heading>p,.pro-hero__lead{word-break:auto-phrase}
+.hm-mc-script h3{font-size:26px!important;line-height:1.5!important}
+.button span[aria-hidden="true"]{margin-left:.5em}
+.helmio-company-table{margin-left:0!important;max-width:none!important}
+#casting-form .casting-form-heading>p,#selected-clients .helmio-clients-header>p,#service .helmio-service-premium-head>p,#mc-scenes .section-head>p,#flow .section-head>p,#faq .faq-heading>p,#professionals .talent-group__lead{font-size:15px!important;line-height:1.9!important;font-weight:400!important}
+#service .helmio-service-premium-head>p,#casting-form .casting-form-heading>p{text-wrap:balance}
+.casting-form-heading{max-width:900px;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:600px){#professionals-title{font-size:min(26px,6.9vw)!important}.helmio-client-grid>*:last-child:nth-child(odd){grid-column:1/-1}.helmio-clients-header h2,#mc-scenes-title,#service-title,#talent-list-title,.helmio-achievements__header h2,#flow-title,#faq-title,#casting-form-title,.helmio-company-profile>h2{font-size:26px!important}.talent-group__title{font-size:20px!important}}
+@media(max-width:600px){.hm-mc-scenes,.hm-mc-who{grid-template-columns:1fr}.hm-proof-badges li{font-size:12px}.hm-mc-script h3{font-size:22px}.hm-mc-note{text-align:left}}
 </style>
 <script src="professionals-mc.js"></script>
 </body>

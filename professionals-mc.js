@@ -4,7 +4,7 @@
 
   const TITLE = '司会者・MCのキャスティング｜局アナ出身の司会｜HELMIO';
   const DESC = 'NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当。進行台本づくりから当日の原稿の手直しまで引き受けます。英語・中国語・韓国語・スペイン語のMCも手配できます。';
-  const H1 = '<span><em class="hero-highlight">式典・発表会・カンファレンスの司会を、</em></span><span>台本から局アナが整えます。</span>';
+  const H1 = '<span><em class="hero-highlight">式典・発表会・</em></span><span><em class="hero-highlight">カンファレンスの司会を、</em></span><span>台本から局アナが整えます。</span>';
   const LEAD = 'NHK・民放出身のアナウンサーを中心に、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当します。進行台本づくりから、当日渡しの原稿の手直しまで、司会者側で引き受けます。';
   const BADGES = ['NHK・TBS「Nスタ」ほか出演', '大阪・関西万博', 'TOYOTA 新車発表会', 'Google Cloud Next', 'JTB 入社式', 'PwC・Gartner・日経BP', '英・中・韓・西語のMC'];
 
@@ -118,6 +118,16 @@
 
     const cta = document.querySelector('.pro-hero .button--primary');
     if (cta && cta.textContent.trim() !== '司会を相談する') cta.textContent = '司会を相談する';
+
+    // 日本語の途中に入った改行由来の空白（「現時 点で」など）を取り除く
+    const CJK = '\u3000-\u30ff\u3400-\u9fff\uff00-\uffef';
+    const gap = new RegExp('([' + CJK + '])[ \\t]*\\n\\s*(?=[' + CJK + '])', 'g');
+    const walker = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const p = n.parentElement;
+      if (!p || /^(SCRIPT|STYLE|TEXTAREA|PRE)$/.test(p.tagName)) continue;
+      if (/[\u3000-\u9fff][ \t]*\n/.test(n.data)) { const v = n.data.replace(gap, '$1'); if (v !== n.data) n.data = v; }
+    }
 
     // 実績ロゴ（#selected-clients）の直後、なければサービスの直前に置く
     let mc = document.getElementById('mc-scenes');
