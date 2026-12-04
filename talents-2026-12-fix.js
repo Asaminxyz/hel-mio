@@ -201,6 +201,8 @@
 
   /* 外国語対応MCのうち局アナ出身の3名：言語タグの横に金のタグ */
   const KYOKUANA = ['mika-nakatani', 'eri-tanaka', 'riho-takeshita', 'kyo-takatsuki'];
+  /* ミス・ミセス系の受賞歴：同じ金のタグ */
+  const PAGEANT = [['mitsuki-tomimoto', 'Mrs. Japan グランプリ'], ['mai-goudo', 'ミス・ユニバース静岡代表']];
   /* 日本語は当然なので言語タグから外す */
   const dropJapanese = () => {
     (window.HELMIO_TALENTS || []).forEach(t => { if (Array.isArray(t.langs)) t.langs = t.langs.filter(l => l !== '日本語'); });
@@ -214,12 +216,13 @@
       st.textContent = '.talent-langs span.talent-langs__badge{background:#b18a43;color:#fff}';
       document.head.appendChild(st);
     }
-    KYOKUANA.forEach(id => {
+    const BADGES = KYOKUANA.map(id => [id, '局アナ出身']).concat(PAGEANT);
+    BADGES.forEach(([id, label]) => {
       const langs = document.querySelector(`#talentCards [data-talent-id="${id}"] .talent-langs`);
       if (!langs || langs.querySelector('.talent-langs__badge')) return;
       const span = document.createElement('span');
       span.className = 'talent-langs__badge';
-      span.textContent = '局アナ出身';
+      span.textContent = label;
       langs.appendChild(span);
     });
   };
