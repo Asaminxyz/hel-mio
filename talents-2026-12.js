@@ -101,7 +101,7 @@
    "英語",
    "韓国語"
   ],
-  "catch": "元NHKメインキャスター。日英韓の3言語で司会"
+  "catch": "元NHKメインキャスター。英語の国際会議から韓国語のイベントまで"
  },
  {
   "id": "eri-tanaka",
@@ -191,7 +191,7 @@
    "日本語",
    "英語"
   ],
-  "catch": "元NHKキャスター。万博・国際学会を日英で進行"
+  "catch": "NHKキャスター7年。万博・国際学会のレセプションを日英で進行"
  },
  {
   "id": "riho-takeshita",
@@ -276,7 +276,7 @@
    "日本語",
    "英語"
   ],
-  "catch": "元NHKキャスター。取材で鍛えた「聞く力」の日英MC"
+  "catch": "元NHKキャスター。取材で培った質問力の日英MC・インタビュアー"
  },
  {
   "id": "tomoko-misaki",
@@ -362,7 +362,7 @@
    "中国語",
    "英語"
   ],
-  "catch": "日中英の3言語で司会。NHKラジオ中国語講座に出演中"
+  "catch": "NHKラジオ中国語講座に出演中。万博 中国館の開幕式も担当"
  },
  {
   "id": "mai-goudo",
@@ -446,7 +446,7 @@
    "日本語",
    "英語"
   ],
-  "catch": "東京都主催の国際会議で日英MC。スポーツ実況も"
+  "catch": "東京都主催の国際会議で日英MC。DAZNなどスポーツ実況でも活躍"
  },
  {
   "id": "yuki-endo",
@@ -462,7 +462,7 @@
    "talents/endo-ig3.jpg",
    "talents/endo-ig4.jpg"
   ],
-  "summary": "東京・ニューヨーク拠点の日英バイリンガルMC・ナレーター。元ホンダスマイルとして、Hondaの取引先懇談会や新型車の内見会、モーターショーのナレーションを担当。2024年に米国 Babson College でMBAを取得し、TOEIC940。ニューヨーク日本商工会議所主催トークショーで英語MCを務めるなど、英語だけで進行するイベントにも対応します。",
+  "summary": "東京・ニューヨーク拠点の日英バイリンガルMC・ナレーター。元Hondaスマイルとして、Hondaの取引先懇談会や新型車の内見会、モーターショーのナレーションを担当。2024年に米国 Babson College でMBAを取得し、TOEIC940。ニューヨーク日本商工会議所主催トークショーで英語MCを務めるなど、英語だけで進行するイベントにも対応します。",
   "profile": {
    "height": "170cm",
    "birthplace": "宮城県",
@@ -531,7 +531,7 @@
    "日本語",
    "英語"
   ],
-  "catch": "元ホンダスマイル、米国MBA。車とビジネスに強い"
+  "catch": "元Hondaスマイル・米国MBA。自動車業界に強い日英MC"
  },
  {
   "id": "chie-ushijima",
@@ -623,7 +623,7 @@
    "日本語",
    "英語"
   ],
-  "catch": "Google・IBM・欧州委員会の会議を英語で進行"
+  "catch": "Google・IBM・欧州委員会のイベントで英語進行。展示会ステージも"
  },
  {
   "id": "akina-kanezawa",
@@ -700,7 +700,7 @@
    "日本語",
    "英語"
   ],
-  "catch": "式典・発表会を日本語と英語で整える司会者"
+  "catch": "企業の記念式典からホテル披露宴まで対応する日英MC"
  }
 ];
   const JAPANESE = [
@@ -763,7 +763,7 @@
   ],
   "youtube": [],
   "langs": [],
-  "catch": "局アナを2局で経験。気象予報士・防災士"
+  "catch": "元BSN・tvkアナウンサー。気象予報士・防災士"
  }
 ];
   const ALL = FOREIGN.concat(JAPANESE);
@@ -841,7 +841,7 @@
       group.innerHTML = `
         <p class="talent-group__eyebrow">MULTILINGUAL MC</p>
         <h3 class="talent-group__title" id="${GROUP_ID}">外国語対応MC</h3>
-        <p class="talent-group__lead">英語・中国語・韓国語で司会ができるMCです。国際会議、海外ゲストを迎える式典、海外企業の発表会まで、日本語と外国語を切り替えて進行します。</p>
+        <p class="talent-group__lead">英語・中国語・韓国語など、外国語での司会に対応できるMCです。国際会議、海外ゲストを迎える式典、外資系・海外企業の発表会まで、全編外国語の進行から日本語との切り替えまで、出演者ごとの対応言語と実績をもとにご提案します。</p>
         <div class="talent-cards talent-cards--group"></div>`;
       broadcast.insertAdjacentElement('afterend', group);
     }
