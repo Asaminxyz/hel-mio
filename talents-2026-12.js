@@ -639,20 +639,20 @@
   "pdf": "",
   "cardImage": "talents/endo-bust.jpg",
   "photos": [
-   "talents/endo-bust.jpg",
    "talents/endo.jpg",
+   "talents/endo-2.jpg",
+   "talents/endo-3.jpg",
    "talents/endo-ig1.jpg",
    "talents/endo-ig2.jpg",
-   "talents/endo-ig3.jpg",
-   "talents/endo-ig4.jpg"
+   "talents/endo-ig3.jpg"
   ],
   "summary": "東京・ニューヨーク拠点の日英バイリンガルMC・ナレーター。企業での実務経験と米国MBAを活かし、国際カンファレンス、ビジネス、テクノロジー、モビリティ関連のイベントに力を入れています。元Hondaスマイルとして、Hondaの取引先懇談会や新型車の内見会、モーターショーのナレーションを担当。2024年に米国 Babson College でMBAを取得し、TOEIC940。ニューヨーク日本商工会議所主催トークショーで英語MCを務めるなど、英語だけで進行するイベントにも対応します。",
   "profile": {
-   "height": "170cm",
+   "height": "171cm",
    "birthplace": "宮城県",
    "bloodType": "",
    "education": "米国 Babson College MBA",
-   "hobbies": "",
+   "hobbies": "バイクツーリング・登山・海外旅行・ワイン・先端技術のトレンド研究",
    "skills": "",
    "qualifications": "TOEIC940、秘書検定2級、大型自動二輪免許"
   },
@@ -667,47 +667,163 @@
   "careers": [
    {
     "category": "対応言語",
-    "text": "日本語・英語"
+    "text": "日本語・英語・スペイン語（少し）"
    },
    {
     "category": "ゆかりの地",
     "text": "宮城（出身）／東京（拠点）／愛知（リポーター）／米国（NY拠点・MBA）"
    },
    {
-    "category": "英語MC",
-    "text": "ニューヨーク日本商工会議所主催 トークショー"
+    "category": "得意分野",
+    "text": "モビリティ・AI／テクノロジー・スタートアップ・国際ビジネス・ホスピタリティ"
    },
    {
-    "category": "英語MC",
+    "category": "国際・バイリンガル",
+    "text": "ニューヨーク日本商工会議所主催トークショー｜MC（ゲスト：角野隼斗氏）"
+   },
+   {
+    "category": "国際・バイリンガル",
+    "text": "米国バブソン大学 日本同窓会 年次カンファレンス・懇親会"
+   },
+   {
+    "category": "国際・バイリンガル",
+    "text": "Communica Friday｜英語MC"
+   },
+   {
+    "category": "国際・バイリンガル",
     "text": "X-DIGITAL@JAPAN 2026"
    },
    {
-    "category": "自動車・バイク業界",
-    "text": "Honda お取引先懇談会／ホンダ会 ビジネスミーティング"
+    "category": "国際・バイリンガル",
+    "text": "保険会社向けeラーニング動画｜全編英語ナレーション"
    },
    {
-    "category": "自動車・バイク業界",
-    "text": "S660 ラインオフ式典／新型車 内見会"
+    "category": "企業イベント・式典",
+    "text": "オンラインイベント「Climbers 2020」｜総合MC（ゲスト：松井秀喜氏、中田英寿氏、西野亮廣氏ほか）"
    },
    {
-    "category": "自動車・バイク業界",
-    "text": "東京・名古屋・札幌モーターショー ナレーション"
+    "category": "企業イベント・式典",
+    "text": "韓国スタートアップ プレスイベント｜MC"
    },
    {
-    "category": "モータースポーツ",
-    "text": "鈴鹿8時間耐久ロードレース パブリックビューイング"
+    "category": "企業イベント・式典",
+    "text": "Datadog Secure Tokyo｜司会"
    },
    {
-    "category": "モータースポーツ",
-    "text": "全日本ロードレース選手権 インタビュー"
+    "category": "企業イベント・式典",
+    "text": "株式会社アウトソーシング 総会｜司会"
    },
    {
-    "category": "放送",
-    "text": "FMサルース／イッツコム「地元NEWS」パーソナリティ"
+    "category": "企業イベント・式典",
+    "text": "子どもアイディアコンテスト｜司会"
    },
    {
-    "category": "放送",
-    "text": "「ナゴヤビジネスレポート」リポーター"
+    "category": "企業イベント・式典",
+    "text": "WHAT CAFE レセプション｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "S660 ラインオフ式典｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "Honda お取引先懇談会｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "千葉県ホンダ会／神奈川県ホンダ会 ビジネスミーティング｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "Honda HEART Contest｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "Honda TPOS｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "新型車 内見会｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "N-BOX勉強会｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "経営者クラブセミナー｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "オンライン医療WEBセミナー｜司会"
+   },
+   {
+    "category": "企業イベント・式典",
+    "text": "オンラインファッションショー｜司会"
+   },
+   {
+    "category": "展示会・ナレーション・映像",
+    "text": "東京／名古屋／札幌モーターショー Hondaブース｜ナレーション"
+   },
+   {
+    "category": "展示会・ナレーション・映像",
+    "text": "タメニー株式会社「スマ婚」PR映像｜インタビュアー／ナレーター"
+   },
+   {
+    "category": "展示会・ナレーション・映像",
+    "text": "株式会社アウトソーシング 展示会｜ナレーション"
+   },
+   {
+    "category": "展示会・ナレーション・映像",
+    "text": "富士通Japan株式会社 eラーニング｜ナレーション"
+   },
+   {
+    "category": "展示会・ナレーション・映像",
+    "text": "COSPA WATER 取扱説明動画｜ナレーション"
+   },
+   {
+    "category": "展示会・ナレーション・映像",
+    "text": "VEZEL Modulo X HSS 紹介ムービー｜インタビュアー"
+   },
+   {
+    "category": "スポーツ・トークショー",
+    "text": "FIMトライアル世界選手権 日本グランプリ ファンミーティング｜MC（ゲスト：藤波貴久選手、小川友幸選手、小林直樹氏）"
+   },
+   {
+    "category": "スポーツ・トークショー",
+    "text": "鈴鹿8時間耐久ロードレース パブリックビューイング｜MC"
+   },
+   {
+    "category": "スポーツ・トークショー",
+    "text": "全日本ロードレース選手権｜インタビュアー"
+   },
+   {
+    "category": "スポーツ・トークショー",
+    "text": "全日本ロードレース選手権 シーズンエンドミーティング｜司会"
+   },
+   {
+    "category": "スポーツ・トークショー",
+    "text": "新型GOLD WING トークショー｜MC（ゲスト：宮城光氏）"
+   },
+   {
+    "category": "スポーツ・トークショー",
+    "text": "レーシングシミュレーター対決｜MC（ゲスト：道上龍選手、武藤英紀選手、福住仁嶺選手）"
+   },
+   {
+    "category": "スポーツ・トークショー",
+    "text": "Enjoy Honda熊本 開会式｜サブMC"
+   },
+   {
+    "category": "スポーツ・トークショー",
+    "text": "さかなクン「海の環境とおさかな教室」｜MC"
+   },
+   {
+    "category": "メディア",
+    "text": "FMサルース／イッツコム「地元NEWS」｜パーソナリティ"
+   },
+   {
+    "category": "メディア",
+    "text": "「ナゴヤビジネスレポート」｜リポーター"
    }
   ],
   "youtube": [],
