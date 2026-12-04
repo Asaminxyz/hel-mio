@@ -1380,7 +1380,7 @@ window.HELMIO_TALENTS = [
     if (!nav) return;
 
     nav.innerHTML = `
-      <a href="#service">サービス</a>
+      <a href="#packages">料金</a>
       <a href="#professionals" aria-current="page">候補者を見る</a>
       <a class="nav-contact" href="#casting-form">ご相談</a>
     `;
@@ -3350,8 +3350,8 @@ window.HELMIO_TALENTS = [
         候補者を見る
       </a>
 
-      <a href="#service">
-        サービス
+      <a href="#packages">
+        料金
       </a>
 
       <a
@@ -3645,7 +3645,6 @@ window.HELMIO_TALENTS = [
             代表は放送局アナウンサー、
             展示会ナレーターとして
             「伝える側」を経験する一方、
-            スタートアップでは
             マーケティング責任者として、
             出展する側からも
             数々の展示会に携わってきました。
@@ -5260,8 +5259,8 @@ window.HELMIO_TALENTS = [
 
 
     nav.innerHTML = `
-      <a href="#service">
-        サービス
+      <a href="#packages">
+        料金
       </a>
 
       <a href="#professionals">
@@ -6102,7 +6101,6 @@ window.HELMIO_TALENTS = [
               <p>
                 放送局アナウンサーとして
                 キャスターを経験したのち、
-                スタートアップでは
                 マーケティング責任者として、
                 出展する側からも
                 展示会に携わってきました。
@@ -8209,8 +8207,8 @@ window.HELMIO_TALENTS = [
 
     nav.innerHTML = `
 
-      <a href="#service">
-        サービス
+      <a href="#packages">
+        料金
       </a>
 
       <a href="#professionals">
@@ -9120,7 +9118,6 @@ window.HELMIO_TALENTS = [
               <p>
                 放送局アナウンサーとして
                 キャスターを経験したのち、
-                スタートアップでは
                 マーケティング責任者として、
                 出展する側からも
                 展示会に携わってきました。
@@ -10861,7 +10858,7 @@ window.HELMIO_TALENTS = [
 
 
       <p>
-        その後、スタートアップでは
+        その後、
         マーケティング責任者として出展する側を経験し、
         フリーアナウンサーとしても
         数多くの展示会の現場に立ってきました。
@@ -13301,6 +13298,12 @@ window.HELMIO_TALENTS = [
 .hm-booth__fee{margin:0 0 18px;font-size:13px;line-height:1.8;opacity:.9}
 .hm-booth__btn{align-self:flex-start;display:inline-block;padding:12px 18px;background:#fff;color:var(--navy,#102f52);font-weight:700;text-decoration:none}
 @media(max-width:800px){.hm-booth{grid-template-columns:1fr}.hm-booth__main,.hm-booth__side{padding:22px 20px}.hm-booth__btn{align-self:stretch;text-align:center}.hm-booth__row{grid-template-columns:1fr;gap:4px}}
+#service{display:none!important}
+.hm-booth__diff{margin:0 0 18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);font-size:13px;line-height:1.8}
+.hm-compare-details{margin:0 0 24px}.hm-compare-details>summary{cursor:pointer;display:inline-block;padding:10px 16px;border:1px solid var(--navy,#102f52);color:var(--navy,#102f52);font-weight:700;font-size:14px;list-style:none}.hm-compare-details>summary::-webkit-details-marker{display:none}.hm-compare-details>summary::after{content:" ＋"}.hm-compare-details[open]>summary::after{content:" −"}.hm-compare-details[open]>summary{margin-bottom:14px}
+.hm-why{margin:32px 0 0;padding:24px 28px;background:#fff;border-left:4px solid #b8432f}.hm-why__lead{margin:0 0 6px;font-size:20px;font-weight:700;color:var(--navy,#102f52)}.hm-why__data{margin:0;line-height:1.8}.hm-why__data strong{font-size:26px;color:#b8432f}.hm-why__src{margin:6px 0 0;font-size:12px;color:var(--muted,#667)}
+.hm-talent-more{display:block;margin:24px auto 0;padding:12px 22px;border:1px solid var(--navy,#102f52);background:#fff;color:var(--navy,#102f52);font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:700px){.hm-why{padding:18px 18px}.hm-why__lead{font-size:18px}}
 </style>
 <script id="helmio-pricing-and-script-check">
 (() => {
@@ -13341,7 +13344,7 @@ window.HELMIO_TALENTS = [
       </article>
     </div>
     <p class="hm-compare-common"><b>全プラン共通</b>　台本作成（修正2回）／ナレーター・MCの手配（1名・1日分の出演料込み）／台本を書いた本人と出演者の読み合わせ／スライドの監修／通路の3秒で足を止める一言／30秒・1分・3分の3段トーク</p>
-    <div class="hm-compare-wrap"><table class="hm-compare">
+    <details class="hm-compare-details"><summary>プランの違いを表で見る</summary><div class="hm-compare-wrap"><table class="hm-compare">
       <thead><tr><th>プランで変わるところ</th><th>ライト</th><th class="is-rec">スタンダード</th><th>商談設計</th></tr></thead>
       <tbody>
         <tr><th>製品のご担当者への取材</th><td>—</td><td class="is-rec">●</td><td>●</td></tr>
@@ -13354,10 +13357,10 @@ window.HELMIO_TALENTS = [
         <tr><th>展示会後のフォローメール設計</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
         <tr><th>効果測定と改善レポート</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
       </tbody>
-    </table></div>
+    </table></div></details>
     <p class="hm-yard"><b>比べるときの目安</b>　展示会コンサルティングには、月40〜60万円で3か月以上の契約という例があります。商談設計は1回の展示会ごとに85万円〜で、台本を書くアナウンサーまでチームに入ります。</p>
     <div class="hm-sig"><p class="hm-sig__title">全プランでお渡しするもの</p><p class="hm-sig__lead">台本とは別に、ブースの誰が立っても使える「話す型」を2つお渡しします。展示会が終わっても、次の展示会や営業でそのまま使えます。</p><div class="hm-sig__grid"><div class="hm-sig__item"><p class="hm-sig__name">通路の3秒で足を止める一言</p><p class="hm-sig__body">通りすがりの来場者が「うちの話だ」と立ち止まる一言です。誰に向けた商品かを、耳で一度聞いただけでわかる言葉にします。</p></div><div class="hm-sig__item"><p class="hm-sig__name">30秒・1分・3分の3段トーク</p><p class="hm-sig__body">来場者の興味に合わせて、長さを選べる説明です。立ち話の30秒から、名刺交換につなげる3分まで、同じ流れで話せます。</p></div></div></div>
-    <div class="hm-booth" id="booth-pack"><div class="hm-booth__main"><p class="hm-booth__label">ブースもまとめて</p><p class="hm-booth__name">商談ブースパック</p><p class="hm-booth__catch">プレゼンを、商談の入り口に。</p><p class="hm-booth__data">来場者の<strong>69%</strong>が「商談したいのは、商品が分かりやすいブース」と答えています。<small>（出典：株式会社NEXER Groupとスタンド看板・展示会装飾・什器「<a href="https://homareprinting.jp/" target="_blank" rel="noopener">誉プリンティング</a>」による調査、2026年10月、展示会などの来場経験者100人）</small></p><div class="hm-booth__why"><div class="hm-booth__row"><p class="hm-booth__tag">一般的には</p><p>ブースの設計、プレゼンづくり、当日の説明は、それぞれ別の会社や担当者が進めます。ただ来場者にとっては、ブースを見つけてから営業担当者と話すまでが、ひと続きの体験です。</p></div><div class="hm-booth__row"><p class="hm-booth__tag">HELMIOでは</p><p><strong>展示会マーケターとアナウンサーが、伝える内容とブースの設計に責任を持ちます</strong>。施工はパートナーの施工会社が担当し、窓口は1つです。</p></div><div class="hm-booth__row hm-booth__row--res"><p class="hm-booth__tag">だから</p><p>通路で足を止める一言から、商品の理解、営業担当者への引き継ぎまでがつながります。<strong>具体的な話から商談を始められるブース</strong>になります。</p></div></div><p class="hm-booth__inc">含まれるもの</p><ul class="hm-booth__list"><li>スタンダードの内容すべて（取材・台本・スライド修正・リハーサル立ち会い）</li><li><strong>展示会マーケターによる事前の導線設計</strong>（来場から名刺交換までの流れと、話す位置・モニターの配置）</li><li>ナレーター・MC 1名、<strong>会期3日間の出演料込み</strong></li><li>ブースの設計・施工・撤去（パートナーの施工会社が担当）</li></ul></div><div class="hm-booth__side"><p class="hm-booth__size">1小間・3日間の目安</p><p class="hm-booth__price">800,000<small>円〜</small></p><p class="hm-booth__fee">ブースの費用は、施工会社のお見積りに進行管理費10%を加えた額をそのままお見せします。小間数や仕様によって変わるため、ご相談のうえお見積りします。</p><a class="hm-booth__btn" href="#casting-form">ブース込みで相談する →</a></div></div>
+    <div class="hm-booth" id="booth-pack"><div class="hm-booth__main"><p class="hm-booth__label">ブースもまとめて</p><p class="hm-booth__name">商談ブースパック</p><div class="hm-booth__why"><div class="hm-booth__row"><p class="hm-booth__tag">一般的には</p><p>ブースの設計、プレゼンづくり、当日の説明は、それぞれ別の会社や担当者が進めます。ただ来場者にとっては、ブースを見つけてから営業担当者と話すまでが、ひと続きの体験です。</p></div><div class="hm-booth__row"><p class="hm-booth__tag">HELMIOでは</p><p><strong>展示会マーケターとアナウンサーが、伝える内容とブースの設計に責任を持ちます</strong>。施工はパートナーの施工会社が担当し、窓口は1つです。</p></div><div class="hm-booth__row hm-booth__row--res"><p class="hm-booth__tag">だから</p><p>通路で足を止める一言から、商品の理解、営業担当者への引き継ぎまでがつながります。<strong>具体的な話から商談を始められるブース</strong>になります。</p></div></div><p class="hm-booth__inc">含まれるもの</p><ul class="hm-booth__list"><li>スタンダードの内容すべて（取材・台本・スライド修正・リハーサル立ち会い）</li><li><strong>展示会マーケターによる事前の導線設計</strong>（来場から名刺交換までの流れと、話す位置・モニターの配置）</li><li>ナレーター・MC 1名、<strong>会期3日間の出演料込み</strong></li><li>ブースの設計・施工・撤去（パートナーの施工会社が担当）</li></ul></div><div class="hm-booth__side"><p class="hm-booth__size">1小間・3日間の目安</p><p class="hm-booth__price">800,000<small>円〜</small></p><p class="hm-booth__fee">ブースの費用は、施工会社のお見積りに進行管理費10%を加えた額をそのままお見せします。小間数や仕様によって変わるため、ご相談のうえお見積りします。</p><p class="hm-booth__diff">会期中の毎日改善や説明員の研修、展示会後のフォローまで任せたい場合は、商談設計プランにブースを加えてお見積りします。</p><a class="hm-booth__btn" href="#casting-form">ブース込みで相談する →</a></div></div>
     <div class="hm-addons"><p class="hm-addons__title">単品メニュー</p><div class="hm-addon-grid"><article class="hm-addon"><p class="hm-addon__tag">社長・社員の方がご自身で話す</p><p class="hm-addon__name">登壇者仕上げ</p><p class="hm-addon__price">350,000<small>円〜</small></p><p class="hm-addon__body">ブースのステージやセミナーで、15分程度のプレゼンをする方の個別レッスンです。話し方だけでなく、<strong>展示会で話す原稿を一緒に書くところから</strong>始めます。総裁選候補者のスピーチ指導や、大手企業の研修講師を務めてきたアナウンサーが担当します。台本修正2回、レッスン2回、リハーサル1回で、ご本人が自信を持って本番に立てるように仕上げます。</p></article><article class="hm-addon"><p class="hm-addon__tag">まず1本だけ試したい</p><p class="hm-addon__name">台本リライト</p><p class="hm-addon__price">80,000<small>円〜</small></p><p class="hm-addon__body">お手持ちの台本1本を、耳で聞いて伝わる言葉に書き直します（修正1回）。まず1本だけ試したいときに。</p></article><article class="hm-addon"><p class="hm-addon__tag">海外からの来場者が多い</p><p class="hm-addon__name">外国語MC・ナレーター</p><p class="hm-addon__price">100,000<small>円〜／1名1日</small></p><p class="hm-addon__body">英語・中国語・韓国語・スペイン語に対応します。日本語の台本をもとに、現地の言葉で伝わる表現に整えます。</p></article></div></div>
     <p class="hm-note"><strong>ナレーター・MCの出演料</strong>　各プランには1名・1日分が含まれます。人数や日数を増やす場合は1名1日 80,000円〜、ナレーター・MCのみのご依頼は1名1日 100,000円〜です（拘束時間により決定）。<br><strong>制作会社・代理店の皆さまへ</strong>　パートナー価格をご用意しています。お気軽にお問い合わせください。</p>
   </div>
@@ -13486,6 +13489,38 @@ window.HELMIO_TALENTS = [
   } else {
     setTimeout(apply, 0);
   }
+})();
+</script>
+<script id="hm-page-tidy">
+(() => {
+  const run = () => {
+    const cases = document.getElementById('client-cases');
+    if (cases && !cases.querySelector('.hm-why')) {
+      const card = cases.querySelector('.client-case');
+      const head = card ? card.parentElement : null;
+      const box = document.createElement('div');
+      box.className = 'hm-why';
+      box.innerHTML = '<p class="hm-why__lead">プレゼンは、商談の入り口です。</p><p class="hm-why__data">展示会の来場者の<strong>69%</strong>が、「商談したい」と思うブースの共通点に「商品が分かりやすい」を挙げています。</p><p class="hm-why__src">出典：株式会社NEXER Groupとスタンド看板・展示会装飾・什器「<a href="https://homareprinting.jp/" target="_blank" rel="noopener">誉プリンティング</a>」による調査（2026年10月、展示会などの来場経験者100人、複数回答）</p>';
+      if (head && head.parentElement) head.insertAdjacentElement('afterend', box);
+    }
+    const pro = document.getElementById('professionals');
+    if (pro && !pro.querySelector('.hm-talent-more')) {
+      const groups = [...pro.querySelectorAll('.talent-group')];
+      if (groups.length > 1) {
+        const rest = groups.slice(1);
+        const n = rest.reduce((a, g) => a + g.querySelectorAll('.talent-card').length, 0);
+        rest.forEach(g => { g.hidden = true; });
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hm-talent-more';
+        btn.textContent = 'プロMC・若手人材も見る（' + n + '名）';
+        btn.addEventListener('click', () => { rest.forEach(g => { g.hidden = false; }); btn.remove(); });
+        groups[0].insertAdjacentElement('afterend', btn);
+      }
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(run, 0)); else setTimeout(run, 0);
+  window.addEventListener('load', run);
 })();
 </script>
 </body>
