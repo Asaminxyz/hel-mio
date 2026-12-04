@@ -13,6 +13,7 @@
   "pdf": "",
   "cardImage": "talents/nakatani-card.jpg",
   "photos": [
+   "talents/nakatani-card.jpg",
    "talents/nakatani.jpg",
    "talents/nakatani-ig1.jpg",
    "talents/nakatani-ig2.jpg",
