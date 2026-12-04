@@ -13574,15 +13574,14 @@ window.HELMIO_TALENTS = [
       cases.insertAdjacentElement('afterend', w);
     }
     const fl = document.querySelector('#features .feature-list');
-    if (fl && !fl.dataset.hmOrdered) {
+    if (fl) {
       const items = [...fl.querySelectorAll('.feature-item')];
-      if (items.length === 4) {
+      if (items.length === 4 && !/マーケター/.test(items[0].querySelector('h3')?.textContent || '')) {
         [items[2], items[1], items[0], items[3]].forEach((it, i) => {
           fl.appendChild(it);
           const num = it.querySelector('.feature-item__number');
           if (num) num.textContent = '0' + (i + 1);
         });
-        fl.dataset.hmOrdered = '1';
       }
     }
     const pk = document.getElementById('packages');
