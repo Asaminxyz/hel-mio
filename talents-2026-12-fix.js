@@ -152,7 +152,7 @@
     if (tojoImg && !tojoImg.getAttribute('src').endsWith('talents/tojo-bust.jpg')) tojoImg.setAttribute('src', 'talents/tojo-bust.jpg');
 
     const title = document.getElementById('broadcast-professionals-title');
-    if (title && title.textContent.trim() !== '元NHKキャスター・放送局出身のアナウンサー') title.textContent = '元NHKキャスター・放送局出身のアナウンサー';
+    if (title && title.textContent.trim() !== '放送局で経験を積んだアナウンサー') title.textContent = '放送局で経験を積んだアナウンサー';
   };
 
   const card = t => {
