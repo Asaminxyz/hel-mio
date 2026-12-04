@@ -12280,7 +12280,7 @@
             </span>
 
             <strong>
-              130,000円〜
+              90,000円〜
             </strong>
 
           </div>
@@ -13037,7 +13037,7 @@
             <div class="helmio-service-card-body">
               <p class="helmio-service-card-number">02</p>
               <h3 class="helmio-service-card-title">外国語対応MC・ナレーター</h3>
-              <p class="helmio-service-card-price">130,000円〜</p>
+              <p class="helmio-service-card-price">90,000円〜</p>
               <p class="helmio-service-card-text">
                 英語など外国語対応が必要なイベントや、
                 海外来賓対応、国際カンファレンスなどに対応。
@@ -13194,7 +13194,7 @@
 
           <div class="service-card__price">
             <span>参考価格</span>
-            <strong>130,000円〜</strong>
+            <strong>90,000円〜</strong>
           </div>
 
           <a
@@ -13421,7 +13421,7 @@
 
           <div class="service-card__price">
             <span>参考価格</span>
-            <strong>130,000円〜</strong>
+            <strong>90,000円〜</strong>
           </div>
 
           <a
@@ -13735,7 +13735,7 @@
                 </span>
 
                 <strong>
-                  130,000円〜
+                  90,000円〜
                 </strong>
 
               </div>
@@ -14399,7 +14399,7 @@
                 </span>
 
                 <strong>
-                  130,000円〜
+                  90,000円〜
                 </strong>
 
               </div>
