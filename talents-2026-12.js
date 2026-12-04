@@ -282,6 +282,89 @@
   ],
   "catch": "元NHKキャスター。取材で培った質問力の日英MC・インタビュアー"
  },
+{
+ "id": "kyo-takatsuki",
+ "name": "高槻 響",
+ "kana": "たかつき きょう",
+ "englishName": "KYO TAKATSUKI",
+ "pdf": "",
+ "cardImage": "talents/kyo-bust.jpg",
+ "photos": [
+  "talents/kyo-bust.jpg",
+  "talents/kyo-1.jpg",
+  "talents/kyo-2.jpg",
+  "talents/kyo-3.jpg",
+  "talents/kyo-4.jpg",
+  "talents/kyo-5.jpg"
+ ],
+ "summary": "英語・中国語・韓国語の3言語で司会とナレーションができるMC。テレビ局アナウンサーとして情報番組やニュースを担当。TOEIC 980点、HSK・TOPIKとも最上級の6級。韓国大手ホテルのガラディナーで日韓バイリンガルステージMC、企業の周年記念式典で日中バイリンガル司会を務める。4言語の動画ナレーションも1人で担当。慶應義塾大学 文学部 卒業。",
+ "profile": {
+  "height": "",
+  "birthplace": "東京",
+  "bloodType": "",
+  "education": "慶應義塾大学 文学部",
+  "hobbies": "",
+  "skills": "",
+  "qualifications": "TOEIC 980点、HSK6級、中国語検定準1級、TOPIK6級"
+ },
+ "tags": [
+   "4か国語対応MC",
+  "周年式典",
+  "ガラディナー",
+  "披露宴",
+  "多言語ナレーション"
+ ],
+ "careers": [
+  {
+   "category": "対応言語",
+   "text": "英語（TOEIC 980点）・中国語（HSK6級・中国語検定準1級）・韓国語（TOPIK6級）"
+  },
+  {
+   "category": "ゆかりの地",
+   "text": "東京（出身・在住）"
+  },
+  {
+   "category": "司会・MC",
+   "text": "韓国大手ホテル ガラディナー 日韓バイリンガルステージMC（2026年）"
+  },
+  {
+   "category": "司会・MC",
+   "text": "企業25周年記念式典 日中バイリンガル司会／企業10周年記念式典 司会（2026年）"
+  },
+  {
+   "category": "司会・MC",
+   "text": "結婚披露宴 日韓・日英バイリンガル司会／外資系企業 社内イベント 英語司会／映画試写会MC"
+  },
+  {
+   "category": "テレビ局 アナウンサー",
+   "text": "情報・バラエティ番組（冠番組）のメインパーソナリティー、定時ニュースのキャスター"
+  },
+  {
+   "category": "ナレーション",
+   "text": "ワイヤレスゲート「RakuRaku Japan eSIM」紹介動画（日・英・中・韓の4言語）"
+  },
+  {
+   "category": "ナレーション",
+   "text": "大手信託銀行 アプリ紹介動画／大手保険会社 社内研修動画／TOEIC公式YouTubeチャンネル 声優"
+  },
+  {
+   "category": "モデル",
+   "text": "STEAD『冷感アイスポンチョ』商品スチール・Web広告／モリノブライズ ブライダル／ヤマハ発動機 会社紹介ビデオ"
+  }
+ ],
+ "youtube": [
+  {"title": "自己紹介動画（日本語）", "url": "media/kyo-intro-jp.mp4"},
+  {"title": "自己紹介動画（英語）", "url": "media/kyo-intro-en.mp4"},
+  {"title": "ボイスサンプル（日本語）", "url": "media/kyo-voice-jp.mp3"},
+  {"title": "ボイスサンプル（英語）", "url": "media/kyo-voice-en.mp3"}
+ ],
+ "langs": [
+  "英語",
+  "中国語",
+  "韓国語"
+ ],
+ "catch": "英語・中国語・韓国語の3言語で司会とナレーション"
+},
  {
   "id": "tomoko-misaki",
   "name": "三崎 智子",
@@ -879,90 +962,6 @@
   "中国語"
  ],
  "catch": "大阪・関西万博 中国パビリオンの日中司会。300社以上の中国語ナレーション"
-},
-{
- "id": "kyo-takatsuki",
- "name": "高槻 響",
- "kana": "たかつき きょう",
- "englishName": "KYO TAKATSUKI",
- "pdf": "",
- "cardImage": "talents/kyo-bust.jpg",
- "photos": [
-  "talents/kyo-bust.jpg",
-  "talents/kyo-1.jpg",
-  "talents/kyo-2.jpg",
-  "talents/kyo-3.jpg",
-  "talents/kyo-4.jpg",
-  "talents/kyo-5.jpg"
- ],
- "summary": "英語・中国語・韓国語の3言語で司会とナレーションができる元テレビ局アナウンサー。TOEIC 980点、HSK・TOPIKとも最上級の6級。韓国大手ホテルのガラディナーで日韓バイリンガルステージMC、企業の周年記念式典で日中バイリンガル司会を務める。4言語の動画ナレーションも1人で担当。慶應義塾大学 文学部 卒業。",
- "profile": {
-  "height": "",
-  "birthplace": "東京",
-  "bloodType": "",
-  "education": "慶應義塾大学 文学部",
-  "hobbies": "",
-  "skills": "",
-  "qualifications": "TOEIC 980点、HSK6級、中国語検定準1級、TOPIK6級"
- },
- "tags": [
-  "元テレビ局 アナウンサー",
-  "4か国語対応MC",
-  "周年式典",
-  "ガラディナー",
-  "披露宴",
-  "多言語ナレーション"
- ],
- "careers": [
-  {
-   "category": "対応言語",
-   "text": "英語（TOEIC 980点）・中国語（HSK6級・中国語検定準1級）・韓国語（TOPIK6級）"
-  },
-  {
-   "category": "ゆかりの地",
-   "text": "東京（出身・在住）"
-  },
-  {
-   "category": "司会・MC",
-   "text": "韓国大手ホテル ガラディナー 日韓バイリンガルステージMC（2026年）"
-  },
-  {
-   "category": "司会・MC",
-   "text": "企業25周年記念式典 日中バイリンガル司会／企業10周年記念式典 司会（2026年）"
-  },
-  {
-   "category": "司会・MC",
-   "text": "結婚披露宴 日韓・日英バイリンガル司会／外資系企業 社内イベント 英語司会／映画試写会MC"
-  },
-  {
-   "category": "テレビ局 アナウンサー",
-   "text": "情報・バラエティ番組（冠番組）のメインパーソナリティー、定時ニュースのキャスター"
-  },
-  {
-   "category": "ナレーション",
-   "text": "ワイヤレスゲート「RakuRaku Japan eSIM」紹介動画（日・英・中・韓の4言語）"
-  },
-  {
-   "category": "ナレーション",
-   "text": "大手信託銀行 アプリ紹介動画／大手保険会社 社内研修動画／TOEIC公式YouTubeチャンネル 声優"
-  },
-  {
-   "category": "モデル",
-   "text": "STEAD『冷感アイスポンチョ』商品スチール・Web広告／モリノブライズ ブライダル／ヤマハ発動機 会社紹介ビデオ"
-  }
- ],
- "youtube": [
-  {"title": "自己紹介動画（日本語）", "url": "media/kyo-intro-jp.mp4"},
-  {"title": "自己紹介動画（英語）", "url": "media/kyo-intro-en.mp4"},
-  {"title": "ボイスサンプル（日本語）", "url": "media/kyo-voice-jp.mp3"},
-  {"title": "ボイスサンプル（英語）", "url": "media/kyo-voice-en.mp3"}
- ],
- "langs": [
-  "英語",
-  "中国語",
-  "韓国語"
- ],
- "catch": "元テレビ局 アナウンサー。英語・中国語・韓国語の3言語で司会"
 }
 ];
   const JAPANESE = [

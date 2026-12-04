@@ -200,7 +200,7 @@
   };
 
   /* 外国語対応MCのうち局アナ出身の3名：言語タグの横に金のタグ */
-  const KYOKUANA = ['mika-nakatani', 'eri-tanaka', 'riho-takeshita'];
+  const KYOKUANA = ['mika-nakatani', 'eri-tanaka', 'riho-takeshita', 'kyo-takatsuki'];
   /* 日本語は当然なので言語タグから外す */
   const dropJapanese = () => {
     (window.HELMIO_TALENTS || []).forEach(t => { if (Array.isArray(t.langs)) t.langs = t.langs.filter(l => l !== '日本語'); });
