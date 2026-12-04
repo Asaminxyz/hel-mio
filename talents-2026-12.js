@@ -1,265 +1,10 @@
 /* =========================================================
    HELMIO 出演者追加（2026-12）
-   ・外国語対応MCの枠を新設（7名）
+   ・外国語対応MCの枠を新設（8名）
    ・日本語の元局アナ2名は「元局アナウンサー」の枠へ
    ========================================================= */
 (() => {
   const FOREIGN = [
- {
-  "id": "tomoko-misaki",
-  "name": "三崎 智子",
-  "kana": "みさき ともこ",
-  "englishName": "TOMOKO MISAKI",
-  "pdf": "",
-  "cardImage": "talents/misaki-card.jpg",
-  "photos": [
-   "talents/misaki.jpg",
-   "talents/misaki-ig1.jpg",
-   "talents/misaki-ig2.jpg",
-   "talents/misaki-ig3.jpg",
-   "talents/misaki-ig4.jpg"
-  ],
-  "summary": "日本語・中国語・英語のトリリンガルMC、ラジオパーソナリティ、ナレーター。独学で中国語を身につけ、HSK6級・中国語検定準1級を取得し、中国語スピーチコンテストで2度の全国優勝。NHKラジオ中国語講座『ステップアップ中国語』に出演中。大阪・関西万博 中国館の開幕式や中国企業の新製品発表会を日中2言語で進行。ラジオとトークショーで2,000人以上にインタビューしてきた質問力が持ち味です。",
-  "profile": {
-   "height": "",
-   "birthplace": "滋賀県",
-   "bloodType": "",
-   "education": "",
-   "hobbies": "",
-   "skills": "",
-   "qualifications": "HSK6級、中国語検定準1級"
-  },
-  "tags": [
-   "日中英トリリンガル",
-   "式典・開幕式",
-   "記者発表会",
-   "トークショー",
-   "ラジオ",
-   "ナレーション"
-  ],
-  "careers": [
-   {
-    "category": "対応言語",
-    "text": "日本語・中国語・英語"
-   },
-   {
-    "category": "ゆかりの地",
-    "text": "滋賀（出身）／大阪（拠点）／和歌山（ラジオ番組）"
-   },
-   {
-    "category": "日中バイリンガルMC",
-    "text": "大阪・関西万博 中国館「杭州デー」・企業デー開幕式"
-   },
-   {
-    "category": "日中バイリンガルMC",
-    "text": "2025紹興海外文化ウィーク 開幕式／中国広西 文化観光プロモーション 開幕式"
-   },
-   {
-    "category": "日中バイリンガルMC",
-    "text": "MADE IN SHANGHAI 大阪／追觅DREAME 新製品発表会／AFF 開幕式"
-   },
-   {
-    "category": "放送",
-    "text": "NHKラジオ中国語講座『ステップアップ中国語』出演中"
-   },
-   {
-    "category": "放送",
-    "text": "和歌山放送『わんだーらんどの全開！火曜日』パーソナリティ（毎週火曜）"
-   },
-   {
-    "category": "イベント司会",
-    "text": "ラグビーワールドカップ2019 パブリックビューイング"
-   },
-   {
-    "category": "イベント司会",
-    "text": "UMEDA UNIQLO オープン記者会見"
-   },
-   {
-    "category": "イベント司会",
-    "text": "トークショー：綾瀬はるか、松下洸平、柴門ふみ、南果歩 ほか"
-   },
-   {
-    "category": "受賞",
-    "text": "中国語スピーチコンテスト 全国優勝（日中友好協会主催・中国語検定主催）"
-   }
-  ],
-  "youtube": [],
-  "langs": [
-   "日本語",
-   "中国語",
-   "英語"
-  ],
-  "catch": "日中英の3言語で司会。NHKラジオ中国語講座に出演中"
- },
- {
-  "id": "chie-ushijima",
-  "name": "牛島 ちえ",
-  "kana": "うしじま ちえ",
-  "englishName": "CHIE USHIJIMA",
-  "pdf": "",
-  "cardImage": "talents/ushijima.jpg",
-  "photos": [
-   "talents/ushijima.jpg",
-   "talents/ushijima-ig1.jpg",
-   "talents/ushijima-ig2.jpg",
-   "talents/ushijima-ig3.jpg"
-  ],
-  "summary": "日英バイリンガルMC・ナレーター。Google for Japan 2024、欧州委員会 High-level Mission to Japan、IBM Research Frontiers Institute などで日英MCを担当。英検準1級・TOEIC840、中学・高校の英語教員免許を持ち、メーカーの海外営業やホテルフロントで英語の実務経験も。展示会ステージ、式典、記者発表会、セミナーまで幅広く対応します。",
-  "profile": {
-   "height": "",
-   "birthplace": "",
-   "bloodType": "",
-   "education": "",
-   "hobbies": "",
-   "skills": "",
-   "qualifications": "英検準1級、TOEIC840、中学・高校英語教員免許"
-  },
-  "tags": [
-   "日英バイリンガル",
-   "国際会議",
-   "IT・テック",
-   "展示会ステージ",
-   "記者発表会",
-   "ナレーション"
-  ],
-  "careers": [
-   {
-    "category": "対応言語",
-    "text": "日本語・英語"
-   },
-   {
-    "category": "ゆかりの地",
-    "text": "東京・中野（観光レポーター）"
-   },
-   {
-    "category": "日英MC",
-    "text": "Google for Japan 2024"
-   },
-   {
-    "category": "日英MC",
-    "text": "欧州委員会 High-level Mission to Japan"
-   },
-   {
-    "category": "日英MC",
-    "text": "IBM Research Frontiers Institute／CEATEC 2022 ピッチステージ"
-   },
-   {
-    "category": "式典・記者発表会・セミナー",
-    "text": "ファミリーマート「猫の日」プレス発表会"
-   },
-   {
-    "category": "式典・記者発表会・セミナー",
-    "text": "S&D AWARDS 授賞式／ヒューマンライツ・フェスタ東京2023"
-   },
-   {
-    "category": "式典・記者発表会・セミナー",
-    "text": "CyberArk IMPACT World Tour 23 Tokyo／東証IRフェスタ"
-   },
-   {
-    "category": "式典・記者発表会・セミナー",
-    "text": "中外製薬・アストラゼネカ セミナー／人工関節学会"
-   },
-   {
-    "category": "展示会",
-    "text": "東京モーターショー2019 矢崎総業 ステージナレーター"
-   },
-   {
-    "category": "展示会",
-    "text": "リテールテック／エコプロ／Japan IT Week／FOOMA JAPAN ほか"
-   },
-   {
-    "category": "展示会",
-    "text": "東京ゲームショウ2022・東京オートサロン2019 英語アテンド"
-   },
-   {
-    "category": "ナレーション",
-    "text": "ほけんの窓口 TVCM／旭化成エレクトロニクス VP（宅録対応）"
-   }
-  ],
-  "youtube": [],
-  "langs": [
-   "日本語",
-   "英語"
-  ],
-  "catch": "Google・IBM・欧州委員会の会議を英語で進行"
- },
- {
-  "id": "akina-kanezawa",
-  "name": "金沢 明奈",
-  "kana": "かねざわ あきな",
-  "englishName": "AKINA KANEZAWA",
-  "pdf": "",
-  "cardImage": "talents/kanezawa.jpg",
-  "photos": [
-   "talents/kanezawa.jpg",
-   "talents/kanezawa-ig1.jpg",
-   "talents/kanezawa-ig2.jpg",
-   "talents/kanezawa-ig3.jpg",
-   "talents/kanezawa-ig4.jpg"
-  ],
-  "summary": "日英バイリンガルMC、式典・イベント司会、ナレーター。英検準1級で、日英バイリンガルMCの専門講座を修了。スポーツ関係の広告代理店に勤めた経験から、主催者側の段取りがわかる司会者です。記念式典・新作発表会・説明会から披露宴まで、改まった場を温かく進行します。宅地建物取引士の資格も持ち、住宅・不動産の案件にも強みがあります。",
-  "profile": {
-   "height": "",
-   "birthplace": "秋田県",
-   "bloodType": "",
-   "education": "埼玉大学 教養学部",
-   "hobbies": "",
-   "skills": "",
-   "qualifications": "英検準1級、宅地建物取引士"
-  },
-  "tags": [
-   "日英バイリンガル",
-   "周年式典",
-   "新作発表会",
-   "説明会・セミナー",
-   "披露宴",
-   "ナレーション"
-  ],
-  "careers": [
-   {
-    "category": "対応言語",
-    "text": "日本語・英語"
-   },
-   {
-    "category": "ゆかりの地",
-    "text": "秋田（出身）／埼玉（在住）"
-   },
-   {
-    "category": "イベント司会",
-    "text": "越谷商工会議所 創立十周年記念式典"
-   },
-   {
-    "category": "イベント司会",
-    "text": "ナリス化粧品 新作発表会"
-   },
-   {
-    "category": "イベント司会",
-    "text": "ゆうちゃみ・ゆいちゃみ トークショー／Kids One World キッズサッカーフェスティバル"
-   },
-   {
-    "category": "ナレーション",
-    "text": "PayPay WEB広告・キャンペーンVP／大和リビング「D-room」CM"
-   },
-   {
-    "category": "ナレーション",
-    "text": "BS朝日「日本のミライに会いにゆく」"
-   },
-   {
-    "category": "ナレーション",
-    "text": "Panasonic IPマネジメント 商品紹介／KAGOME・東急 VP ほか"
-   },
-   {
-    "category": "披露宴",
-    "text": "東京ドームホテル／東京ベイ舞浜ホテル／ロイヤルパインズホテル浦和 ほか多数"
-   }
-  ],
-  "youtube": [],
-  "langs": [
-   "日本語",
-   "英語"
-  ],
-  "catch": "式典・発表会を日本語と英語で整える司会者"
- },
  {
   "id": "mika-nakatani",
   "name": "中谷 実夏",
@@ -359,6 +104,267 @@
   "catch": "元NHKメインキャスター。日英韓の3言語で司会"
  },
  {
+  "id": "eri-tanaka",
+  "name": "田中 愛理",
+  "kana": "たなか えり",
+  "englishName": "ERI TANAKA",
+  "pdf": "",
+  "cardImage": "talents/tanaka-eri-card.jpg",
+  "photos": [
+   "talents/tanaka-eri-card.jpg",
+   "talents/tanaka-eri-ig1.jpg",
+   "talents/tanaka-eri-ig2.jpg",
+   "talents/tanaka-eri-ig3.jpg",
+   "talents/tanaka-eri-ig4.jpg"
+  ],
+  "summary": "元NHKキャスター・リポーター（佐賀・奈良放送局で7年、地域リポート300本以上）。日英バイリンガルMCとして、大阪・関西万博の国際参加者会議レセプションや北欧パビリオンのイベント、国際学会の会長招宴を進行。現在はサンテレビ「キャッチ＋」に毎週出演中。法律事務所・企業の秘書経験があり、接遇マナーの企業研修講師も務めます。関西拠点で全国に対応します。",
+  "profile": {
+   "height": "",
+   "birthplace": "兵庫県",
+   "bloodType": "",
+   "education": "",
+   "hobbies": "",
+   "skills": "茶道、着付け",
+   "qualifications": ""
+  },
+  "tags": [
+   "元局アナウンサー",
+   "日英バイリンガル",
+   "国際会議",
+   "学会",
+   "高級ブランドの式典",
+   "行政イベント",
+   "研修講師"
+  ],
+  "careers": [
+   {
+    "category": "対応言語",
+    "text": "日本語・英語"
+   },
+   {
+    "category": "ゆかりの地",
+    "text": "兵庫（出身・サンテレビ）／大阪（万博MC）／奈良（NHK）／佐賀（NHK）"
+   },
+   {
+    "category": "NHK",
+    "text": "NHK佐賀・奈良放送局 キャスター・リポーター（7年）"
+   },
+   {
+    "category": "NHK",
+    "text": "NHK World／「おはよう日本」「おはよう関西」「列島ニュース」"
+   },
+   {
+    "category": "日英MC",
+    "text": "大阪・関西万博 国際参加者会議（IPM）奈良県主催レセプション"
+   },
+   {
+    "category": "日英MC",
+    "text": "大阪・関西万博 北欧パビリオン イベント／GISHWサミット"
+   },
+   {
+    "category": "日英MC",
+    "text": "日米姉妹都市サミット レセプション"
+   },
+   {
+    "category": "日英MC",
+    "text": "日本肝がん研究会／日本門脈圧亢進症学会 会長招宴"
+   },
+   {
+    "category": "式典・パーティ",
+    "text": "ランボルギーニ名古屋中央 1周年記念パーティー"
+   },
+   {
+    "category": "式典・パーティ",
+    "text": "マセラティ神戸／BMW セールス・コンサルタント表彰式"
+   },
+   {
+    "category": "行政・現在",
+    "text": "環境省主催「ぐぐるプロジェクト」フォーラム"
+   },
+   {
+    "category": "行政・現在",
+    "text": "サンテレビ「キャッチ＋」毎週火曜 出演中"
+   }
+  ],
+  "youtube": [],
+  "langs": [
+   "日本語",
+   "英語"
+  ],
+  "catch": "元NHKキャスター。万博・国際学会を日英で進行"
+ },
+ {
+  "id": "riho-takeshita",
+  "name": "竹下 梨帆",
+  "kana": "たけした りほ",
+  "englishName": "RIHO TAKESHITA",
+  "pdf": "",
+  "cardImage": "talents/takeshita.jpg",
+  "photos": [
+   "talents/takeshita.jpg",
+   "talents/takeshita-ig1.jpg",
+   "talents/takeshita-ig2.jpg",
+   "talents/takeshita-ig3.jpg",
+   "talents/takeshita-ig4.jpg"
+  ],
+  "summary": "元NHK岐阜放送局 キャスター・リポーター（2020〜2023年）。取材から原稿、出演まで一人で担い、NHK「おはよう日本」で全国放送のリポート、NHK WORLD向けのリポートも制作。米国 Palomar College に2年留学後、お茶の水女子大学を卒業。現在は東京を拠点に、日英のイベント司会・MC・インタビュアーとして活動。ミス・インターナショナル・ジャパン2024 特別賞。",
+  "profile": {
+   "height": "",
+   "birthplace": "愛知県",
+   "bloodType": "",
+   "education": "お茶の水女子大学（米国 Palomar College に2年留学）",
+   "hobbies": "",
+   "skills": "",
+   "qualifications": ""
+  },
+  "tags": [
+   "元局アナウンサー",
+   "日英バイリンガル",
+   "インタビュー",
+   "トークセッション",
+   "自治体・地域イベント",
+   "採用・キャリアイベント"
+  ],
+  "careers": [
+   {
+    "category": "対応言語",
+    "text": "日本語・英語"
+   },
+   {
+    "category": "ゆかりの地",
+    "text": "愛知・岡崎（出身）／岐阜（NHK）／東京（拠点）／米国（留学）"
+   },
+   {
+    "category": "NHK",
+    "text": "NHK岐阜放送局 キャスター・リポーター（テレビ・ラジオ）"
+   },
+   {
+    "category": "NHK",
+    "text": "NHK「おはよう日本」全国放送リポート（2021年）"
+   },
+   {
+    "category": "NHK",
+    "text": "NHK WORLD 向けリポート制作（2022〜2023年）"
+   },
+   {
+    "category": "現在の活動",
+    "text": "イベント司会・MC・インタビュアー"
+   },
+   {
+    "category": "現在の活動",
+    "text": "首長インタビューなど、企画・インタビュー動画に出演"
+   },
+   {
+    "category": "現在の活動",
+    "text": "母校の高校で生徒360名にキャリア講演（2022年）"
+   },
+   {
+    "category": "英語",
+    "text": "米国 Palomar College に2年留学"
+   },
+   {
+    "category": "英語",
+    "text": "オンラインセミナー「Communica Friday」英語MC"
+   },
+   {
+    "category": "受賞",
+    "text": "ミス・インターナショナル・ジャパン2024 特別賞"
+   }
+  ],
+  "youtube": [],
+  "langs": [
+   "日本語",
+   "英語"
+  ],
+  "catch": "元NHKキャスター。取材で鍛えた「聞く力」の日英MC"
+ },
+ {
+  "id": "tomoko-misaki",
+  "name": "三崎 智子",
+  "kana": "みさき ともこ",
+  "englishName": "TOMOKO MISAKI",
+  "pdf": "",
+  "cardImage": "talents/misaki-card.jpg",
+  "photos": [
+   "talents/misaki-face.jpg",
+   "talents/misaki-ig1.jpg",
+   "talents/misaki-ig2.jpg",
+   "talents/misaki-ig3.jpg",
+   "talents/misaki-ig4.jpg"
+  ],
+  "summary": "日本語・中国語・英語のトリリンガルMC、ラジオパーソナリティ、ナレーター。独学で中国語を身につけ、HSK6級・中国語検定準1級を取得し、中国語スピーチコンテストで2度の全国優勝。NHKラジオ中国語講座『ステップアップ中国語』に出演中。大阪・関西万博 中国館の開幕式や中国企業の新製品発表会を日中2言語で進行。ラジオとトークショーで2,000人以上にインタビューしてきた質問力が持ち味です。",
+  "profile": {
+   "height": "",
+   "birthplace": "滋賀県",
+   "bloodType": "",
+   "education": "",
+   "hobbies": "",
+   "skills": "",
+   "qualifications": "HSK6級、中国語検定準1級"
+  },
+  "tags": [
+   "日中英トリリンガル",
+   "式典・開幕式",
+   "記者発表会",
+   "トークショー",
+   "ラジオ",
+   "ナレーション"
+  ],
+  "careers": [
+   {
+    "category": "対応言語",
+    "text": "日本語・中国語・英語"
+   },
+   {
+    "category": "ゆかりの地",
+    "text": "滋賀（出身）／大阪（拠点）／和歌山（ラジオ番組）"
+   },
+   {
+    "category": "日中バイリンガルMC",
+    "text": "大阪・関西万博 中国館「杭州デー」・企業デー開幕式"
+   },
+   {
+    "category": "日中バイリンガルMC",
+    "text": "2025紹興海外文化ウィーク 開幕式／中国広西 文化観光プロモーション 開幕式"
+   },
+   {
+    "category": "日中バイリンガルMC",
+    "text": "MADE IN SHANGHAI 大阪／追觅DREAME 新製品発表会／AFF 開幕式"
+   },
+   {
+    "category": "放送",
+    "text": "NHKラジオ中国語講座『ステップアップ中国語』出演中"
+   },
+   {
+    "category": "放送",
+    "text": "和歌山放送『わんだーらんどの全開！火曜日』パーソナリティ（毎週火曜）"
+   },
+   {
+    "category": "イベント司会",
+    "text": "ラグビーワールドカップ2019 パブリックビューイング"
+   },
+   {
+    "category": "イベント司会",
+    "text": "UMEDA UNIQLO オープン記者会見"
+   },
+   {
+    "category": "イベント司会",
+    "text": "トークショー：綾瀬はるか、松下洸平、柴門ふみ、南果歩 ほか"
+   },
+   {
+    "category": "受賞",
+    "text": "中国語スピーチコンテスト 全国優勝（日中友好協会主催・中国語検定主催）"
+   }
+  ],
+  "youtube": [],
+  "langs": [
+   "日本語",
+   "中国語",
+   "英語"
+  ],
+  "catch": "日中英の3言語で司会。NHKラジオ中国語講座に出演中"
+ },
+ {
   "id": "mai-goudo",
   "name": "神戸 麻衣",
   "kana": "ごうど まい",
@@ -441,96 +447,6 @@
    "英語"
   ],
   "catch": "東京都主催の国際会議で日英MC。スポーツ実況も"
- },
- {
-  "id": "eri-tanaka",
-  "name": "田中 愛理",
-  "kana": "たなか えり",
-  "englishName": "ERI TANAKA",
-  "pdf": "",
-  "cardImage": "talents/tanaka-eri.jpg",
-  "photos": [
-   "talents/tanaka-eri.jpg",
-   "talents/tanaka-eri-ig1.jpg",
-   "talents/tanaka-eri-ig2.jpg",
-   "talents/tanaka-eri-ig3.jpg",
-   "talents/tanaka-eri-ig4.jpg"
-  ],
-  "summary": "元NHKキャスター・リポーター（佐賀・奈良放送局で7年、地域リポート300本以上）。日英バイリンガルMCとして、大阪・関西万博の国際参加者会議レセプションや北欧パビリオンのイベント、国際学会の会長招宴を進行。現在はサンテレビ「キャッチ＋」に毎週出演中。法律事務所・企業の秘書経験があり、接遇マナーの企業研修講師も務めます。関西拠点で全国に対応します。",
-  "profile": {
-   "height": "",
-   "birthplace": "兵庫県",
-   "bloodType": "",
-   "education": "",
-   "hobbies": "",
-   "skills": "茶道、着付け",
-   "qualifications": ""
-  },
-  "tags": [
-   "元局アナウンサー",
-   "日英バイリンガル",
-   "国際会議",
-   "学会",
-   "高級ブランドの式典",
-   "行政イベント",
-   "研修講師"
-  ],
-  "careers": [
-   {
-    "category": "対応言語",
-    "text": "日本語・英語"
-   },
-   {
-    "category": "ゆかりの地",
-    "text": "兵庫（出身・サンテレビ）／大阪（万博MC）／奈良（NHK）／佐賀（NHK）"
-   },
-   {
-    "category": "NHK",
-    "text": "NHK佐賀・奈良放送局 キャスター・リポーター（7年）"
-   },
-   {
-    "category": "NHK",
-    "text": "NHK World／「おはよう日本」「おはよう関西」「列島ニュース」"
-   },
-   {
-    "category": "日英MC",
-    "text": "大阪・関西万博 国際参加者会議（IPM）奈良県主催レセプション"
-   },
-   {
-    "category": "日英MC",
-    "text": "大阪・関西万博 北欧パビリオン イベント／GISHWサミット"
-   },
-   {
-    "category": "日英MC",
-    "text": "日米姉妹都市サミット レセプション"
-   },
-   {
-    "category": "日英MC",
-    "text": "日本肝がん研究会／日本門脈圧亢進症学会 会長招宴"
-   },
-   {
-    "category": "式典・パーティ",
-    "text": "ランボルギーニ名古屋中央 1周年記念パーティー"
-   },
-   {
-    "category": "式典・パーティ",
-    "text": "マセラティ神戸／BMW セールス・コンサルタント表彰式"
-   },
-   {
-    "category": "行政・現在",
-    "text": "環境省主催「ぐぐるプロジェクト」フォーラム"
-   },
-   {
-    "category": "行政・現在",
-    "text": "サンテレビ「キャッチ＋」毎週火曜 出演中"
-   }
-  ],
-  "youtube": [],
-  "langs": [
-   "日本語",
-   "英語"
-  ],
-  "catch": "元NHKキャスター。万博・国際学会を日英で進行"
  },
  {
   "id": "yuki-endo",
@@ -616,78 +532,178 @@
    "英語"
   ],
   "catch": "元ホンダスマイル、米国MBA。車とビジネスに強い"
- }
-];
-  const JAPANESE = [
+ },
  {
-  "id": "riho-takeshita",
-  "name": "竹下 梨帆",
-  "kana": "たけした りほ",
-  "englishName": "RIHO TAKESHITA",
+  "id": "chie-ushijima",
+  "name": "牛島 ちえ",
+  "kana": "うしじま ちえ",
+  "englishName": "CHIE USHIJIMA",
   "pdf": "",
-  "cardImage": "talents/takeshita.jpg",
+  "cardImage": "talents/ushijima.jpg",
   "photos": [
-   "talents/takeshita.jpg",
-   "talents/takeshita-ig1.jpg",
-   "talents/takeshita-ig2.jpg",
-   "talents/takeshita-ig3.jpg",
-   "talents/takeshita-ig4.jpg"
+   "talents/ushijima.jpg",
+   "talents/ushijima-ig1.jpg",
+   "talents/ushijima-ig2.jpg",
+   "talents/ushijima-ig3.jpg"
   ],
-  "summary": "元NHK岐阜放送局 キャスター・リポーター（2020〜2023年）。取材から原稿、出演まで一人で担い、NHK「おはよう日本」で全国放送のリポート、NHK WORLD向けのリポートも制作。米国 Palomar College に2年留学後、お茶の水女子大学を卒業。現在は東京を拠点に、イベント司会・MC・インタビュアーとして活動。ミス・インターナショナル・ジャパン2024 特別賞。",
+  "summary": "日英バイリンガルMC・ナレーター。Google for Japan 2024、欧州委員会 High-level Mission to Japan、IBM Research Frontiers Institute などで日英MCを担当。英検準1級・TOEIC840、中学・高校の英語教員免許を持ち、メーカーの海外営業やホテルフロントで英語の実務経験も。展示会ステージ、式典、記者発表会、セミナーまで幅広く対応します。",
   "profile": {
    "height": "",
-   "birthplace": "愛知県",
+   "birthplace": "",
    "bloodType": "",
-   "education": "お茶の水女子大学（米国 Palomar College に2年留学）",
+   "education": "",
    "hobbies": "",
    "skills": "",
-   "qualifications": ""
+   "qualifications": "英検準1級、TOEIC840、中学・高校英語教員免許"
   },
   "tags": [
-   "元局アナウンサー",
-   "インタビュー",
-   "トークセッション",
-   "自治体・地域イベント",
-   "採用・キャリアイベント"
+   "日英バイリンガル",
+   "国際会議",
+   "IT・テック",
+   "展示会ステージ",
+   "記者発表会",
+   "ナレーション"
   ],
   "careers": [
    {
+    "category": "対応言語",
+    "text": "日本語・英語"
+   },
+   {
     "category": "ゆかりの地",
-    "text": "愛知・岡崎（出身）／岐阜（NHK）／東京（拠点）／米国（留学）"
+    "text": "東京・中野（観光レポーター）"
    },
    {
-    "category": "NHK",
-    "text": "NHK岐阜放送局 キャスター・リポーター（テレビ・ラジオ）"
+    "category": "日英MC",
+    "text": "Google for Japan 2024"
    },
    {
-    "category": "NHK",
-    "text": "NHK「おはよう日本」全国放送リポート（2021年）"
+    "category": "日英MC",
+    "text": "欧州委員会 High-level Mission to Japan"
    },
    {
-    "category": "NHK",
-    "text": "NHK WORLD 向けリポート制作（2022〜2023年）"
+    "category": "日英MC",
+    "text": "IBM Research Frontiers Institute／CEATEC 2022 ピッチステージ"
    },
    {
-    "category": "現在の活動",
-    "text": "イベント司会・MC・インタビュアー"
+    "category": "式典・記者発表会・セミナー",
+    "text": "ファミリーマート「猫の日」プレス発表会"
    },
    {
-    "category": "現在の活動",
-    "text": "首長インタビューなど、企画・インタビュー動画に出演"
+    "category": "式典・記者発表会・セミナー",
+    "text": "S&D AWARDS 授賞式／ヒューマンライツ・フェスタ東京2023"
    },
    {
-    "category": "現在の活動",
-    "text": "母校の高校で生徒360名にキャリア講演（2022年）"
+    "category": "式典・記者発表会・セミナー",
+    "text": "CyberArk IMPACT World Tour 23 Tokyo／東証IRフェスタ"
    },
    {
-    "category": "受賞",
-    "text": "ミス・インターナショナル・ジャパン2024 特別賞"
+    "category": "式典・記者発表会・セミナー",
+    "text": "中外製薬・アストラゼネカ セミナー／人工関節学会"
+   },
+   {
+    "category": "展示会",
+    "text": "東京モーターショー2019 矢崎総業 ステージナレーター"
+   },
+   {
+    "category": "展示会",
+    "text": "リテールテック／エコプロ／Japan IT Week／FOOMA JAPAN ほか"
+   },
+   {
+    "category": "展示会",
+    "text": "東京ゲームショウ2022・東京オートサロン2019 英語アテンド"
+   },
+   {
+    "category": "ナレーション",
+    "text": "ほけんの窓口 TVCM／旭化成エレクトロニクス VP（宅録対応）"
    }
   ],
   "youtube": [],
-  "langs": [],
-  "catch": "元NHKキャスター。取材で鍛えた「聞く力」"
+  "langs": [
+   "日本語",
+   "英語"
+  ],
+  "catch": "Google・IBM・欧州委員会の会議を英語で進行"
  },
+ {
+  "id": "akina-kanezawa",
+  "name": "金沢 明奈",
+  "kana": "かねざわ あきな",
+  "englishName": "AKINA KANEZAWA",
+  "pdf": "",
+  "cardImage": "talents/kanezawa-card.jpg",
+  "photos": [
+   "talents/kanezawa.jpg",
+   "talents/kanezawa-ig1.jpg",
+   "talents/kanezawa-ig2.jpg",
+   "talents/kanezawa-ig3.jpg",
+   "talents/kanezawa-ig4.jpg"
+  ],
+  "summary": "日英バイリンガルMC、式典・イベント司会、ナレーター。英検準1級で、日英バイリンガルMCの専門講座を修了。スポーツ関係の広告代理店に勤めた経験から、主催者側の段取りがわかる司会者です。記念式典・新作発表会・説明会から披露宴まで、改まった場を温かく進行します。宅地建物取引士の資格も持ち、住宅・不動産の案件にも強みがあります。",
+  "profile": {
+   "height": "",
+   "birthplace": "秋田県",
+   "bloodType": "",
+   "education": "埼玉大学 教養学部",
+   "hobbies": "",
+   "skills": "",
+   "qualifications": "英検準1級、宅地建物取引士"
+  },
+  "tags": [
+   "日英バイリンガル",
+   "周年式典",
+   "新作発表会",
+   "説明会・セミナー",
+   "披露宴",
+   "ナレーション"
+  ],
+  "careers": [
+   {
+    "category": "対応言語",
+    "text": "日本語・英語"
+   },
+   {
+    "category": "ゆかりの地",
+    "text": "秋田（出身）／埼玉（在住）"
+   },
+   {
+    "category": "イベント司会",
+    "text": "越谷商工会議所 創立十周年記念式典"
+   },
+   {
+    "category": "イベント司会",
+    "text": "ナリス化粧品 新作発表会"
+   },
+   {
+    "category": "イベント司会",
+    "text": "ゆうちゃみ・ゆいちゃみ トークショー／Kids One World キッズサッカーフェスティバル"
+   },
+   {
+    "category": "ナレーション",
+    "text": "PayPay WEB広告・キャンペーンVP／大和リビング「D-room」CM"
+   },
+   {
+    "category": "ナレーション",
+    "text": "BS朝日「日本のミライに会いにゆく」"
+   },
+   {
+    "category": "ナレーション",
+    "text": "Panasonic IPマネジメント 商品紹介／KAGOME・東急 VP ほか"
+   },
+   {
+    "category": "披露宴",
+    "text": "東京ドームホテル／東京ベイ舞浜ホテル／ロイヤルパインズホテル浦和 ほか多数"
+   }
+  ],
+  "youtube": [],
+  "langs": [
+   "日本語",
+   "英語"
+  ],
+  "catch": "式典・発表会を日本語と英語で整える司会者"
+ }
+];
+  const JAPANESE = [
  {
   "id": "aoi-tanaka",
   "name": "田中 碧",
