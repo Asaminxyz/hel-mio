@@ -13289,6 +13289,17 @@ window.HELMIO_TALENTS = [
 .hm-check__small{margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.7)}
 @media(max-width:1050px){.hm-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-check__inner{grid-template-columns:1fr;gap:32px}}
 @media(max-width:600px){.hm-plan-grid{grid-template-columns:1fr}.hm-check__list li{grid-template-columns:1fr;gap:2px}}
+.hm-booth{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:40px 0;border:2px solid var(--navy,#102f52);background:#fff}
+.hm-booth__main{padding:28px 32px}.hm-booth__side{padding:28px 32px;background:var(--navy,#102f52);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.hm-booth__label{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:#b8432f}
+.hm-booth__name{margin:0 0 12px;color:var(--navy,#102f52);font-size:24px;font-weight:700}
+.hm-booth__lead{margin:0 0 14px;line-height:1.9}
+.hm-booth__list{margin:0;padding-left:1.2em;line-height:1.9;font-size:15px}
+.hm-booth__size{margin:0;font-size:13px;opacity:.85}
+.hm-booth__price{margin:4px 0 10px;font-size:34px;font-weight:700;line-height:1.2}.hm-booth__price small{font-size:15px;margin-left:2px}
+.hm-booth__fee{margin:0 0 18px;font-size:13px;line-height:1.8;opacity:.9}
+.hm-booth__btn{align-self:flex-start;display:inline-block;padding:12px 18px;background:#fff;color:var(--navy,#102f52);font-weight:700;text-decoration:none}
+@media(max-width:800px){.hm-booth{grid-template-columns:1fr}.hm-booth__main,.hm-booth__side{padding:22px 20px}.hm-booth__btn{align-self:stretch;text-align:center}}
 </style>
 <script id="helmio-pricing-and-script-check">
 (() => {
@@ -13300,7 +13311,7 @@ window.HELMIO_TALENTS = [
       <div><p class="section-label">PACKAGE</p><h2 id="packages-title">展示会プレゼン企画パック</h2></div>
       <p>司会の進行台本ではなく、<strong>商談につなげるためのプレゼン</strong>をつくります。「何をしたいか」で選んでください。どのプランも、<strong>アナウンサーが台本を書く</strong>ところから始まります。ライト→スタンダード→商談設計の順に、任せられる範囲が広がります。価格は税別の目安で、内容と会期に合わせてお見積りします。</p>
     </header>
-    <div class="hm-monitor"><p class="hm-monitor__label">立ち上げ記念</p><div><p class="hm-monitor__title">事例モニター募集　先着10社さま 各プラン20%オフ</p><p class="hm-monitor__body">2026年12月31日までにお申し込みいただき、事例としての掲載（社名なしも可）とアンケートにご協力いただける企業さまが対象です。単品メニューも対象です。制作会社・代理店さま向けのパートナー価格とは併用できません。</p></div></div>
+    <div class="hm-monitor"><p class="hm-monitor__label">立ち上げ記念</p><div><p class="hm-monitor__title">事例モニター募集　先着10社さま 各プラン20%オフ</p><p class="hm-monitor__body">2026年12月31日までにお申し込みいただき、事例としての掲載（社名なしも可）とアンケートにご協力いただける企業さまが対象です。単品メニューも対象です。商談ブースパックは、ブースの費用を除いた部分が対象です。制作会社・代理店さま向けのパートナー価格とは併用できません。</p></div></div>
     <div class="hm-plan-grid">
       <article class="hm-plan">
         <p class="hm-plan__goal">台本とアナウンサーをお届けします</p>
@@ -13345,6 +13356,7 @@ window.HELMIO_TALENTS = [
     </table></div>
     <p class="hm-yard"><b>比べるときの目安</b>　展示会コンサルティングには、月40〜60万円で3か月以上の契約という例があります。商談設計は1回の展示会ごとに85万円〜で、台本を書くアナウンサーまでチームに入ります。</p>
     <div class="hm-sig"><p class="hm-sig__title">全プランでお渡しするもの</p><p class="hm-sig__lead">台本とは別に、ブースの誰が立っても使える「話す型」を2つお渡しします。展示会が終わっても、次の展示会や営業でそのまま使えます。</p><div class="hm-sig__grid"><div class="hm-sig__item"><p class="hm-sig__name">通路の3秒で足を止める一言</p><p class="hm-sig__body">通りすがりの来場者が「うちの話だ」と立ち止まる一言です。誰に向けた商品かを、耳で一度聞いただけでわかる言葉にします。</p></div><div class="hm-sig__item"><p class="hm-sig__name">30秒・1分・3分の3段トーク</p><p class="hm-sig__body">来場者の興味に合わせて、長さを選べる説明です。立ち話の30秒から、名刺交換につなげる3分まで、同じ流れで話せます。</p></div></div></div>
+    <div class="hm-booth" id="booth-pack"><div class="hm-booth__main"><p class="hm-booth__label">ブースもまとめて</p><p class="hm-booth__name">商談ブースパック</p><p class="hm-booth__lead">装飾ではなく、商談にお金をかけるブースです。スタンダードの台本づくりに、会期中のアナウンサーとブースの施工までを加えて、1つの窓口でお受けします。</p><ul class="hm-booth__list"><li>スタンダードの内容すべて（取材・台本・スライド修正・リハーサル立ち会い）</li><li>ナレーター・MC 1名、<strong>会期3日間の出演料込み</strong></li><li>ブースの設計・施工・撤去（パートナーの施工会社が担当）</li><li>話す位置・モニター・来場者の動線を、<strong>台本から逆算して配置</strong></li></ul></div><div class="hm-booth__side"><p class="hm-booth__size">1小間・3日間の目安</p><p class="hm-booth__price">900,000<small>円〜</small></p><p class="hm-booth__fee">ブースの費用は、施工会社のお見積りに進行管理費10%を加えた額をそのままお見せします。小間数や仕様によって変わるため、ご相談のうえお見積りします。</p><a class="hm-booth__btn" href="#casting-form">ブース込みで相談する →</a></div></div>
     <div class="hm-addons"><p class="hm-addons__title">単品メニュー</p><div class="hm-addon-grid"><article class="hm-addon"><p class="hm-addon__tag">社長・社員の方がご自身で話す</p><p class="hm-addon__name">登壇者仕上げ</p><p class="hm-addon__price">350,000<small>円〜</small></p><p class="hm-addon__body">ブースのステージやセミナーで、15分程度のプレゼンをする方の個別レッスンです。話し方だけでなく、<strong>展示会で話す原稿を一緒に書くところから</strong>始めます。総裁選候補者のスピーチ指導や、大手企業の研修講師を務めてきたアナウンサーが担当します。台本修正2回、レッスン2回、リハーサル1回で、ご本人が自信を持って本番に立てるように仕上げます。</p></article><article class="hm-addon"><p class="hm-addon__tag">まず1本だけ試したい</p><p class="hm-addon__name">台本リライト</p><p class="hm-addon__price">80,000<small>円〜</small></p><p class="hm-addon__body">お手持ちの台本1本を、耳で聞いて伝わる言葉に書き直します（修正1回）。まず1本だけ試したいときに。</p></article><article class="hm-addon"><p class="hm-addon__tag">海外からの来場者が多い</p><p class="hm-addon__name">外国語MC・ナレーター</p><p class="hm-addon__price">100,000<small>円〜／1名1日</small></p><p class="hm-addon__body">英語・中国語・韓国語・スペイン語に対応します。日本語の台本をもとに、現地の言葉で伝わる表現に整えます。</p></article></div></div>
     <p class="hm-note"><strong>ナレーター・MCの出演料</strong>　各プランには1名・1日分が含まれます。人数や日数を増やす場合は1名1日 80,000円〜、ナレーター・MCのみのご依頼は1名1日 100,000円〜です（拘束時間により決定）。<br><strong>制作会社・代理店の皆さまへ</strong>　パートナー価格をご用意しています。お気軽にお問い合わせください。</p>
   </div>
