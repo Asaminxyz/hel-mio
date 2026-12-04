@@ -11,7 +11,7 @@
   "kana": "なかたに みか",
   "englishName": "MIKA NAKATANI",
   "pdf": "",
-  "cardImage": "talents/nakatani.jpg",
+  "cardImage": "talents/nakatani-card.jpg",
   "photos": [
    "talents/nakatani.jpg",
    "talents/nakatani-ig1.jpg",
