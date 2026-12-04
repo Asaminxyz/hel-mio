@@ -639,12 +639,12 @@
   "pdf": "",
   "cardImage": "talents/endo-bust.jpg",
   "photos": [
-   "talents/endo-bust.jpg",
    "talents/endo.jpg",
+   "talents/endo-2.jpg",
+   "talents/endo-3.jpg",
    "talents/endo-ig1.jpg",
    "talents/endo-ig2.jpg",
-   "talents/endo-ig3.jpg",
-   "talents/endo-ig4.jpg"
+   "talents/endo-ig3.jpg"
   ],
   "summary": "東京・ニューヨーク拠点の日英バイリンガルMC・ナレーター。企業での実務経験と米国MBAを活かし、国際カンファレンス、ビジネス、テクノロジー、モビリティ関連のイベントに力を入れています。元Hondaスマイルとして、Hondaの取引先懇談会や新型車の内見会、モーターショーのナレーションを担当。2024年に米国 Babson College でMBAを取得し、TOEIC940。ニューヨーク日本商工会議所主催トークショーで英語MCを務めるなど、英語だけで進行するイベントにも対応します。",
   "profile": {
