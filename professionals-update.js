@@ -1462,7 +1462,7 @@
           id="young-media-title"
         >
           ラジオ・キャスターなど、
-          メディア経験豊富な若手人材
+          メディア経験豊富な若手インフルエンサー
         </h3>
 
 
@@ -6127,7 +6127,7 @@
     const prices = [
       {
         label: '参考価格',
-        price: '100,000円〜',
+        price: '60,000円〜',
         note: '1日'
       },
       {
@@ -12175,7 +12175,7 @@
             </span>
 
             <strong>
-              100,000円〜
+              60,000円〜
             </strong>
 
             <small>
@@ -13024,7 +13024,7 @@
             <div class="helmio-service-card-body">
               <p class="helmio-service-card-number">01</p>
               <h3 class="helmio-service-card-title">司会・MCキャスティング</h3>
-              <p class="helmio-service-card-price">100,000円〜 / 1日</p>
+              <p class="helmio-service-card-price">60,000円〜 / 1日</p>
               <p class="helmio-service-card-text">
                 式典、記者発表、カンファレンス、企業イベントなど、
                 進行品質が求められる現場に合わせて、
@@ -13141,7 +13141,7 @@
 
           <div class="service-card__price">
             <span>参考価格</span>
-            <strong>100,000円〜</strong>
+            <strong>60,000円〜</strong>
             <small>／1日</small>
           </div>
 
@@ -13368,7 +13368,7 @@
 
           <div class="service-card__price">
             <span>参考価格</span>
-            <strong>100,000円〜</strong>
+            <strong>60,000円〜</strong>
             <small>／1日</small>
           </div>
 
@@ -13662,7 +13662,7 @@
                 </span>
 
                 <strong>
-                  100,000円〜
+                  60,000円〜
                 </strong>
 
                 <small>
@@ -14308,7 +14308,7 @@
                 </span>
 
                 <strong>
-                  100,000円〜
+                  60,000円〜
                 </strong>
 
                 <small>
@@ -17040,7 +17040,7 @@
                 </span>
 
                 <strong>
-                  100,000円〜
+                  60,000円〜
                 </strong>
 
                 <small>
@@ -17790,7 +17790,7 @@
                 </span>
 
                 <strong>
-                  100,000円〜
+                  60,000円〜
                 </strong>
 
                 <small>
