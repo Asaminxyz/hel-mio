@@ -778,6 +778,7 @@
     st.id = 'helmio-talents-2026-12-style';
     st.textContent = `
       .talent-langs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+      #talentCards .talent-catchphrase{color:#2b2f36 !important;font-weight:500}
       .talent-langs span{background:#14213d;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:2px;line-height:1.5}
     `;
     document.head.appendChild(st);
