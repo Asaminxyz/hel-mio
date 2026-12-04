@@ -891,7 +891,9 @@
   "talents/kyo-bust.jpg",
   "talents/kyo-1.jpg",
   "talents/kyo-2.jpg",
-  "talents/kyo-3.jpg"
+  "talents/kyo-3.jpg",
+  "talents/kyo-4.jpg",
+  "talents/kyo-5.jpg"
  ],
  "summary": "英語・中国語・韓国語の3言語で司会とナレーションができる元テレビ局アナウンサー。TOEIC 980点、HSK・TOPIKとも最上級の6級。韓国大手ホテルのガラディナーで日韓バイリンガルステージMC、企業の周年記念式典で日中バイリンガル司会を務める。4言語の動画ナレーションも1人で担当。慶應義塾大学 文学部 卒業。",
  "profile": {
@@ -949,7 +951,12 @@
    "text": "STEAD『冷感アイスポンチョ』商品スチール・Web広告／モリノブライズ ブライダル／ヤマハ発動機 会社紹介ビデオ"
   }
  ],
- "youtube": [],
+ "youtube": [
+  {"title": "自己紹介動画（日本語）", "url": "media/kyo-intro-jp.mp4"},
+  {"title": "自己紹介動画（英語）", "url": "media/kyo-intro-en.mp4"},
+  {"title": "ボイスサンプル（日本語）", "url": "media/kyo-voice-jp.mp3"},
+  {"title": "ボイスサンプル（英語）", "url": "media/kyo-voice-en.mp3"}
+ ],
  "langs": [
   "英語",
   "中国語",
