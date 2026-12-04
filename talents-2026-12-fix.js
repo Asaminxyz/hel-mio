@@ -16,9 +16,9 @@
     'asuka-nakashima': '元テレビ岩手 アナウンサー。情報番組MC5年',
     'airi-yamakita': '元NHKキャスター。金融に強い、夕方情報番組を約10年',
     'aoi-tanaka': '元BSN新潟放送・tvkテレビ神奈川 アナウンサー。気象予報士',
-    'mika-nakatani': '元NHKキャスター。英語の国際会議から韓国語のイベントまで',
-    'eri-tanaka': '元NHKキャスター。万博・国際学会のレセプションを日英で進行',
-    'riho-takeshita': '元NHKキャスター。取材で培った質問力の日英バイリンガルMC',
+    'mika-nakatani': '英語の国際会議から韓国語のイベントまで進行',
+    'eri-tanaka': '万博・国際学会のレセプションを日英で進行',
+    'riho-takeshita': '取材で培った質問力の日英バイリンガルMC',
     'yuki-endo': '元Hondaスマイル・米国MBA。自動車業界に強い日英バイリンガルMC',
     'akina-kanezawa': '企業の記念式典からホテル披露宴まで対応する日英バイリンガルMC'
   };
@@ -199,7 +199,26 @@
     MODELS.forEach(m => { if (!grid.querySelector(`[data-talent-id="${m.id}"]`)) grid.appendChild(card(m)); });
   };
 
-  const apply = () => { fixData(); fixCards(); addModels(); };
+  /* 外国語対応MCのうち局アナ出身の3名：言語タグの横に金のタグ */
+  const KYOKUANA = ['mika-nakatani', 'eri-tanaka', 'riho-takeshita'];
+  const addBadges = () => {
+    if (!document.getElementById('helmio-kyokuana-style')) {
+      const st = document.createElement('style');
+      st.id = 'helmio-kyokuana-style';
+      st.textContent = '.talent-langs span.talent-langs__badge{background:#b18a43;color:#fff}';
+      document.head.appendChild(st);
+    }
+    KYOKUANA.forEach(id => {
+      const langs = document.querySelector(`#talentCards [data-talent-id="${id}"] .talent-langs`);
+      if (!langs || langs.querySelector('.talent-langs__badge')) return;
+      const span = document.createElement('span');
+      span.className = 'talent-langs__badge';
+      span.textContent = '局アナ出身';
+      langs.appendChild(span);
+    });
+  };
+
+  const apply = () => { fixData(); fixCards(); addModels(); addBadges(); };
   const run = () => { apply(); [300, 700, 1200, 2000, 3000, 4000].forEach(ms => setTimeout(apply, ms)); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
   else run();
