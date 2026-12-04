@@ -368,7 +368,7 @@
   "id": "mai-goudo",
   "name": "神戸 麻衣",
   "kana": "ごうど まい",
-  "englishName": "MAI GOUDO",
+  "englishName": "MAI GODO",
   "pdf": "",
   "cardImage": "talents/goudo.jpg",
   "photos": [
