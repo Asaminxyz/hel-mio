@@ -2976,6 +2976,10 @@
               <dt>設立</dt>
               <dd>2026年7月</dd>
             </div>
+            <div>
+              <dt>取引銀行</dt>
+              <dd>みずほ銀行 六本木支店</dd>
+            </div>
 
             <div>
 
@@ -3254,7 +3258,7 @@
           </p>
 
           <a
-            href="company.html#achievement-index"
+            href="works.html"
           >
             実績を見る →
           </a>
@@ -4822,6 +4826,10 @@
               <dt>設立</dt>
               <dd>2026年7月</dd>
             </div>
+            <div>
+              <dt>取引銀行</dt>
+              <dd>みずほ銀行 六本木支店</dd>
+            </div>
 
             <div>
 
@@ -5079,7 +5087,7 @@
             ご覧いただけます。
           </p>
 
-          <a href="company.html#achievement-index">
+          <a href="works.html">
             実績を見る →
           </a>
 
@@ -7875,6 +7883,19 @@
             <div>
 
               <dt>
+                取引銀行
+              </dt>
+
+              <dd>
+                みずほ銀行 六本木支店
+              </dd>
+
+            </div>
+
+
+            <div>
+
+              <dt>
                 事業内容
               </dt>
 
@@ -8128,7 +8149,7 @@
           </p>
 
           <a
-            href="company.html#achievement-index"
+            href="works.html"
           >
             実績を見る →
           </a>
