@@ -403,7 +403,7 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
         </details>
         <details class="faq-item">
           <summary>料金はどのように決まりますか？</summary>
-          <div class="faq-answer">台本や準備をお任せいただく場合は、<a href="#packages">展示会プレゼン企画パック</a>（アナウンサーが書く台本35万円〜／アナウンサーと仕上げる本番48万円〜／マーケターと設計する商談85万円〜、税別）が目安です。各パックにはナレーター・MC 1名・1日分の出演料が含まれます。人数や日数を増やす場合は1名1日8万円〜で、出演時間・拘束時間・開催場所に合わせてお見積りします。</div>
+          <div class="faq-answer">台本や準備をお任せいただく場合は、<a href="#packages">展示会プレゼン企画パック</a>（アナウンサーが書く台本35万円〜／アナウンサーと仕上げる本番48万円〜／マーケターと設計する商談85万円〜、税別）が目安です。各パックにはナレーター・MC 1名・3日分の出演料が含まれます（1日開催の価格は各プランに記載しています）。人数や日数を増やす場合は1名1日8万円〜で、出演時間・拘束時間・開催場所に合わせてお見積りします。</div>
         </details>
         <details class="faq-item">
           <summary>急ぎの案件でも相談できますか？</summary>
@@ -1380,7 +1380,7 @@ window.HELMIO_TALENTS = [
     if (!nav) return;
 
     nav.innerHTML = `
-      <a href="#service">サービス</a>
+      <a href="#packages">料金</a>
       <a href="#professionals" aria-current="page">候補者を見る</a>
       <a class="nav-contact" href="#casting-form">ご相談</a>
     `;
@@ -3350,8 +3350,8 @@ window.HELMIO_TALENTS = [
         候補者を見る
       </a>
 
-      <a href="#service">
-        サービス
+      <a href="#packages">
+        料金
       </a>
 
       <a
@@ -3645,7 +3645,6 @@ window.HELMIO_TALENTS = [
             代表は放送局アナウンサー、
             展示会ナレーターとして
             「伝える側」を経験する一方、
-            スタートアップでは
             マーケティング責任者として、
             出展する側からも
             数々の展示会に携わってきました。
@@ -5264,8 +5263,8 @@ window.HELMIO_TALENTS = [
 
 
     nav.innerHTML = `
-      <a href="#service">
-        サービス
+      <a href="#packages">
+        料金
       </a>
 
       <a href="#professionals">
@@ -6106,7 +6105,6 @@ window.HELMIO_TALENTS = [
               <p>
                 放送局アナウンサーとして
                 キャスターを経験したのち、
-                スタートアップでは
                 マーケティング責任者として、
                 出展する側からも
                 展示会に携わってきました。
@@ -8217,8 +8215,8 @@ window.HELMIO_TALENTS = [
 
     nav.innerHTML = `
 
-      <a href="#service">
-        サービス
+      <a href="#packages">
+        料金
       </a>
 
       <a href="#professionals">
@@ -9128,7 +9126,6 @@ window.HELMIO_TALENTS = [
               <p>
                 放送局アナウンサーとして
                 キャスターを経験したのち、
-                スタートアップでは
                 マーケティング責任者として、
                 出展する側からも
                 展示会に携わってきました。
@@ -10882,7 +10879,7 @@ window.HELMIO_TALENTS = [
 
 
       <p>
-        その後、スタートアップでは
+        その後、
         マーケティング責任者として出展する側を経験し、
         フリーアナウンサーとしても
         数多くの展示会の現場に立ってきました。
@@ -13310,6 +13307,67 @@ window.HELMIO_TALENTS = [
 .hm-check__small{margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.7)}
 @media(max-width:1050px){.hm-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-check__inner{grid-template-columns:1fr;gap:32px}}
 @media(max-width:600px){.hm-plan-grid{grid-template-columns:1fr}.hm-check__list li{grid-template-columns:1fr;gap:2px}}
+.hm-booth{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:40px 0;border:2px solid var(--navy,#102f52);background:#fff}
+.hm-booth__main{padding:28px 32px}.hm-booth__side{padding:28px 32px;background:var(--navy,#102f52);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.hm-booth__label{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--gold,#b18a43)}
+.hm-booth__name{margin:0 0 12px;color:var(--navy,#102f52);font-size:24px;font-weight:700}
+.hm-booth__lead{margin:0 0 14px;line-height:1.9}
+.hm-booth__catch{margin:-4px 0 16px;font-size:17px;font-weight:700;color:#b8432f}.hm-booth__data{margin:0 0 16px;line-height:1.8}.hm-booth__data strong{font-size:22px;color:var(--navy,#102f52)}.hm-booth__data small{font-size:12px;color:var(--muted,#667)}.hm-booth__why{display:grid;gap:10px;margin:0 0 18px}.hm-booth__row{display:grid;grid-template-columns:7.5em 1fr;gap:14px;align-items:start;padding:12px 14px;background:var(--cream,#faf7f0)}.hm-booth__row p{margin:0;line-height:1.85;font-size:15px}.hm-booth__row .hm-booth__tag{font-size:13px;font-weight:700;color:var(--muted,#667)}.hm-booth__row--res{background:#eef2f7}.hm-booth__row--res .hm-booth__tag{color:var(--gold,#b18a43)}.hm-booth__inc{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--navy,#102f52)}
+.hm-booth__list{margin:0;padding-left:1.2em;line-height:1.9;font-size:15px}
+.hm-booth__size{margin:0;font-size:13px;opacity:.85}
+.hm-booth__price{margin:4px 0 10px;font-size:44px;font-weight:700;line-height:1.2}.hm-booth__price small{font-size:15px;margin-left:2px}
+.hm-plan__oneday{display:inline-block;margin-top:4px;font-weight:700;color:var(--navy,#102f52)}.hm-booth__calc{margin:0 0 14px;font-size:13.5px;line-height:1.8;font-weight:700}.hm-booth__fee{margin:0 0 18px;font-size:13px;line-height:1.8;opacity:.9}
+.hm-booth__btn{align-self:flex-start;display:inline-block;padding:12px 18px;background:#fff;color:var(--navy,#102f52);font-weight:700;text-decoration:none}
+@media(max-width:800px){.hm-booth{grid-template-columns:1fr}.hm-booth__main,.hm-booth__side{padding:22px 20px}.hm-booth__btn{align-self:stretch;text-align:center}.hm-booth__row{grid-template-columns:1fr;gap:4px}}
+#service{display:none!important}
+.hm-booth__diff{margin:0 0 18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);font-size:13px;line-height:1.8}
+.hm-compare-details{margin:36px 0 12px}.hm-compare-details>summary{cursor:pointer;display:inline-block;padding:10px 16px;border:1px solid var(--navy,#102f52);color:var(--navy,#102f52);font-weight:700;font-size:14px;list-style:none}.hm-compare-details>summary::-webkit-details-marker{display:none}.hm-compare-details>summary::after{content:" ＋"}.hm-compare-details[open]>summary::after{content:" −"}.hm-compare-details[open]>summary{margin-bottom:14px}
+/* ===== design layer 2026-12-04 ===== */
+#helmio-company-achievements{display:none!important}
+#hm-hero-proof{margin-top:18px!important}
+#client-cases h2{font-family:"Noto Serif JP",serif;font-weight:500}
+.pro-hero h1{font-size:clamp(30px,3.4vw,46px);line-height:1.45;letter-spacing:.02em}
+.hm-hero-sub{margin:12px 0 0;font-size:17px;font-weight:700;color:var(--navy,#102f52);letter-spacing:.04em}
+.hm-proof-line{font-size:16px!important;line-height:1.9!important}
+.hm-proof-sub{display:none!important}
+.hm-stats{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 30px;padding:20px 0;border-top:1px solid var(--line,#e4e0d8);border-bottom:1px solid var(--line,#e4e0d8)}
+.hm-stats li{padding:0 14px;border-left:1px solid var(--line,#e4e0d8)}.hm-stats li:first-child{padding-left:0;border-left:0}
+.hm-stats b{display:block;font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:34px;line-height:1.1;color:var(--navy,#102f52);font-weight:600;white-space:nowrap}
+.hm-stats b small{font-size:14px;margin-left:2px;font-weight:700}
+.hm-stats span{display:block;margin-top:8px;font-size:12px;line-height:1.6;color:var(--sub,#65717c)}
+.hm-trust{background:var(--navy-deep,#0b2542);color:#fff;padding:34px 0 30px}
+.hm-trust__label{margin:0 0 14px;font-size:12px;letter-spacing:.16em;color:var(--gold-light,#e8d7ae)}
+.hm-trust__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0}
+.hm-trust__list li{font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:21px;font-weight:600;letter-spacing:.03em;padding-right:22px;margin-right:22px;border-right:1px solid rgba(255,255,255,.22);line-height:1.6}
+.hm-trust__list li:last-child{border-right:0}
+.hm-trust__note{margin:14px 0 0;font-size:12px;color:rgba(255,255,255,.62)}.hm-trust__note a{margin-left:12px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hm-why-band{background:var(--navy,#102f52);color:#fff;padding:88px 0}
+.hm-why-band__inner{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.hm-why-band__label{margin:0 0 16px;font-size:12px;letter-spacing:.2em;color:var(--gold-light,#e8d7ae)}
+.hm-why-band__title{margin:0;font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:clamp(30px,3.2vw,44px);line-height:1.5;font-weight:600}
+.hm-why-band__num{margin:0;font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:clamp(88px,10vw,136px);line-height:1;color:var(--gold-light,#e8d7ae);font-weight:600}
+.hm-why-band__num small{font-size:.42em;margin-left:4px}
+.hm-why-band__text{margin:18px 0 0;font-size:17px;line-height:1.9}.hm-why-band__text strong{color:var(--gold-light,#e8d7ae)}
+.hm-why-band__src{margin:16px 0 0;font-size:11.5px;line-height:1.7;color:rgba(255,255,255,.6)}.hm-why-band__src a{color:rgba(255,255,255,.85)}
+#client-cases p,#features p{color:var(--text,#2f3a43)}
+.hm-plan{transition:none}
+.hm-plan--rec{border:2px solid var(--navy,#102f52)!important;box-shadow:0 18px 40px rgba(16,47,82,.14)!important;transform:translateY(-10px)}
+.hm-plan__price{font-size:40px!important}
+.hm-plan--rec .hm-plan__price{color:var(--navy,#102f52)}
+#features .feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#features .feature-item{display:block!important;padding:34px 34px 30px!important;margin:0!important;border:1px solid var(--line,#e4e0d8);background:#fff;box-shadow:none!important}
+#features .feature-item__icon{display:none!important}
+#features .feature-item__number{display:block!important;width:auto!important;height:auto!important;background:none!important;border-radius:0!important;margin:0 0 14px!important;padding:0!important;font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:30px!important;color:var(--gold,#b18a43)!important;line-height:1!important;text-align:left!important}
+#features .feature-item__content{padding:0!important;border:0!important;margin:0!important}
+#features .feature-item__content::before{display:none!important}
+#features .feature-item h3{font-size:21px!important;line-height:1.6!important;margin:0 0 12px!important}
+#features .feature-item p{font-size:14.5px;line-height:1.9}
+@media(max-width:800px){#features .feature-list{grid-template-columns:1fr}#features .feature-item{padding:26px 22px!important}}
+.hm-compare-common{display:none!important}
+.hm-yard{background:none!important;padding:0!important;margin:8px 0 0!important;font-size:13px;color:var(--sub,#65717c)}
+#professionals .talent-group:first-of-type .talent-cards--group{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:900px){.hm-why-band__inner{grid-template-columns:1fr;gap:28px}.hm-why-band{padding:64px 0}}
+@media(max-width:700px){.pro-hero h1{font-size:25px}.hm-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}.hm-stats li:nth-child(3){padding-left:0;border-left:0}.hm-stats b{font-size:30px}.hm-trust__list li{font-size:17px;padding-right:14px;margin-right:14px}.hm-plan--rec{transform:none}.hm-hero-sub{font-size:15px}}
 </style>
 <script id="helmio-pricing-and-script-check">
 (() => {
@@ -13321,13 +13379,13 @@ window.HELMIO_TALENTS = [
       <div><p class="section-label">PACKAGE</p><h2 id="packages-title">展示会プレゼン企画パック</h2></div>
       <p>司会の進行台本ではなく、<strong>商談につなげるためのプレゼン</strong>をつくります。「何をしたいか」で選んでください。どのプランも、<strong>アナウンサーが台本を書く</strong>ところから始まります。ライト→スタンダード→商談設計の順に、任せられる範囲が広がります。価格は税別の目安で、内容と会期に合わせてお見積りします。</p>
     </header>
-    <div class="hm-monitor"><p class="hm-monitor__label">立ち上げ記念</p><div><p class="hm-monitor__title">事例モニター募集　先着10社さま 各プラン20%オフ</p><p class="hm-monitor__body">2026年12月31日までにお申し込みいただき、事例としての掲載（社名なしも可）とアンケートにご協力いただける企業さまが対象です。単品メニューも対象です。制作会社・代理店さま向けのパートナー価格とは併用できません。</p></div></div>
+    <div class="hm-monitor"><p class="hm-monitor__label">立ち上げ記念</p><div><p class="hm-monitor__title">事例モニター募集　先着10社さま 各プラン20%オフ</p><p class="hm-monitor__body">2026年12月31日までにお申し込みいただき、事例としての掲載（社名なしも可）とアンケートにご協力いただける企業さまが対象です。単品メニューも対象です。ブース施工オプションは対象外です。制作会社・代理店さま向けのパートナー価格とは併用できません。</p></div></div>
     <div class="hm-plan-grid">
       <article class="hm-plan">
         <p class="hm-plan__goal">台本とアナウンサーをお届けします</p>
         <p class="hm-plan__lead">こんな方に：スライドと練習は自社でできる。台本とアナウンサーだけプロに任せたい</p>
         <p class="hm-plan__name">アナウンサーが書く台本<small>ライト</small></p>
-        <p class="hm-plan__price">350,000<small>円〜</small></p><p class="hm-plan__fee">ナレーター・MC 1名・1日分の出演料込み</p>
+        <p class="hm-plan__price">350,000<small>円〜（税別）</small></p><p class="hm-plan__fee">ナレーター・MC 1名・<strong>3日分</strong>の出演料込み<br><span class="hm-plan__oneday">1日開催なら 230,000円〜（税別）</span></p>
         <ul class="hm-plan__list"><li>いただいた資料をもとに台本を作成（修正2回まで）</li><li><strong>ナレーター・MCの選定と手配</strong></li><li>台本を書いた本人が、出演者と読み合わせて引き継ぎ</li><li>スライドは、直す点をコメントでお伝えします</li></ul>
         <p class="hm-plan__who">スライドの修正と本番前の練習は、御社でお願いします</p>
       </article>
@@ -13336,7 +13394,7 @@ window.HELMIO_TALENTS = [
         <p class="hm-plan__goal">本番まで一緒に仕上げます</p>
         <p class="hm-plan__lead">こんな方に：社内に手が足りない。スライドも練習も含めて、本番まで任せたい</p>
         <p class="hm-plan__name">アナウンサーと仕上げる本番<small>スタンダード</small></p>
-        <p class="hm-plan__price">480,000<small>円〜</small></p><p class="hm-plan__fee">ナレーター・MC 1名・1日分の出演料込み</p>
+        <p class="hm-plan__price">480,000<small>円〜（税別）</small></p><p class="hm-plan__fee">ナレーター・MC 1名・<strong>3日分</strong>の出演料込み<br><span class="hm-plan__oneday">1日開催なら 360,000円〜（税別）</span></p>
         <ul class="hm-plan__list"><li><span>ライトの内容すべて ＋</span></li><li><strong>製品のご担当者に取材</strong>してから台本を作成</li><li><strong>スライドをこちらで直接修正</strong></li><li><strong>本番前のリハーサルに立ち会い</strong></li></ul>
         <p class="hm-plan__who">取材からリハーサルまで、本番当日まで伴走します</p>
       </article>
@@ -13344,13 +13402,13 @@ window.HELMIO_TALENTS = [
         <p class="hm-plan__goal">商談の数まで設計します</p>
         <p class="hm-plan__lead">こんな方に：展示会の成果に責任を持ってほしい。商談の数まで追いたい</p>
         <p class="hm-plan__name">マーケターと設計する商談<small>商談設計</small></p>
-        <p class="hm-plan__price">850,000<small>円〜</small></p><p class="hm-plan__fee">ナレーター・MC 1名・1日分の出演料込み</p>
+        <p class="hm-plan__price">850,000<small>円〜（税別）</small></p><p class="hm-plan__fee">ナレーター・MC 1名・<strong>3日分</strong>の出演料込み<br><span class="hm-plan__oneday">1日開催なら 730,000円〜（税別）</span></p>
         <ul class="hm-plan__list"><li><span>スタンダードの内容すべて ＋</span></li><li>来場者層と競合ブースの事前調査</li><li>来場→説明→名刺交換→商談までの導線設計（ブース内の話す位置も）</li><li>説明員の社員の方へのトーク研修</li><li>会期中の毎日改善（夜に台本とトークを修正）</li><li>展示会後のフォローメール設計</li><li>効果測定と次回への改善レポート</li></ul>
         <p class="hm-plan__who">展示会マーケターがチームに入り、商談までの流れを設計します</p>
       </article>
     </div>
-    <p class="hm-compare-common"><b>全プラン共通</b>　台本作成（修正2回）／ナレーター・MCの手配（1名・1日分の出演料込み）／台本を書いた本人と出演者の読み合わせ／スライドの監修／通路の3秒で足を止める一言／30秒・1分・3分の3段トーク</p>
-    <div class="hm-compare-wrap"><table class="hm-compare">
+    <p class="hm-compare-common"><b>全プラン共通</b>　台本作成（修正2回）／ナレーター・MCの手配（1名・3日分の出演料込み）／台本を書いた本人と出演者の読み合わせ／スライドの監修／通路の3秒で足を止める一言／30秒・1分・3分の3段トーク</p>
+    <details class="hm-compare-details"><summary>プランの違いを表で見る</summary><div class="hm-compare-wrap"><table class="hm-compare">
       <thead><tr><th>プランで変わるところ</th><th>ライト</th><th class="is-rec">スタンダード</th><th>商談設計</th></tr></thead>
       <tbody>
         <tr><th>製品のご担当者への取材</th><td>—</td><td class="is-rec">●</td><td>●</td></tr>
@@ -13363,11 +13421,12 @@ window.HELMIO_TALENTS = [
         <tr><th>展示会後のフォローメール設計</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
         <tr><th>効果測定と改善レポート</th><td>—</td><td class="is-rec">—</td><td>●</td></tr>
       </tbody>
-    </table></div>
+    </table></div></details>
     <p class="hm-yard"><b>比べるときの目安</b>　展示会コンサルティングには、月40〜60万円で3か月以上の契約という例があります。商談設計は1回の展示会ごとに85万円〜で、台本を書くアナウンサーまでチームに入ります。</p>
     <div class="hm-sig"><p class="hm-sig__title">全プランでお渡しするもの</p><p class="hm-sig__lead">台本とは別に、ブースの誰が立っても使える「話す型」を2つお渡しします。展示会が終わっても、次の展示会や営業でそのまま使えます。</p><div class="hm-sig__grid"><div class="hm-sig__item"><p class="hm-sig__name">通路の3秒で足を止める一言</p><p class="hm-sig__body">通りすがりの来場者が「うちの話だ」と立ち止まる一言です。誰に向けた商品かを、耳で一度聞いただけでわかる言葉にします。</p></div><div class="hm-sig__item"><p class="hm-sig__name">30秒・1分・3分の3段トーク</p><p class="hm-sig__body">来場者の興味に合わせて、長さを選べる説明です。立ち話の30秒から、名刺交換につなげる3分まで、同じ流れで話せます。</p></div></div></div>
-    <div class="hm-addons"><p class="hm-addons__title">単品メニュー</p><div class="hm-addon-grid"><article class="hm-addon"><p class="hm-addon__tag">社長・社員の方がご自身で話す</p><p class="hm-addon__name">登壇者仕上げ</p><p class="hm-addon__price">350,000<small>円〜</small></p><p class="hm-addon__body">ブースのステージやセミナーで、15分程度のプレゼンをする方の個別レッスンです。話し方だけでなく、<strong>展示会で話す原稿を一緒に書くところから</strong>始めます。総裁選候補者のスピーチ指導や、大手企業の研修講師を務めてきたアナウンサーが担当します。台本修正2回、レッスン2回、リハーサル1回で、ご本人が自信を持って本番に立てるように仕上げます。</p></article><article class="hm-addon"><p class="hm-addon__tag">まず1本だけ試したい</p><p class="hm-addon__name">台本リライト</p><p class="hm-addon__price">80,000<small>円〜</small></p><p class="hm-addon__body">お手持ちの台本1本を、耳で聞いて伝わる言葉に書き直します（修正1回）。まず1本だけ試したいときに。</p></article><article class="hm-addon"><p class="hm-addon__tag">海外からの来場者が多い</p><p class="hm-addon__name">外国語MC・ナレーター</p><p class="hm-addon__price">100,000<small>円〜／1名1日</small></p><p class="hm-addon__body">英語・中国語・韓国語・スペイン語に対応します。日本語の台本をもとに、現地の言葉で伝わる表現に整えます。</p></article></div></div>
-    <p class="hm-note"><strong>ナレーター・MCの出演料</strong>　各プランには1名・1日分が含まれます。人数や日数を増やす場合は1名1日 80,000円〜、ナレーター・MCのみのご依頼は1名1日 100,000円〜です（拘束時間により決定）。<br><strong>制作会社・代理店の皆さまへ</strong>　パートナー価格をご用意しています。お気軽にお問い合わせください。</p>
+    <div class="hm-booth" id="booth-pack"><div class="hm-booth__main"><p class="hm-booth__label">どのプランにも追加できます</p><p class="hm-booth__name">ブース施工オプション</p><div class="hm-booth__why"><div class="hm-booth__row"><p class="hm-booth__tag">一般的には</p><p>ブースの設計、プレゼンづくり、当日の説明は、それぞれ別の会社や担当者が進めます。ただ来場者にとっては、ブースを見つけてから営業担当者と話すまでが、ひと続きの体験です。</p></div><div class="hm-booth__row"><p class="hm-booth__tag">HELMIOでは</p><p><strong>展示会マーケターとアナウンサーが、伝える内容とブースの設計に責任を持ちます</strong>。施工はパートナーの施工会社が担当し、窓口は1つです。</p></div><div class="hm-booth__row hm-booth__row--res"><p class="hm-booth__tag">だから</p><p>通路で足を止める一言から、商品の理解、営業担当者への引き継ぎまでがつながります。<strong>具体的な話から商談を始められるブース</strong>になります。</p></div></div><p class="hm-booth__inc">オプションに含まれるもの</p><ul class="hm-booth__list"><li>ブースの設計・施工・撤去（パートナーの施工会社が担当）</li><li><strong>話す位置・モニター・来場者の動線を、台本に合わせて配置</strong>（展示会マーケターが担当）</li><li>施工会社との調整と、当日までの進行管理</li></ul></div><div class="hm-booth__side"><p class="hm-booth__size">ブース込みの最低料金</p><p class="hm-booth__price">340,000<small>円〜（税別）</small></p><p class="hm-booth__calc">ライト・1日開催 230,000円 ＋ ブース施工 110,000円〜<br>（1小間のシステムブース。3日開催なら 460,000円〜）</p><p class="hm-booth__fee">ブースの費用は、施工会社のお見積りに進行管理費10%を加えた額をそのままお見せします。スタンダード・商談設計にも同じように追加でき、小間数や仕様に合わせてお見積りします。</p><a class="hm-booth__btn" href="#casting-form">ブース込みで相談する →</a></div></div>
+    <div class="hm-addons"><p class="hm-addons__title">単品メニュー</p><div class="hm-addon-grid"><article class="hm-addon"><p class="hm-addon__tag">社長・社員の方がご自身で話す</p><p class="hm-addon__name">登壇者仕上げ</p><p class="hm-addon__price">350,000<small>円〜（税別）</small></p><p class="hm-addon__body">ブースのステージやセミナーで、15分程度のプレゼンをする方の個別レッスンです。話し方だけでなく、<strong>展示会で話す原稿を一緒に書くところから</strong>始めます。総裁選候補者のスピーチ指導や、大手企業の研修講師を務めてきたアナウンサーが担当します。台本修正2回、レッスン2回、リハーサル1回で、ご本人が自信を持って本番に立てるように仕上げます。</p></article><article class="hm-addon"><p class="hm-addon__tag">まず1本だけ試したい</p><p class="hm-addon__name">台本リライト</p><p class="hm-addon__price">80,000<small>円〜（税別）</small></p><p class="hm-addon__body">お手持ちの台本1本を、耳で聞いて伝わる言葉に書き直します（修正1回）。まず1本だけ試したいときに。</p></article><article class="hm-addon"><p class="hm-addon__tag">海外からの来場者が多い</p><p class="hm-addon__name">外国語MC・ナレーター</p><p class="hm-addon__price">100,000<small>円〜／1名1日（税別）</small></p><p class="hm-addon__body">英語・中国語・韓国語・スペイン語に対応します。日本語の台本をもとに、現地の言葉で伝わる表現に整えます。</p></article></div></div>
+    <p class="hm-note"><strong>ナレーター・MCの出演料</strong>　各プランには1名・3日分が含まれます（1日開催の価格は各プランに記載）。人数や日数を増やす場合は1名1日 80,000円〜、ナレーター・MCのみのご依頼は1名1日 100,000円〜です（拘束時間により決定）。<br><strong>制作会社・代理店の皆さまへ</strong>　パートナー価格をご用意しています。お気軽にお問い合わせください。</p>
   </div>
 </section>`;
   const cases = [
@@ -13494,6 +13553,71 @@ window.HELMIO_TALENTS = [
   } else {
     setTimeout(apply, 0);
   }
+})();
+</script>
+<script id="hm-page-tidy">
+(() => {
+  const run = () => {
+    const hero = document.querySelector('.pro-hero');
+    if (hero) {
+      const h1 = hero.querySelector('h1');
+      const spans = h1 ? h1.querySelectorAll(':scope > span') : [];
+      if (spans.length === 3) {
+        if (!hero.querySelector('.hm-hero-sub')) {
+          const sub = document.createElement('p');
+          sub.className = 'hm-hero-sub';
+          sub.textContent = spans[2].textContent.trim();
+          h1.insertAdjacentElement('afterend', sub);
+        }
+        spans[2].remove();
+      }
+    }
+    if (hero && !hero.querySelector('.hm-stats')) {
+      const badges = hero.querySelector('.hm-proof-badges');
+      const stats = document.createElement('ul');
+      stats.className = 'hm-stats';
+      stats.innerHTML = '<li><b>11<small>年</small></b><span>アナウンサー歴<br>（うち局アナ4年）</span></li><li><b>4<small>言語</small></b><span>英語・中国語・<br>韓国語・スペイン語</span></li><li><b>6<small>エリア</small></b><span>全国の出演者を<br>手配できます</span></li><li><b>総裁選</b><span>候補者の<br>スピーチ指導</span></li>';
+      if (badges) badges.replaceWith(stats);
+    }
+    if (hero && !document.querySelector('.hm-trust')) {
+      const t = document.createElement('section');
+      t.className = 'hm-trust';
+      t.setAttribute('aria-label', '主な実績');
+      t.innerHTML = '<div class="container"><p class="hm-trust__label">代表・参画メンバーの主な実績</p><ul class="hm-trust__list"><li>大阪・関西万博</li><li>内閣官房</li><li>経済産業省</li><li>経団連</li><li>Google Cloud Next</li><li>Gartner</li><li>PwC</li><li>TOYOTA</li><li>Panasonic</li><li>日経BP</li></ul><p class="hm-trust__note">※設立以前を含む、代表者・参画メンバー個人の担当実績です。<a href="company.html#achievement-index">実績一覧を見る →</a></p></div>';
+      hero.insertAdjacentElement('afterend', t);
+    }
+    const cases = document.getElementById('client-cases');
+    if (cases && !document.querySelector('.hm-why-band')) {
+      const w = document.createElement('section');
+      w.className = 'hm-why-band';
+      w.setAttribute('aria-label', 'プレゼンは商談の入り口');
+      w.innerHTML = '<div class="container hm-why-band__inner"><div><p class="hm-why-band__label">WHY PRESENTATION</p><p class="hm-why-band__title">プレゼンは、<br>商談の入り口です。</p></div><div class="hm-why-band__data"><p class="hm-why-band__num">69<small>%</small></p><p class="hm-why-band__text">展示会の来場者の69%が、「商談したい」と思うブースの共通点に<strong>「商品が分かりやすい」</strong>を挙げています。</p><p class="hm-why-band__src">出典：株式会社NEXER Groupとスタンド看板・展示会装飾・什器「<a href="https://homareprinting.jp/" target="_blank" rel="noopener">誉プリンティング</a>」による調査（2026年10月、展示会などの来場経験者100人、複数回答）</p></div></div>';
+      cases.insertAdjacentElement('afterend', w);
+    }
+    const fl = document.querySelector('#features .feature-list');
+    if (fl) {
+      const items = [...fl.querySelectorAll('.feature-item')];
+      if (items.length === 4 && !/マーケター/.test(items[0].querySelector('h3')?.textContent || '')) {
+        [items[2], items[1], items[0], items[3]].forEach((it, i) => {
+          fl.appendChild(it);
+          const num = it.querySelector('.feature-item__number');
+          if (num) num.textContent = '0' + (i + 1);
+        });
+      }
+    }
+    const pk = document.getElementById('packages');
+    if (pk && !pk.dataset.hmOrdered) {
+      const booth = pk.querySelector('.hm-booth');
+      const yard = pk.querySelector('.hm-yard');
+      const sig = pk.querySelector('.hm-sig');
+      if (booth && yard) { yard.insertAdjacentElement('afterend', booth); pk.dataset.hmOrdered = '1'; }
+      if (booth && sig) booth.insertAdjacentElement('afterend', sig);
+    }
+    const pro = document.getElementById('professionals');
+    if (pro) [...pro.querySelectorAll('.talent-group')].slice(1).forEach(g => { g.hidden = true; });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(run, 0)); else setTimeout(run, 0);
+  window.addEventListener('load', run);
 })();
 </script>
 </body>
