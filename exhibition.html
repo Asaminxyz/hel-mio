@@ -13496,5 +13496,16 @@ window.HELMIO_TALENTS = [
   }
 })();
 </script>
+<script src="talents-2026-12.js"></script>
+<script src="talents-2026-12-fix.js"></script>
+<script>
+/* 展示会ページの出演者枠の見出しを司会ページとそろえる */
+(() => {
+  const T = { 'young-media-title': 'ラジオ・キャスターなど、メディア経験豊富な若手インフルエンサー', 'pro-mc-title': '実績と対応力をもとに選定した、プロMC・ナレーター' };
+  const fix = () => Object.entries(T).forEach(([id, t]) => { const h = document.getElementById(id); if (h && h.textContent.trim() !== t) h.textContent = t; });
+  const run = () => { fix(); [300, 700, 1200, 2000, 3000, 4000].forEach(ms => setTimeout(fix, ms)); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+})();
+</script>
 </body>
 </html>
