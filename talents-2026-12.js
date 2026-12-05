@@ -1144,7 +1144,121 @@
   "catch": "元BSN・tvkアナウンサー。気象予報士・防災士"
  }
 ];
-  const ALL = FOREIGN.concat(JAPANESE);
+  /* プロMC・ナレーター枠 */
+  const PRO = [
+{
+ "id": "yukari-goto",
+ "name": "後藤 ゆかり",
+ "kana": "ごとう ゆかり",
+ "englishName": "YUKARI GOTO",
+ "pdf": "",
+ "cardImage": "talents/goto-bust.jpg",
+ "photos": [
+  "talents/goto-bust.jpg",
+  "talents/goto-1.jpg",
+  "talents/goto-2.jpg"
+ ],
+ "summary": "首都圏を拠点に活動するフリーアナウンサー。J:COM船橋習志野「デイリー船橋習志野」で毎週金曜の生放送キャスター、多摩テレビ「TTV-NOW」キャスター、KKB鹿児島放送「KKB＋美人時計」進行キャスターなどを担当。2026年は農林水産省主催「NIPPON FOOD SHIFT FES.TOKYO 2026」の総合司会を務める。日立システムズのカンファレンスでのパネルディスカッション進行、TOYOTA・DUNLOP・NTTグループの展示会ブースMCなど、企業イベントの実績が豊富です。",
+ "profile": {
+  "height": "",
+  "birthplace": "",
+  "bloodType": "",
+  "education": "",
+  "hobbies": "読書、美術館巡り、食べ歩き、フィットネス",
+  "skills": "",
+  "qualifications": "日本化粧品検定1級、美容師免許、秘書検定2級"
+ },
+ "tags": [
+  "官公庁・自治体イベント",
+  "展示会ブース",
+  "カンファレンス・配信",
+  "新商品発表会",
+  "トークショー"
+ ],
+ "careers": [
+  {
+   "category": "ゆかりの地",
+   "text": "首都圏（在住）／千葉（J:COM船橋習志野）／鹿児島（KKB・KYT・MBC）"
+  },
+  {
+   "category": "司会・MC",
+   "text": "農林水産省主催「NIPPON FOOD SHIFT FES.TOKYO 2026」総合司会"
+  },
+  {
+   "category": "司会・MC",
+   "text": "第45回記念 大王製紙エリエールレディスオープン スペシャルトークショー司会"
+  },
+  {
+   "category": "司会・MC",
+   "text": "日立システムズ「営業AXフルスロットルDAY」司会進行・パネルディスカッションMC（東京・大阪配信）"
+  },
+  {
+   "category": "司会・MC",
+   "text": "モビルス「Communication Tech Conference 2022」"
+  },
+  {
+   "category": "司会・MC",
+   "text": "法人のセミナー＆懇親会 司会（リピートのご依頼）"
+  },
+  {
+   "category": "司会・MC",
+   "text": "総務省主催 全国クラウド活用大賞決勝大会／消防庁主催 全国消防救助シンポジウム"
+  },
+  {
+   "category": "司会・MC",
+   "text": "東北レジリエンス2021 YouTubeライブ リポーター・対談MC"
+  },
+  {
+   "category": "展示会・発表会",
+   "text": "エコライフフェア TOYOTA自動車ブース／東京モーターショー 住友ゴム工業 DUNLOPブース プレスカンファレンス"
+  },
+  {
+   "category": "展示会・発表会",
+   "text": "メルセデス・ベンツ 自動車の最先端安全技術に関する国際交流会 迎賓館内ブースツアーMC"
+  },
+  {
+   "category": "展示会・発表会",
+   "text": "クラウドコンピューティングEXPO 日本システムウエア／デジタルサイネージEXPO NTTグループブース"
+  },
+  {
+   "category": "展示会・発表会",
+   "text": "CASIO 発売記念イベントトークショー／モスバーガー 新商品発表会／ワコール レッドファッションアワード"
+  },
+  {
+   "category": "テレビ",
+   "text": "J:COM船橋習志野「デイリー船橋習志野」キャスター（毎週金曜 生放送）／「デイリー船橋八千代」コーナーリポーター"
+  },
+  {
+   "category": "テレビ",
+   "text": "多摩テレビ「TTV-NOW」キャスター"
+  },
+  {
+   "category": "テレビ",
+   "text": "KKB鹿児島放送「KKB＋美人時計」進行キャスター／「美人時計」リポーター"
+  },
+  {
+   "category": "テレビ",
+   "text": "KKB「アナドレドットジェイピー」「今宵のつまみにLOCK ON」・KYT「夢いろあっとねっと」アシスタントリポーター"
+  },
+  {
+   "category": "テレビ",
+   "text": "@TV「熱血ゲーム道場」MC・実況／ワロップ放送局「ニッポンアゲアゲカンパニー」進行"
+  },
+  {
+   "category": "CM・映像",
+   "text": "健康の杜「杜のすっぽん黒酢」TVCM リポーター役／ハーブ健康本舗 女性キャスター役"
+  },
+  {
+   "category": "CM・映像",
+   "text": "カイジョー 企業紹介インタビュー動画 リポーター役／KDDI総合研究所 社内イベント番組リポーター"
+  }
+ ],
+ "youtube": [],
+ "langs": [],
+ "catch": "農林水産省イベントの総合司会。展示会・カンファレンスに強いMC"
+}
+];
+  const ALL = FOREIGN.concat(JAPANESE, PRO);
   const GROUP_ID = 'multilingual-mc-title';
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1225,6 +1339,10 @@
       broadcast.insertAdjacentElement('afterend', group);
     }
     place(group.querySelector('.talent-cards--group'), FOREIGN);
+
+    /* プロMC・ナレーター枠 */
+    const pGrid = document.getElementById('pro-mc-title')?.closest('.talent-group')?.querySelector('.talent-cards--group');
+    if (pGrid) place(pGrid, PRO);
   };
 
   const apply = () => { addStyle(); addData(); addCards(); };
