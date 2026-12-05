@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>司会者・MCのキャスティング｜局アナ出身の司会｜HELMIO</title>
 <meta name="description" content="NHK・民放出身のアナウンサーが、入社式・表彰式・周年式典・新製品発表会・カンファレンスの司会を担当。進行台本づくりから当日の原稿の手直しまで引き受けます。英語・中国語・韓国語・スペイン語のMCも手配できます。">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://hel-mio.com/professionals.html">
 <meta property="og:title" content="司会者・アナウンサー・モデルのキャスティング｜HELMIO">
 <meta property="og:description" content="地上波や大型イベントで経験を積んだプロフェッショナルが、イベントの成功を支援します。">
@@ -75,7 +75,7 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
   <button class="menu-button" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
   <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
     <a href="index.html#business">サービス</a>
-    <a href="company.html#achievement-index">実績</a>
+    <a href="works.html">実績</a>
     <a href="company.html">会社概要</a>
     <a href="column/">コラム</a>
     <a class="nav-contact" href="contact.html">ご相談・お見積り</a>
@@ -186,7 +186,7 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
         <article class="work-card"><span>03</span><h3>企業VP・広告出演</h3><ul><li>日立ソリューションズ</li><li>オリックス自動車・JCB</li><li>KDDI・大正製薬「アライ」</li><li>YA-MAN・ニトリ・セキスイハイム ほか</li></ul></article>
       </div>
       <p class="works-note">HELMIO設立以前の実績を含みます。</p>
-      <div class="works-more"><a class="button button--primary" href="company.html#achievement-index">全ての実績を見る <span aria-hidden="true">→</span></a></div>
+      <div class="works-more"><a class="button button--primary" href="works.html">全ての実績を見る <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -422,7 +422,7 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand"><a class="footer-logo" href="index.html">HÉLMIO</a><p>株式会社HELMIO</p><p>局アナ出身のアナウンサーと展示会マーケターのチーム</p></div>
-    <nav class="footer-nav" aria-label="フッターナビゲーション"><a href="exhibition.html">展示会プレゼン</a><a href="professionals.html">司会・キャスティング</a><a href="senzokunews.html">広報PR（専属ニュース室）</a><a href="index.html#business">採用広報・研修・スクール</a><a href="column/">コラム</a><a href="company.html">会社概要</a><a href="audition.html">オーディション</a><a href="contact.html">ご相談・お見積り</a></nav>
+    <nav class="footer-nav" aria-label="フッターナビゲーション"><a href="exhibition.html">展示会プレゼン</a><a href="professionals.html">司会・キャスティング</a><a href="index.html#business">採用広報・研修・スクール</a><a href="column/">コラム</a><a href="company.html">会社概要</a><a href="audition.html">オーディション</a><a href="contact.html">ご相談・お見積り</a></nav>
   </div>
   <div class="footer-bottom">© 2026 HELMIO</div>
 </footer>
@@ -1418,8 +1418,30 @@ window.HELMIO_TALENTS = [
 .hm-other-services a{color:var(--navy,#102f52);font-weight:700;border-bottom:1px solid var(--gold,#b18a43)}
 @media(max-width:700px){.helmio-service-premium-grid.hm-two{grid-template-columns:1fr!important}}
 @media(max-width:960px){.hm-mc-scenes{grid-template-columns:1fr 1fr}.hm-mc-script{grid-template-columns:1fr;gap:20px;padding:32px 26px}}
-@media(max-width:600px){#professionals-title{font-size:25px!important;line-height:1.6!important}.hm-mc-scenes,.hm-mc-who{grid-template-columns:1fr}.hm-proof-badges li{font-size:12px}.hm-mc-script h3{font-size:22px}.hm-mc-note{text-align:left}}
+/* HM type scale: H1 48 / H2 40 / group 26 / lead 15 / eyebrow 14 (index.html と同系) */
+#professionals-title{font-size:clamp(30px,3.35vw,48px)!important;line-height:1.5!important;letter-spacing:.02em!important}
+#professionals-title>span{display:block!important;white-space:nowrap!important}
+.pro-hero .eyebrow,.section-label,.talent-group__eyebrow{font-size:14px!important;letter-spacing:.24em!important}
+.helmio-clients-header h2,#mc-scenes-title,#service-title,#talent-list-title,.helmio-achievements__header h2,#flow-title,#faq-title,#casting-form-title,.helmio-company-profile>h2{font-size:clamp(28px,2.8vw,40px)!important;line-height:1.5!important;letter-spacing:.02em!important}
+.helmio-clients-header h2{white-space:nowrap!important}
+.talent-group__title{font-size:clamp(21px,1.9vw,26px)!important;line-height:1.55!important}
+.helmio-clients-header>p,#mc-scenes .section-head>p,.helmio-service-premium-head>p,.talent-group__lead,#flow .section-head>p,.faq-heading>p,.casting-form-heading>p{font-size:15px!important;line-height:1.9!important;font-weight:400!important}
+.helmio-achievements__header p{font-size:15px!important;line-height:1.9!important}.helmio-achievements__header p+p{font-size:12px!important;line-height:1.8!important}
+.helmio-clients-header>p,#mc-scenes .section-head>p,.helmio-service-premium-head>p,.talent-group__lead,#flow .section-head>p,.faq-heading>p,.casting-form-heading>p,.helmio-achievements__header p,.pro-hero__lead{text-wrap:pretty}
+.helmio-clients-header h2,#mc-scenes-title,#service-title,#talent-list-title,.helmio-achievements__header h2,#flow-title,#faq-title,#casting-form-title,.talent-group__title{text-wrap:balance}
+#talent-list-title{margin-bottom:48px!important}
+#professionals-title,.helmio-clients-header h2,#mc-scenes-title,#service-title,#talent-list-title,.helmio-achievements__header h2,#flow-title,#faq-title,#casting-form-title,.talent-group__title,.hm-mc-script h3,.hm-mc-who h3,.faq-question,.helmio-clients-header>p,#mc-scenes .section-head>p,.helmio-service-premium-head>p,.talent-group__lead,#flow .section-head>p,.faq-heading>p,.casting-form-heading>p,.pro-hero__lead{word-break:auto-phrase}
+.hm-mc-script h3{font-size:26px!important;line-height:1.5!important}
+.button span[aria-hidden="true"]{margin-left:.5em}
+.helmio-company-table{margin-left:0!important;max-width:none!important}
+#casting-form .casting-form-heading>p,#selected-clients .helmio-clients-header>p,#service .helmio-service-premium-head>p,#mc-scenes .section-head>p,#flow .section-head>p,#faq .faq-heading>p,#professionals .talent-group__lead{font-size:15px!important;line-height:1.9!important;font-weight:400!important}
+#service .helmio-service-premium-head>p,#casting-form .casting-form-heading>p{text-wrap:balance}
+.casting-form-heading{max-width:900px;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:600px){#professionals-title{font-size:min(26px,6.9vw)!important}.helmio-client-grid>*:last-child:nth-child(odd){grid-column:1/-1}.helmio-clients-header h2,#mc-scenes-title,#service-title,#talent-list-title,.helmio-achievements__header h2,#flow-title,#faq-title,#casting-form-title,.helmio-company-profile>h2{font-size:26px!important}.talent-group__title{font-size:20px!important}}
+@media(max-width:600px){.hm-mc-scenes,.hm-mc-who{grid-template-columns:1fr}.hm-proof-badges li{font-size:12px}.hm-mc-script h3{font-size:22px}.hm-mc-note{text-align:left}}
 </style>
 <script src="professionals-mc.js"></script>
+<script src="talents-2026-12.js"></script>
+<script src="talents-2026-12-fix.js"></script>
 </body>
 </html>

@@ -1462,7 +1462,7 @@
           id="young-media-title"
         >
           ラジオ・キャスターなど、
-          メディア経験豊富な若手人材
+          メディア経験豊富な若手インフルエンサー
         </h3>
 
 
@@ -2976,6 +2976,10 @@
               <dt>設立</dt>
               <dd>2026年7月</dd>
             </div>
+            <div>
+              <dt>取引銀行</dt>
+              <dd>みずほ銀行 六本木支店</dd>
+            </div>
 
             <div>
 
@@ -3254,7 +3258,7 @@
           </p>
 
           <a
-            href="company.html#achievement-index"
+            href="works.html"
           >
             実績を見る →
           </a>
@@ -4822,6 +4826,10 @@
               <dt>設立</dt>
               <dd>2026年7月</dd>
             </div>
+            <div>
+              <dt>取引銀行</dt>
+              <dd>みずほ銀行 六本木支店</dd>
+            </div>
 
             <div>
 
@@ -5079,7 +5087,7 @@
             ご覧いただけます。
           </p>
 
-          <a href="company.html#achievement-index">
+          <a href="works.html">
             実績を見る →
           </a>
 
@@ -6127,7 +6135,7 @@
     const prices = [
       {
         label: '参考価格',
-        price: '100,000円〜',
+        price: '60,000円〜',
         note: '1日'
       },
       {
@@ -7875,6 +7883,19 @@
             <div>
 
               <dt>
+                取引銀行
+              </dt>
+
+              <dd>
+                みずほ銀行 六本木支店
+              </dd>
+
+            </div>
+
+
+            <div>
+
+              <dt>
                 事業内容
               </dt>
 
@@ -8128,7 +8149,7 @@
           </p>
 
           <a
-            href="company.html#achievement-index"
+            href="works.html"
           >
             実績を見る →
           </a>
@@ -12175,7 +12196,7 @@
             </span>
 
             <strong>
-              100,000円〜
+              60,000円〜
             </strong>
 
             <small>
@@ -12280,7 +12301,7 @@
             </span>
 
             <strong>
-              130,000円〜
+              90,000円〜
             </strong>
 
           </div>
@@ -13024,7 +13045,7 @@
             <div class="helmio-service-card-body">
               <p class="helmio-service-card-number">01</p>
               <h3 class="helmio-service-card-title">司会・MCキャスティング</h3>
-              <p class="helmio-service-card-price">100,000円〜 / 1日</p>
+              <p class="helmio-service-card-price">60,000円〜 / 1日</p>
               <p class="helmio-service-card-text">
                 式典、記者発表、カンファレンス、企業イベントなど、
                 進行品質が求められる現場に合わせて、
@@ -13037,7 +13058,7 @@
             <div class="helmio-service-card-body">
               <p class="helmio-service-card-number">02</p>
               <h3 class="helmio-service-card-title">外国語対応MC・ナレーター</h3>
-              <p class="helmio-service-card-price">130,000円〜</p>
+              <p class="helmio-service-card-price">90,000円〜</p>
               <p class="helmio-service-card-text">
                 英語など外国語対応が必要なイベントや、
                 海外来賓対応、国際カンファレンスなどに対応。
@@ -13141,7 +13162,7 @@
 
           <div class="service-card__price">
             <span>参考価格</span>
-            <strong>100,000円〜</strong>
+            <strong>60,000円〜</strong>
             <small>／1日</small>
           </div>
 
@@ -13194,7 +13215,7 @@
 
           <div class="service-card__price">
             <span>参考価格</span>
-            <strong>130,000円〜</strong>
+            <strong>90,000円〜</strong>
           </div>
 
           <a
@@ -13368,7 +13389,7 @@
 
           <div class="service-card__price">
             <span>参考価格</span>
-            <strong>100,000円〜</strong>
+            <strong>60,000円〜</strong>
             <small>／1日</small>
           </div>
 
@@ -13421,7 +13442,7 @@
 
           <div class="service-card__price">
             <span>参考価格</span>
-            <strong>130,000円〜</strong>
+            <strong>90,000円〜</strong>
           </div>
 
           <a
@@ -13662,7 +13683,7 @@
                 </span>
 
                 <strong>
-                  100,000円〜
+                  60,000円〜
                 </strong>
 
                 <small>
@@ -13735,7 +13756,7 @@
                 </span>
 
                 <strong>
-                  130,000円〜
+                  90,000円〜
                 </strong>
 
               </div>
@@ -14308,7 +14329,7 @@
                 </span>
 
                 <strong>
-                  100,000円〜
+                  60,000円〜
                 </strong>
 
                 <small>
@@ -14399,7 +14420,7 @@
                 </span>
 
                 <strong>
-                  130,000円〜
+                  90,000円〜
                 </strong>
 
               </div>
@@ -17040,7 +17061,7 @@
                 </span>
 
                 <strong>
-                  100,000円〜
+                  60,000円〜
                 </strong>
 
                 <small>
@@ -17790,7 +17811,7 @@
                 </span>
 
                 <strong>
-                  100,000円〜
+                  60,000円〜
                 </strong>
 
                 <small>
