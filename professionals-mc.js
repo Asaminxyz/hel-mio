@@ -81,7 +81,7 @@
     });
     if (!grid.classList.contains('hm-two')) grid.classList.add('hm-two');
     if (!document.getElementById('hm-other-services')) {
-      grid.insertAdjacentHTML('afterend', '<p class="hm-other-services" id="hm-other-services">広報・PR支援や企業研修のご相談は、<a href="senzokunews.html">専属ニュース室</a>または<a href="#casting-form">相談フォーム</a>からお気軽にどうぞ。</p>');
+      grid.insertAdjacentHTML('afterend', '<p class="hm-other-services" id="hm-other-services">広報・PR支援や企業研修のご相談は、<a href="#casting-form">相談フォーム</a>からお気軽にどうぞ。</p>');
     }
   };
 
