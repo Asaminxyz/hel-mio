@@ -3258,7 +3258,7 @@
           </p>
 
           <a
-            href="company.html#achievement-index"
+            href="works.html"
           >
             実績を見る →
           </a>
@@ -5087,7 +5087,7 @@
             ご覧いただけます。
           </p>
 
-          <a href="company.html#achievement-index">
+          <a href="works.html">
             実績を見る →
           </a>
 
@@ -8149,7 +8149,7 @@
           </p>
 
           <a
-            href="company.html#achievement-index"
+            href="works.html"
           >
             実績を見る →
           </a>
