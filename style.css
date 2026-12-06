@@ -749,3 +749,5 @@ img {
     font-size:11px;
   }
 }
+
+.bizgroup+.bizgroup{margin-top:14px}.bizgroup__head{margin:0 0 4px;color:var(--navy);font-size:14px;line-height:1.7}.bizgroup__head b{margin-right:.8em;font-weight:700}

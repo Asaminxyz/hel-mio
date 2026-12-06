@@ -6,10 +6,10 @@ window.HELMIO_TALENTS = [
     カナ: 「にいじまあさみ」、
     英語名: "ASAMI NIIJIMA",
 
-    カード画像: "S__27566083.jpg"
+    カード画像: "niijima-suit.jpg"
 
     写真: [
-      「S__27566083.jpg」
+      「niijima-suit.jpg」
       「S__27672581_0.jpg」
       "S__27672582_0.jpg"
     ],

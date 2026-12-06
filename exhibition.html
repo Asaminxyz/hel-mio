@@ -64,6 +64,7 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
 @media(max-width:600px){.casting-step__title{justify-content:flex-start}.form-field{padding:16px}.optional-disclosure__panel{padding:16px}}
 
 </style>
+<style>.hm-biz-sub{margin:4px 0 10px 1em;padding:0;list-style:none}.hm-biz-sub li::before{content:"・"}</style>
 </head>
 <body>
 <div class="page">
@@ -154,7 +155,7 @@ html{scroll-behavior:smooth}body{background:#fff;color:var(--text);font-family:"
       <p class="talent-intro">局出身アナウンサーや女優出身など、経験豊富なプロフェッショナルをご紹介します。カードをクリックすると、プロフィール、主な経歴、写真、公開中の動画をご覧いただけます。</p>
       <div class="talent-cards" id="talentCards">
         <button aria-haspopup="dialog" class="talent-card" data-talent-id="asami-niijima" type="button">
-          <div class="talent-card__media"><span class="talent-card__fallback">ASAMI NIIJIMA</span><img alt="新島麻生" loading="lazy" src="S__27566083.jpg"></div>
+          <div class="talent-card__media"><span class="talent-card__fallback">ASAMI NIIJIMA</span><img alt="新島麻生" loading="lazy" src="niijima-suit.jpg"></div>
           <div class="talent-card-body"><p class="talent-name">新島 麻生</p></div>
         </button>
         <button aria-haspopup="dialog" class="talent-card" data-talent-id="seira-minami" type="button">
@@ -448,10 +449,10 @@ window.HELMIO_TALENTS = [
     englishName: "ASAMI NIIJIMA",
     pdf: "asami-niijima-profile.pdf",
 
-    cardImage: "S__27566083.jpg",
+    cardImage: "niijima-suit.jpg",
 
     photos: [
-      "S__27566083.jpg",
+      "niijima-suit.jpg",
       "S__27672581_0.jpg",
       "S__27672582_0.jpg"
     ],
@@ -2700,7 +2701,7 @@ window.HELMIO_TALENTS = [
             'asami-niijima',
             '新島 麻生',
             'ASAMI NIIJIMA',
-            'S__27566083.jpg',
+            'niijima-suit.jpg',
             'スポーツとビジネスに強いアナウンサー'
           )}
 
@@ -4345,34 +4346,7 @@ window.HELMIO_TALENTS = [
 
               <dd>
 
-                <ul>
-
-                  <li>
-                    BtoB企業向け広報・PR支援
-                  </li>
-
-                  <li>
-                    ニュースポジション設計、
-                    広報戦略、
-                    メディアリレーション
-                  </li>
-
-                  <li>
-                    コンテンツ・
-                    メッセージ設計
-                  </li>
-
-                  <li>
-                    展示会・発表会の
-                    コミュニケーション設計
-                  </li>
-
-                  <li>
-                    司会・アナウンサー・
-                    ナレーターのキャスティング
-                  </li>
-
-                </ul>
+                <ul><li><b>キャリア事業</b>　自分で道を選ぶ力をつくる<ul class="hm-biz-sub"><li>採用マーケティング</li><li>小学生向けAIスクール</li></ul></li><li><b>コミュニケーション事業</b>　伝える力をつくる<ul class="hm-biz-sub"><li>キャスティング（アナウンサー・モデル）</li><li>広報PR</li><li>研修・スピーチ指導</li></ul></li></ul>
 
               </dd>
 
@@ -6196,33 +6170,7 @@ window.HELMIO_TALENTS = [
 
               <dd>
 
-                <ul>
-
-                  <li>
-                    展示会・イベントの
-                    コミュニケーション設計
-                  </li>
-
-                  <li>
-                    メッセージ・
-                    プレゼンテーション制作
-                  </li>
-
-                  <li>
-                    司会・アナウンサー・
-                    ナレーターのキャスティング
-                  </li>
-
-                  <li>
-                    BtoB企業向け広報・PR支援
-                  </li>
-
-                  <li>
-                    コンテンツ・
-                    メッセージ設計
-                  </li>
-
-                </ul>
+                <ul><li><b>キャリア事業</b>　自分で道を選ぶ力をつくる<ul class="hm-biz-sub"><li>採用マーケティング</li><li>小学生向けAIスクール</li></ul></li><li><b>コミュニケーション事業</b>　伝える力をつくる<ul class="hm-biz-sub"><li>キャスティング（アナウンサー・モデル）</li><li>広報PR</li><li>研修・スピーチ指導</li></ul></li></ul>
 
               </dd>
 
@@ -7605,21 +7553,7 @@ window.HELMIO_TALENTS = [
 
       content.innerHTML = `
 
-        <ul class="helmio-business-list">
-
-          <li>
-            展示会マーケティング事業
-          </li>
-
-          <li>
-            キャスティング事業
-          </li>
-
-          <li>
-            広報・PR事業
-          </li>
-
-        </ul>
+        <ul class="helmio-business-list"><li><b>キャリア事業</b>　自分で道を選ぶ力をつくる<ul class="hm-biz-sub"><li>採用マーケティング</li><li>小学生向けAIスクール</li></ul></li><li><b>コミュニケーション事業</b>　伝える力をつくる<ul class="hm-biz-sub"><li>キャスティング（アナウンサー・モデル）</li><li>広報PR</li><li>研修・スピーチ指導</li></ul></li></ul>
 
       `;
 
@@ -7815,189 +7749,7 @@ window.HELMIO_TALENTS = [
     if (!list) return;
 
 
-    list.innerHTML = `
-
-      <!-- =========================
-           01
-           ========================= -->
-
-      <article class="feature-item feature-item--simple">
-
-        <span class="feature-item__number">
-          01
-        </span>
-
-
-        <div
-          class="feature-item__icon"
-          aria-hidden="true"
-        >
-
-          <svg viewBox="0 0 64 64">
-
-            <circle
-              cx="24"
-              cy="31"
-              r="14"
-            />
-
-            <path
-              d="
-                M10 31h28
-                M24 17c5 5 7 10 7 14s-2 9-7 14
-                M24 17c-5 5-7 10-7 14s2 9 7 14
-              "
-            />
-
-            <path
-              class="accent"
-              d="
-                M39 18l6-5 3 5 7-2-2 7
-                5 4-6 3 1 7-7-2-4 6-4-6
-              "
-            />
-
-          </svg>
-
-        </div>
-
-
-        <div class="feature-item__content">
-
-          <h3>
-            全国ネットワークから、<br>
-            案件に合うプロを
-          </h3>
-
-        </div>
-
-      </article>
-
-
-
-      <!-- =========================
-           02
-           ========================= -->
-
-      <article class="feature-item feature-item--simple">
-
-        <span class="feature-item__number">
-          02
-        </span>
-
-
-        <div
-          class="feature-item__icon"
-          aria-hidden="true"
-        >
-
-          <svg viewBox="0 0 64 64">
-
-            <circle
-              cx="32"
-              cy="21"
-              r="9"
-            />
-
-            <path
-              d="
-                M16 52c1-11 7-17 16-17s15 6 16 17
-              "
-            />
-
-            <path
-              d="
-                M22 15c2-6 17-8 20 2
-                M24 38l8 8 8-8
-              "
-            />
-
-            <path
-              class="accent"
-              d="
-                M29 46l3 5 3-5
-              "
-            />
-
-          </svg>
-
-        </div>
-
-
-        <div class="feature-item__content">
-
-          <h3>
-            メッセージ設計から、<br>
-            プレゼン準備まで
-          </h3>
-
-        </div>
-
-      </article>
-
-
-
-      <!-- =========================
-           03
-           ========================= -->
-
-      <article class="feature-item feature-item--simple">
-
-        <span class="feature-item__number">
-          03
-        </span>
-
-
-        <div
-          class="feature-item__icon"
-          aria-hidden="true"
-        >
-
-          <svg viewBox="0 0 64 64">
-
-            <path
-              d="
-                M16 9h26l8 8v38H16z
-              "
-            />
-
-            <path
-              d="
-                M42 9v10h8
-                M23 28h19
-                M23 35h13
-              "
-            />
-
-            <path
-              class="accent"
-              d="
-                M35 47l14-14 5 5-14 14-7 2z
-              "
-            />
-
-          </svg>
-
-        </div>
-
-
-        <div class="feature-item__content">
-
-          <h3>
-            展示会の目的から、<br>
-            「伝え方」を設計
-          </h3>
-
-          <p class="feature-item__short-copy">
-            目的から逆算し、
-            話す内容と見せ方を設計します。
-          </p>
-
-        </div>
-
-      </article>
-
-    `;
+    list.innerHTML = `<li><b>キャリア事業</b>　自分で道を選ぶ力をつくる<ul class="hm-biz-sub"><li>採用マーケティング</li><li>小学生向けAIスクール</li></ul></li><li><b>コミュニケーション事業</b>　伝える力をつくる<ul class="hm-biz-sub"><li>キャスティング（アナウンサー・モデル）</li><li>広報PR</li><li>研修・スピーチ指導</li></ul></li>`;
 
   };
 
@@ -9259,21 +9011,7 @@ window.HELMIO_TALENTS = [
 
               <dd>
 
-                <ul class="helmio-business-list">
-
-                  <li>
-                    展示会マーケティング事業
-                  </li>
-
-                  <li>
-                    キャスティング事業
-                  </li>
-
-                  <li>
-                    広報・PR事業
-                  </li>
-
-                </ul>
+                <ul class="helmio-business-list"><li><b>キャリア事業</b>　自分で道を選ぶ力をつくる<ul class="hm-biz-sub"><li>採用マーケティング</li><li>小学生向けAIスクール</li></ul></li><li><b>コミュニケーション事業</b>　伝える力をつくる<ul class="hm-biz-sub"><li>キャスティング（アナウンサー・モデル）</li><li>広報PR</li><li>研修・スピーチ指導</li></ul></li></ul>
 
               </dd>
 
@@ -12945,28 +12683,7 @@ window.HELMIO_TALENTS = [
     if (!list) return;
 
 
-    list.innerHTML = `
-
-      <li>
-        展示会マーケティング事業
-      </li>
-
-      <li>
-        キャスティング事業
-      </li>
-
-      <li>
-        採用広報代行・コンテンツ制作
-      </li>
-
-      <li>
-        子ども向けプレゼンテーション教育事業
-        <span class="helmio-business-note">
-          （オンラインスクール運営・教育プログラムのライセンス提供）
-        </span>
-      </li>
-
-    `;
+    list.innerHTML = `<li><b>キャリア事業</b>　自分で道を選ぶ力をつくる<ul class="hm-biz-sub"><li>採用マーケティング</li><li>小学生向けAIスクール</li></ul></li><li><b>コミュニケーション事業</b>　伝える力をつくる<ul class="hm-biz-sub"><li>キャスティング（アナウンサー・モデル）</li><li>広報PR</li><li>研修・スピーチ指導</li></ul></li>`;
 
   };
 
@@ -13392,8 +13109,8 @@ window.HELMIO_TALENTS = [
       if (body) body.innerHTML = c.body + c.link;
     });
   };
-  const talents = [{"id": "asami-niijima", "name": "新島 麻生", "kana": "にいじま あさみ", "englishName": "ASAMI NIIJIMA", "pdf": "asami-niijima-profile.pdf", "cardImage": "S__27566083.jpg", "photos": ["S__27566083.jpg", "S__27672581_0.jpg", "S__27672582_0.jpg"], "summary": "NHKで朝のニュースキャスター、スポーツキャスター、報道リポーターとして経験を重ね、現在はフリーアナウンサーとして活動する一方、企業やブランドのマーケティング・PR支援にも携わる。\n\n大阪・関西万博やJリーグアウォーズなどの大型イベントでは、司会進行、ファシリテーション、インタビューを担当。報道現場で培った情報整理力と、相手の魅力や要点を的確に引き出す発信力を強みに、総裁選候補者へのスピーチ指導にも対応している。\n\n報道、スポーツ、旅番組から企業イベントまで、現場や目的に応じて柔軟に適応し、伝えるべき情報を分かりやすく伝える。", "profile": {"height": "160cm", "birthplace": "大阪府", "bloodType": "O型", "education": "関西学院大学 国際学部", "hobbies": "温泉、お酒", "skills": "ラクロス、ピアノ", "qualifications": "パーソナルカラー診断関連資格"}, "tags": ["ニュース・報道", "リポーター", "企業イベント", "国際イベント", "展示会", "式典", "スポーツ", "トークショー", "広告・企業VP", "スピーチ指導"], "careers": [{"category": "テレビ", "text": "NHK地方局アナウンサー／朝のニュースキャスター・スポーツキャスター・報道フィールドキャスター"}, {"category": "テレビ", "text": "KBS京都 ニュースキャスター"}, {"category": "テレビ", "text": "J:COM『LIVE news』リポーター"}, {"category": "テレビ", "text": "サンテレビ『NEWS×情報キャッチ＋』リポーター"}, {"category": "テレビ", "text": "サンテレビ『日本財団 海と日本PROJECT inひょうご 海LIVE』リポーター"}, {"category": "テレビ", "text": "TOKYO MX『阪急交通社 北海道4日間の旅』リポーター"}, {"category": "テレビ", "text": "BS『ONSEN TABI』リポーター ほか"}, {"category": "リポーター", "text": "笹川平和財団『ブルーエコノミー』現地調査リポート"}, {"category": "リポーター", "text": "Audi『チャージハブ』リポーター"}, {"category": "リポーター", "text": "docomo公式ゴルフコンテンツ『東大ゴルフ』リポーター"}, {"category": "リポーター", "text": "URBAN FUTURES presented by Livedoor リポーター・インタビュアー"}, {"category": "リポーター", "text": "MBSラジオ『ええかげんにせぇ！』リポーター ほか"}, {"category": "CM・企業VP・モデル", "text": "日立ソリューションズ タクシー広告"}, {"category": "CM・企業VP・モデル", "text": "東京インテリア テレビCM"}, {"category": "CM・企業VP・モデル", "text": "KDDI WEB広告・プロモーション映像"}, {"category": "CM・企業VP・モデル", "text": "大正製薬『アライ』WEB広告ナレーション"}, {"category": "CM・企業VP・モデル", "text": "JCB テレビ・インフォマーシャル"}, {"category": "CM・企業VP・モデル", "text": "オンライン家庭教師メガスタ 企業VP"}, {"category": "CM・企業VP・モデル", "text": "オリックス自動車 動画ナビゲーター"}, {"category": "CM・企業VP・モデル", "text": "YA-MAN／ニトリ／セキスイハイム／広告・WEB・店頭ビジュアル"}, {"category": "CM・企業VP・モデル", "text": "さんふらわあ PV・駅サイネージ・パンフレット"}, {"category": "イベント・カンファレンス", "text": "大阪・関西万博 BLUE OCEAN DOME ファシリテーター"}, {"category": "イベント・カンファレンス", "text": "大阪・関西万博 世界海の日特別イベント MatsuriステージMC"}, {"category": "イベント・カンファレンス", "text": "経済産業省主催ピッチコンテスト『アトツギ甲子園』"}, {"category": "イベント・カンファレンス", "text": "経団連主催 大企業経営層・人事担当者向けセミナー"}, {"category": "展示会・式典", "text": "TOYOTAグループ・BMW・OMRON・大塚商会・JTBグループ・Canonなど展示会MC"}, {"category": "展示会・式典", "text": "ZTE Japan 新製品発表会"}, {"category": "展示会・式典", "text": "JTB入社式 2023年〜"}, {"category": "展示会・式典", "text": "商船三井クルーズ×JTB 連携協定発表会"}, {"category": "展示会・式典", "text": "一般財団法人大阪国際経済振興センター30周年記念パーティ"}, {"category": "スポーツ", "text": "Jリーグアウォーズ 2023〜2025 MC"}, {"category": "スポーツ", "text": "ヴィッセル神戸 二冠優勝パーティ 司会"}, {"category": "スポーツ", "text": "セレッソ大阪 パブリックビューイング・選手ステージ進行"}, {"category": "スポーツ", "text": "三井不動産プレゼンツ サッカー日本代表戦パブリックビューイング"}, {"category": "スポーツ", "text": "ダンロップフェニックストーナメント前夜祭"}, {"category": "トークショー", "text": "西野七瀬さん・松下奈緒さん・柴田理恵さん・武井壮さん・佐久間宣之さん・福田正博さんほか"}, {"category": "トークショー", "text": "マセラティ 武井壮さんトークショー"}, {"category": "トークショー", "text": "BMW全国キャラバン・荒聖次ゲストトークショー"}, {"category": "スピーチ・登壇支援", "text": "2024年 総裁選候補者への表現・スピーチ指導"}, {"category": "スピーチ・登壇支援", "text": "国会議員・経営者の演説、登壇、プレゼンテーション支援"}], "youtube": [{"title": "番組リポートを見る", "url": "https://youtu.be/vvq74sqNiKg"}, {"title": "ナレーションを聴く", "url": "https://youtu.be/TTl4rADAoes"}, {"title": "イベント司会を見る", "url": ""}]}, {"id": "seira-minami", "name": "南 青良", "kana": "みなみ せいら", "englishName": "SEIRA MINAMI", "pdf": "seira-minami-profile.pdf", "cardImage": "seira-new.jpeg", "photos": ["seira-new.jpeg", "IMG_5397 (1).jpeg", "CCCC1076.jpeg"], "summary": "幼少期から歌手・女優として表現の世界で活動し、現在はモデル、MC、リポーターとしても幅広く活躍。長年培った表現力と、親しみやすく華やかな存在感を活かし、テレビ、企業イベント、展示会、広告、映像など多様な現場に対応する。ステージ上での進行力に加え、役柄やブランドの世界観を的確に表現できることを強みとする。", "profile": {"height": "160cm", "birthplace": "東京都", "bloodType": "A型", "education": "桜美林大学 卒業", "hobbies": "旅行、釣り、シュノーケリング", "skills": "歌、水泳", "qualifications": "実用英語技能検定 準2級、普通自動車運転免許"}, "tags": ["テレビ", "リポーター", "企業VP", "イベントMC", "カンファレンス", "展示会", "式典", "トークショー", "モデル", "広告"], "careers": [{"category": "テレビ・リポーター", "text": "NHK Eテレ 小学生ボッチャ競技会 進行MC"}, {"category": "テレビ・リポーター", "text": "TBS『Nスタ』出演"}, {"category": "テレビ・リポーター", "text": "J:COM『つながるセブン』『湘南デイリーニュース』"}, {"category": "テレビ・リポーター", "text": "J:COM IBSA柔道 東京国際オープントーナメント"}, {"category": "テレビ・リポーター", "text": "船橋競馬パドック中継・CS放送 平塚競輪・スカパー"}, {"category": "テレビ・リポーター", "text": "FM湘南ナパサ・レディオ湘南『GOOD MORNING』・FMヨコハマ"}, {"category": "広告・企業VP", "text": "積水ハウス 新施設紹介映像"}, {"category": "広告・企業VP", "text": "メディカル・コンシェルジュ 企業説明動画"}, {"category": "広告・企業VP", "text": "大阪中小企業投資育成 デジタルサイネージ映像"}, {"category": "広告・企業VP", "text": "ルーシッドCM・日本政策金融公庫・アクアプラネット MA・ナレーション"}, {"category": "広告・企業VP", "text": "企業紹介映像・サービス紹介映像・ナレーション 多数"}, {"category": "イベント・カンファレンス", "text": "Google Cloud Next Tokyo 2024・2025 MC"}, {"category": "イベント・カンファレンス", "text": "Gartner Symposium・CIO Leadership Forum・Digital Workplace Summit MC"}, {"category": "イベント・カンファレンス", "text": "PwC All Staff Meeting MC"}, {"category": "イベント・カンファレンス", "text": "日経xwoman・日経ヘルス・日経IR関連セミナー"}, {"category": "イベント・カンファレンス", "text": "Panasonic・サントリーホールディングス・デジタルアーツ オンラインイベント"}, {"category": "イベント・カンファレンス", "text": "Googleセミナー・CP＋主催者ステージ・FOODEX 美食女子"}, {"category": "イベント・カンファレンス", "text": "ENEOSパビリオン・大塚商会・freee・セイコーなど企業イベントMC"}, {"category": "イベント・カンファレンス", "text": "NikkeiBP Executive Women カンファレンス・J-MONEYカンファレンス"}, {"category": "展示会・式典", "text": "Japan Mobility Show 2025 主催者ステージMC・ナレーター"}, {"category": "展示会・式典", "text": "東京オートサロン・大阪オートメッセ・国際福祉機器展／SUZUKI"}, {"category": "展示会・式典", "text": "CP＋・Inter BEE・Interop Tokyo・JIMTOF・JASISなど展示会MC"}, {"category": "展示会・式典", "text": "ドラッグストアショー・リテールテック・CEATEC・働き方改革EXPOなど展示会MC"}, {"category": "展示会・式典", "text": "TOYOTA・いすゞ自動車 新車発表会"}, {"category": "展示会・式典", "text": "三菱電機・ウエルシア オープニングイベント・新ブランド発表会"}, {"category": "展示会・式典", "text": "習志野市シルバー人材センター40周年記念式典・企業表彰式・顧客招待イベント"}, {"category": "展示会・式典", "text": "企業表彰式・周年記念式典・新製品発表会 多数"}, {"category": "トークショー", "text": "dynabook35周年イベント／伊沢拓司"}, {"category": "トークショー", "text": "セイコーゴールデングランプリ陸上2024 セイコーブース"}, {"category": "トークショー", "text": "俳優・アスリート・文化人を迎えたトークショー司会"}, {"category": "モデル・広告", "text": "アデランス広告モデル／日本・中国・香港・台湾・タイ・シンガポール展開"}, {"category": "モデル・広告", "text": "日産自動車『SAKURA』紹介動画"}, {"category": "モデル・広告", "text": "SoftBank 広告・新商品発表会モデル"}, {"category": "モデル・広告", "text": "ニトリ ルームウェアモデル"}, {"category": "モデル・広告", "text": "Nikon 和装ウエディング・富士フイルム写真展イメージモデル"}, {"category": "モデル・広告", "text": "オリエンタルランド・ワタミ・第一興商・飛島建設など広告モデル"}, {"category": "モデル・広告", "text": "湘南ガールコンテスト準グランプリ・雑誌表紙・アパレルモデル"}, {"category": "モデル・広告", "text": "TVCM・WEB・スチール・カタログ・ブランドプロモーション出演多数"}], "youtube": [{"title": "企業VPを見る", "url": "https://youtu.be/3G7n4kBCafk"}, {"title": "ナレーションを聴く", "url": ""}, {"title": "イベント司会を見る", "url": ""}]}, {"id": "fumi-murakami", "name": "村上 史", "kana": "むらかみ ふみ", "englishName": "FUMI MURAKAMI", "cardImage": "S__27557921.jpg", "photos": ["S__27557921.jpg"], "summary": "新卒でラジオアナウンサーとしてキャリアをスタート。10年以上にわたり、放送・企業イベント・セミナー・式典・ナレーションなど、多様な現場で経験を重ねてきた。安定した進行力と落ち着き、聞き手に安心感を与える声に定評があり、格式ある式典から親しみやすいステージまで柔軟に対応。保育士資格を活かし、子ども向けイベントでも温かく丁寧な進行を行う。", "profile": {"height": "154cm", "birthplace": "", "bloodType": "O型", "education": "西南学院大学", "hobbies": "鳥と遊ぶ", "skills": "子どもと遊ぶ", "qualifications": "保育士資格"}, "tags": ["司会", "式典", "セミナー", "企業イベント", "インタビュー", "ナレーション", "オンライン配信"], "careers": [{"category": "企業イベント", "text": "企業カンファレンス・セミナー司会"}, {"category": "式典", "text": "表彰式・周年記念式典・開会式進行"}, {"category": "インタビュー", "text": "経営者・有識者・ゲストインタビュー"}, {"category": "ナレーション", "text": "企業映像・紹介映像・イベント映像ナレーション"}, {"category": "オンライン", "text": "オンラインイベント・ライブ配信進行"}, {"category": "その他", "text": "案件内容に合わせた台本読み、アナウンス、ステージ進行"}], "youtube": [{"title": "番組出演を見る", "url": ""}, {"title": "イベント司会を見る", "url": ""}]}, {"id": "asuka-nakashima", "name": "中島 あすか", "kana": "なかしま あすか", "englishName": "ASUKA NAKASHIMA", "pdf": "asuka-nakashima-profile.pdf", "cardImage": "asuka-nakashima.jpg", "photos": ["asuka-nakashima.jpg", "asuka-nakashima-2.jpg", "asuka-nakashima-3.jpg"], "summary": "青山学院大学法学部卒業後、2019年にテレビ岩手へアナウンサーとして入社。情報番組のMC、ニュース、天気・中継・取材リポート、スポーツ中継、ナレーションなど幅広く経験。2025年に退社後は愛知県を拠点に、会社員とアナウンサーの両立で活動している。", "profile": {"height": "", "birthplace": "兵庫県姫路市", "bloodType": "", "education": "青山学院大学 法学部", "hobbies": "サッカー観戦、旅行、御朱印巡り、香り、読書、ドライブ、音楽・映画鑑賞", "skills": "", "qualifications": "世界遺産検定2級、アロマテラピー検定1級"}, "tags": ["テレビ", "情報番組MC", "ニュース", "リポーター", "スポーツ", "ナレーション", "CM"], "careers": [{"category": "テレビ岩手", "text": "「5きげんテレビ」木曜MC／天気・中継・取材リポーター／番組内キャラクター「とんジロー」声"}, {"category": "テレビ岩手", "text": "「5きげんどようび」MC（5年間）"}, {"category": "テレビ岩手", "text": "「ニュースプラス1いわて」企画立案・放送／ストレイトニュース／「ねだらX」ナビゲーター"}, {"category": "スポーツ", "text": "全国高校サッカー選手権岩手県大会決勝 応援席リポーター／いわて盛岡シティマラソン 給水所リポーター／花巻イーハトーブレディース駅伝 ゴール実況"}, {"category": "現在出演", "text": "中京テレビ「PUSH！」リポーター／テレビ岩手「レゴランドジャパン」リポーター（不定期）"}, {"category": "CM", "text": "株式会社ベアレン醸造所／株式会社プロワーカー"}], "youtube": []}, {"id": "airi-yamakita", "name": "山北 愛琳", "kana": "やまきた あいり", "englishName": "AIRI YAMAKITA", "pdf": "airi-yamakita-profile.pdf", "cardImage": "airi-yamakita.jpg", "photos": ["airi-yamakita.jpg", "airi-yamakita-2.jpg", "airi-yamakita-3.jpg"], "summary": "京都女子大学卒業後、証券会社で個人・法人の資産運用に携わり、ファイナンシャルプランナー資格を取得。その後アナウンサーへ転身し、NHK高知放送局・奈良放送局で約10年間、夕方情報番組のキャスターを担当。スタジオMCに加え、自ら取材した内容を生中継やロケリポートで伝えてきた。現在はテレビ出演のほか、式典やステージイベントの司会として活動している。", "profile": {"height": "", "birthplace": "奈良県橿原市", "bloodType": "", "education": "京都女子大学", "hobbies": "ゴルフ（ベストスコア94）、かき氷、奈良案内", "skills": "", "qualifications": "ファイナンシャルプランナー"}, "tags": ["NHK", "キャスター", "リポーター", "生中継", "取材", "司会", "式典", "金融"], "careers": [{"category": "NHK", "text": "高知放送局・奈良放送局で約10年間、夕方情報番組のキャスター"}, {"category": "NHK", "text": "スタジオMCのほか、自ら取材した内容を生中継・ロケリポートで発信"}, {"category": "金融", "text": "証券会社で個人・法人の資産運用に従事"}, {"category": "現在", "text": "テレビ出演／式典・ステージイベントなどの司会"}], "youtube": []}, {"id": "chizuru-hayakawa", "name": "早川 千鶴", "kana": "はやかわ ちづる", "englishName": "CHIZURU HAYAKAWA", "pdf": "chizuru-hayakawa-profile.pdf", "cardImage": "chizuru-hayakawa-main.jpg", "photos": ["chizuru-hayakawa-main.jpg", "chizuru-hayakawa-sub.jpg"], "summary": "早稲田大学創造理工学部に在学しながら、アナウンサー・モデルとして活動。小学館「NEWSポストセブン」ではレギュラーキャスターとして出演し、リポーターやナレーション、イベントMC、ラジオにも活動の幅を広げている。防災士資格を持ち、環境問題を学ぶ理系学生としての視点も強み。", "profile": {"height": "", "birthplace": "埼玉県川越市", "bloodType": "", "education": "早稲田大学 創造理工学部 環境資源工学科 在学", "hobbies": "", "skills": "リポート、インタビュー", "qualifications": "防災士"}, "tags": ["キャスター", "リポーター", "ラジオ", "イベントMC", "モデル", "学生", "防災"], "careers": [{"category": "キャスター", "text": "小学館「NEWSポストセブン」レギュラーキャスター"}, {"category": "リポーター", "text": "キャリゾータイムズ リポーター／TOKYO MX「クラウドダンディ」学生リポーター"}, {"category": "ラジオ", "text": "interfm「CLUB CEO」出演／渋谷クロスFM「おーたPの部屋」出演／インターネットラジオ「地域色彩」MC"}, {"category": "MC", "text": "ベストオブミス埼玉大会／神奈川県警察主催 サギ撲滅キャンペーン／3rd Lab. Future Conference ほか"}, {"category": "モデル・受賞", "text": "Miss University 埼玉 2024 グランプリ／「理系ナビ」2025秋号 表紙モデル／FINEBOYS掲載"}], "youtube": [{"title": "出演動画を見る", "url": "https://youtu.be/XMecVOYFcWk"}]}, {"id": "miku-nakajima", "name": "中嶋 未来", "kana": "なかじま みく", "englishName": "MIKU NAKAJIMA", "pdf": "miku-nakajima-profile.pdf", "cardImage": "miku-nakajima.jpg", "photos": ["miku-nakajima.jpg"], "summary": "上智大学外国語学部英語学科在学。テレビ・ラジオ・イベントでリポーター、MC、キャスターとして活動し、自然体で話せる空気づくりと、相手の思いや魅力を引き出すコミュニケーションを大切にしている。企業取材では学生の目線も生かし、働く人の思いや仕事の魅力を分かりやすく伝える。", "profile": {"height": "", "birthplace": "三重県", "bloodType": "", "education": "上智大学 外国語学部 英語学科", "hobbies": "舞踊（フラメンコ、バレエ、フラダンスなど）", "skills": "糸東流空手 初段（黒帯）", "qualifications": "実用英語技能検定 準1級"}, "tags": ["テレビ", "リポーター", "キャスター", "ラジオ", "イベントMC", "英語", "インタビュー"], "careers": [{"category": "テレビ", "text": "関西テレビ「和牛のギュウギュウ学園」レギュラー／tvk「weather report」メインキャスター"}, {"category": "テレビ", "text": "RSK山陽放送「全力school応援団」リポーター／QAB琉球朝日放送 特番MC／TSSテレビ新広島 特番スペシャルリポーター"}, {"category": "テレビ", "text": "SBC信越放送「キャンたび」レギュラー／メ〜テレ「秋山歌謡祭2024」アフタートークゲスト"}, {"category": "ラジオ", "text": "TOKYO FM「夢叶えるサウナ」／MBSラジオ／FM愛知 アシスタントMC／全国ラジオ番組「愛の和を広げよう」パーソナリティ"}, {"category": "イベントMC", "text": "K-PRO牧場フェス2023／khb東日本放送 開局48周年記念イベント／全日本総合空手道選手権大会／上智大学「海洋資源イベント2024」"}, {"category": "受賞", "text": "2026東海テレビアナウンスコンテスト準グランプリ／Sophian’s contest 2024 グランプリ"}], "youtube": []}, {"id": "mitsuki-yamano", "name": "山野 光希", "kana": "やまの みつき", "englishName": "MITSUKI YAMANO", "pdf": "mitsuki-yamano-profile.pdf", "cardImage": "mitsuki-yamano-main.jpg", "photos": ["mitsuki-yamano-main.jpg", "mitsuki-yamano-sub1.jpg", "mitsuki-yamano-sub2.jpg"], "summary": "ラジオ、テレビ、WEB広告、モデル、演技など幅広いメディアで活動。MBSラジオの番組出演やラジオパーソナリティの経験を持ち、明るく親しみやすいキャラクターを活かして、トークからモデル・映像出演まで柔軟に対応する。", "profile": {"height": "161cm", "birthplace": "東京都", "bloodType": "", "education": "", "hobbies": "旅行、動画編集、デジカメ、飲食店・カフェ巡り、サスペンスドラマ鑑賞", "skills": "ソフトテニス、フラフープ、チアダンス", "qualifications": "TOEIC 720点、普通自動車運転免許"}, "tags": ["ラジオ", "テレビ", "パーソナリティ", "モデル", "WEB広告", "演技", "イベント"], "careers": [{"category": "ラジオ", "text": "MBSラジオ「オレたちゴチャ・まぜっ！〜集まれヤンヤン〜立志篇」レギュラー出演"}, {"category": "ラジオ", "text": "MBSラジオ「イマドキッ キャンパスナイト supported by dazzlin」／「アッパレやってまーす！〜土曜日です〜 加藤面接」出演"}, {"category": "ラジオ", "text": "ふくろうFM ラジオパーソナリティ（2025年9月〜）"}, {"category": "テレビ", "text": "MBS毎日放送「アプデしてる？」出演／新潟ラジオ・テレビ出演"}, {"category": "WEB広告・モデル", "text": "ジョブメドレー／アイドルbyやまと／ノエビア／マトメージュ／帝京大学 ほか"}, {"category": "演技", "text": "映画・テレビドラマ・WEB動画など出演"}, {"category": "その他", "text": "ミスサークルコンテスト2024審査員特別賞／第11代有田みかん大使／超十代ULTRA TEENS FES 2025ランウェイ"}], "youtube": []}, {"id": "rika-hayakawa", "name": "早川 里香", "kana": "はやかわ りか", "englishName": "RIKA HAYAKAWA", "pdf": "rika-hayakawa-profile.pdf", "cardImage": "rika-hayakawa-main.jpg", "photos": ["rika-hayakawa-main.jpg", "rika-hayakawa-work1.jpg", "rika-hayakawa-work2.jpg"], "summary": "理系メーカーでの開発職を経てMCへ転身。展示会・企業イベント・式典・スポーツイベントなど幅広い現場で司会を担当。技術系・BtoBイベントを得意とし、落ち着いた進行と臨機応変な対応力を強みとする。展示会プレゼンテーション、セミナー、記者発表会、インタビュー、リポート、ライブ配信、ナレーションまで幅広く対応。", "profile": {"height": "160cm", "birthplace": "鹿児島県", "bloodType": "", "education": "", "hobbies": "", "skills": "", "qualifications": "英検準2級、漢検準2級、数検2級"}, "tags": ["企業イベント", "展示会", "式典", "セミナー", "記者発表会", "トークショー", "インタビュー", "リポーター", "ライブ配信", "ナレーション", "BtoB"], "careers": [{"category": "式典・表彰式", "text": "EBARA WAVE アリーナおおた 新名称記念式典"}, {"category": "式典・表彰式", "text": "港区スポーツ推進委員60周年記念事業"}, {"category": "式典・表彰式", "text": "ナミテクノロジージャパン 設立1周年・新製品発表会"}, {"category": "式典・表彰式", "text": "自衛隊セレモニー 司会進行・インタビュー"}, {"category": "式典・表彰式", "text": "取手競輪FⅠ・伊東温泉競輪FⅠ 表彰式"}, {"category": "セミナー", "text": "Care Show Japan／越境セミナー／IT企業セミナー／イーコマースフェア東京／大塚商会セミナー"}, {"category": "イベント", "text": "フジタ技術フェア／埼玉モビリティフェア／My Yamaha motorcycle エキシビジョン"}, {"category": "イベント", "text": "Bayfm サマーキャンペーン／サイクルアートフェスティバル／INFLUENCER’S EXPO リポーター・司会"}, {"category": "展示会・ナレーター", "text": "CEATEC デルタ電子／Inter BEE NEC／リテールテック NEC／ENEX IHI"}, {"category": "展示会・ナレーター", "text": "モビリティショー パナソニック／東京おもちゃショー タカラトミー／内視鏡学会 富士フイルムメディカル"}, {"category": "展示会・ナレーター", "text": "SEMICON 日本精工／下水道展 パルテム技術協会／人とクルマのテクノロジー展 ヌヴォトンテクノロジージャパン"}, {"category": "展示会・ナレーター", "text": "テクノフロンティア・国際物流展 シナノケンシ／TOKYO PACK レンゴー ほか"}, {"category": "トークショー", "text": "サイクルアートフェスティバル／自衛官合同企業説明会／映画「レンタル家族」舞台挨拶"}, {"category": "テレビ・配信", "text": "松阪・富山ミッドナイト競輪 CS中継司会／競輪グランプリ・立川競輪などCS中継アシスタント・リポーター"}, {"category": "テレビ・配信", "text": "ABEMA 競輪・オートレース／伊勢崎オートレース公式／松山競輪 ほか"}, {"category": "MA・ナレーション", "text": "タカラトミーアーツ／横浜市観光局／パーフェクトワン ほか"}, {"category": "MA・ナレーション", "text": "ヌヴォトンテクノロジージャパン 会社紹介PV"}], "youtube": []}, {"id": "yurie-imai", "name": "今井 友理恵", "kana": "いまい ゆりえ", "englishName": "YURIE IMAI", "pdf": "", "cardImage": "yurie-imai-main.png", "photos": ["yurie-imai-main.png", "yurie-imai-full.png", "yurie-imai-sub.png"], "summary": "1993年11月24日生まれ、岩手県盛岡市出身。慶應義塾大学法学部政治学科卒業後、石川テレビにアナウンサーとして入社。5年間にわたり、平日朝の情報番組を中心に、ニュース、スポーツ、音楽番組、バラエティ、中継、インタビューなど幅広い現場を経験した。\n\n緊急の全国中継や著名人との共演など、臨機応変な対応が求められる現場も多数担当。2021年よりフリーアナウンサーとして、企業イベント、記者発表会、式典、セミナー、ラジオなどを中心に活動している。\n\n情報番組で培った安定した進行力と、ゲストの魅力を自然に引き出すコミュニケーション力を強みに、フォーマルな企業イベントからトークセッションまで幅広く対応する。", "profile": {"height": "164cm", "birthplace": "岩手県盛岡市", "bloodType": "", "education": "慶應義塾大学 法学部 政治学科", "hobbies": "海外旅行、ドラマ鑑賞、お酒、ダンス", "skills": "たくさん食べる、方言の使い分け、早起き", "qualifications": "SSI認定 日本酒ナビゲーター、世界遺産検定2級"}, "tags": ["元局アナウンサー", "情報番組", "ニュース・報道", "企業イベント", "記者発表会", "式典", "カンファレンス", "トークセッション", "ラジオ", "スポーツ", "インタビュー"], "careers": [{"category": "現在出演", "text": "FM yokohama「YOKOHAMA My Choice!」DJ"}, {"category": "現在出演", "text": "LuckyFM「ダイバーシティニュース」キャスター"}, {"category": "現在出演", "text": "グローバルウェイ「Next DX Leader」MC"}, {"category": "石川テレビ", "text": "アナウンサーとして5年間在籍。平日朝の情報番組を中心に、報道・バラエティ・スポーツ・音楽番組などを担当"}, {"category": "石川テレビ", "text": "「石川さん情報Live リフレッシュ」"}, {"category": "石川テレビ", "text": "「石川さんLive News it」"}, {"category": "石川テレビ", "text": "「ボクシング 拳の嵐」"}, {"category": "石川テレビ", "text": "「石川県ジュニアサッカー大会」／ゲスト：鈴木隆行"}, {"category": "石川テレビ", "text": "音楽情報番組「N-18凸」／Da-iCE、フジファブリックほかインタビュー"}, {"category": "石川テレビ", "text": "「池上彰が徹底解説！あなたの知らない石川の今」"}, {"category": "テレビ・全国放送", "text": "フジテレビ「めざましテレビ」"}, {"category": "テレビ・全国放送", "text": "フジテレビ「FNS27時間テレビ にほんのスポーツは強いっ！」"}, {"category": "テレビ・全国放送", "text": "フジテレビ「直撃LIVE グッディ！」／「バイキング」／「国分太一のおさんぽジャパン」"}, {"category": "テレビ・全国放送", "text": "FNS北陸「ぐっさんの北陸3県どんぶりハンター！」"}, {"category": "テレビ・全国放送", "text": "FNS北陸「TKOが北陸暮らしの外国人と出会った」／「JOY×北陸のご長寿さんマジRESPECT！」"}, {"category": "テレビ・全国放送", "text": "BSフジ「わがまま！気まま！旅気分」／つるの剛士とロケ共演"}, {"category": "テレビ・全国放送", "text": "関西テレビ「にじいろジーン」／ガレッジセールとロケ共演"}, {"category": "企業イベント・記者発表会", "text": "興和株式会社 大谷翔平選手 新CM発表会"}, {"category": "企業イベント・記者発表会", "text": "デル・テクノロジーズ株式会社 Dell XPS 13 記者発表会／ゲスト：渋谷凪咲"}, {"category": "企業イベント・記者発表会", "text": "株式会社PR TIMES 食べ物語 AWARDS & 試食会／プレスリリースアワード2023"}, {"category": "企業イベント・記者発表会", "text": "メルクバイオファーマ株式会社 オンラインシンポジウム／ゲスト：安田美沙子"}, {"category": "企業イベント・記者発表会", "text": "JR東海「いざいざ奈良」キャンペーンイベント"}, {"category": "企業イベント・記者発表会", "text": "NTTコミュニケーションズ 営業担当向けセミナー"}, {"category": "企業イベント・記者発表会", "text": "パーソル プロセス＆テクノロジー 社員総会"}, {"category": "企業イベント・記者発表会", "text": "マイナビ 社内新規事業 最終プレゼンテーション＆表彰式"}, {"category": "企業イベント・記者発表会", "text": "2024年 日本アクア決起大会 表彰式・懇親パーティー"}, {"category": "企業イベント・記者発表会", "text": "住友商事グローバルメタルズ 第3回浮体式洋上風力発電カンファレンス"}, {"category": "企業イベント・記者発表会", "text": "大興電子通信 エグゼクティブセミナー"}, {"category": "企業イベント・記者発表会", "text": "スターツ出版 オズモール×コート・デュ・ローヌ ワインパーティー"}, {"category": "イベントMC", "text": "石川さんカーニバル 2016〜2020／じゅんいちダビッドソン、アルコ＆ピースほか"}, {"category": "イベントMC", "text": "kimono佳扇 きものパーティー2020／ゲスト：市川由紀乃"}, {"category": "イベントMC", "text": "フォーエイト メジャーデビュー記念ミニライブイベント"}, {"category": "イベントMC", "text": "Honda Kids 親子向け体験型オンラインイベント／ゲスト：デカキン"}, {"category": "イベントMC", "text": "ダリア ヘアコンテスト D-CONTEST2022 -next generation- FINAL"}, {"category": "イベントMC", "text": "第41回 関東誠鏡会 総会・懇親会"}, {"category": "イベントMC", "text": "ダイヤモンド・プレミアム 3周年イベント オンラインセミナー"}, {"category": "トークセッション共演", "text": "高城れに／渋谷凪咲／髙橋ひかる／黒川友香／安田美沙子／休井美郷／角田夏実／笠原将弘／きじまりゅうた／太田賢一／フォーエイト／ロッチ／アルコ＆ピース／ほいけんた／そいつどいつ／鈴木隆行 ほか"}, {"category": "TV・ラジオ インタビュー", "text": "相川七瀬／役所広司／池松壮亮／仲野太賀／利重剛／伊東蒼／黒崎煌代／バッドボーイズ清人／フジファブリック／TOTALFAT ほか"}, {"category": "TVロケ共演", "text": "ぐっさん／つるの剛士／JOY／ガレッジセール／TKO／Da-iCE／寺田真二郎／国分太一 ほか"}], "youtube": []}, {"id": "maiko-tojo", "name": "東條 麻依子", "kana": "", "englishName": "MAIKO TOJO", "pdf": "", "cardImage": "maiko-tojo-main.png", "photos": ["maiko-tojo-main.png", "maiko-tojo-sub1.jpg", "maiko-tojo-full.png", "maiko-tojo-radio.png"], "summary": "同志社大学経済学部卒業後、2018年にテレビせとうちへ入社。8年間、局アナウンサーとして報道・経済・スポーツ番組を担当した。報道番組「TSCnews5」のキャスターを経て、経済番組「プライド せとうち経済のチカラ」では6年間にわたりMC・ディレクターを担当。200人を超える経営者への取材・対談を経験している。\n\n企業の事業内容を紹介するだけでなく、挑戦の背景や働く人の思いまで掘り下げるインタビューを得意とし、経営者との対談やシンポジウムでは、相手の言葉を受けて次の問いにつなげるファシリテーションを行う。\n\nスポーツ分野では2022年からファジアーノ岡山の実況を担当。2024年にはクラブ史上初となるJ1昇格の瞬間を実況。企業イベント、式典、トークショーから経済・スポーツまで、内容を理解したうえで安定した進行に対応する。", "profile": {"height": "", "birthplace": "", "bloodType": "", "education": "同志社大学 経済学部", "hobbies": "", "skills": "経営者インタビュー、ファシリテーション、スポーツ実況", "qualifications": ""}, "tags": ["元局アナウンサー", "経済番組", "ニュース・報道", "企業イベント", "式典", "トークショー", "ファシリテーション", "経営者インタビュー", "スポーツ実況", "ナレーション"], "careers": [{"category": "テレビせとうち", "text": "2018年入社。8年間、局アナウンサーとして報道・経済・スポーツ番組を担当"}, {"category": "テレビせとうち", "text": "「TSCnews5」キャスター（2018年〜2019年）"}, {"category": "テレビせとうち", "text": "「プライド せとうち経済のチカラ」MC・ディレクター（2020年〜2026年）"}, {"category": "テレビせとうち", "text": "「スタートアップテラス 集まれ！せとうち未来人」"}, {"category": "テレビせとうち", "text": "「LBS ザ・フォーラムせとうち in 岡山2025」"}, {"category": "テレビせとうち", "text": "「せとうち企業対決！困っている人を助けるものづくり選手権」"}, {"category": "テレビせとうち", "text": "「ジモサーチ 津山編」"}, {"category": "テレビせとうち", "text": "「みんなの岡山県議会」"}, {"category": "経済・企業取材", "text": "経済番組で6年間、MC・ディレクターとして200人を超える経営者を取材"}, {"category": "経済・企業取材", "text": "地元経営者との対談・討論でファシリテーターを担当し、経営戦略や地域経済について議論を進行"}, {"category": "スポーツ実況", "text": "ファジアーノ岡山 実況生中継"}, {"category": "スポーツ実況", "text": "実況16試合を担当。2024年、クラブ史上初となるJ1昇格の瞬間を実況"}, {"category": "式典・企業イベント", "text": "英田エンジニアリング 50周年式典"}, {"category": "式典・企業イベント", "text": "大松精機 赤磐工場竣工式 オープニングセレモニー＆トークショー"}, {"category": "式典・企業イベント", "text": "つなぐ・はばたく青年経済人シンポジウム"}, {"category": "式典・企業イベント", "text": "マルイ協力会 第29回総会＆トークショー"}, {"category": "式典・企業イベント", "text": "日本トリム Presents 第14回全国女子選抜フットサル大会"}, {"category": "ファシリテーション", "text": "シンポジウムや企業対談で、相手の回答を受けて問いを重ね、新たな視点や思いを引き出す進行を担当"}, {"category": "ナレーション", "text": "映像の展開や音楽の流れに合わせ、間や抑揚を意識したナレーション収録に対応"}], "youtube": []}];
-  const cardsHtml = "\n\n      <section class=\"talent-group\" aria-labelledby=\"broadcast-professionals-title\">\n\n        <p class=\"talent-group__eyebrow\">\n          BROADCAST PROFESSIONALS\n        </p>\n\n        <h3 class=\"talent-group__title\" id=\"broadcast-professionals-title\">\n          元局アナウンサー・放送経験豊富なプロフェッショナル\n        </h3>\n\n        <p class=\"talent-group__lead\">\n          ニュース・情報番組・リポート・大型イベント・式典など、\n          放送と現場の両方で経験を積んだ\n          プロフェッショナルです。\n        </p>\n\n\n        <div class=\"talent-cards\n          talent-cards--group\">\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"asami-niijima\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          ASAMI NIIJIMA\n        </span>\n\n        <img alt=\"新島 麻生\" loading=\"lazy\" src=\"S__27566083.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          新島 麻生\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          スポーツとビジネスに強いアナウンサー\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"fumi-murakami\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          FUMI MURAKAMI\n        </span>\n\n        <img alt=\"村上 史\" loading=\"lazy\" src=\"S__27557921.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          村上 史\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          ラジオアナ→NHK。実力と親しみやすさ\n        </p>\n\n      </div>\n\n    </button><button type=\"button\" class=\"talent-card\" aria-haspopup=\"dialog\" data-talent-id=\"yurie-imai\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          YURIE IMAI\n        </span>\n\n        <img src=\"yurie-imai-main.png\" alt=\"今井 友理恵\" loading=\"lazy\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          今井 友理恵\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          石川テレビ5年。\n          報道×イベントの安定進行\n        </p>\n\n      </div>\n\n    </button><button type=\"button\" class=\"talent-card\" aria-haspopup=\"dialog\" data-talent-id=\"maiko-tojo\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          MAIKO TOJO\n        </span>\n\n        <img src=\"maiko-tojo-main.png\" alt=\"東條 麻依子\" loading=\"lazy\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          東條 麻依子\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          経済番組MC6年。\n          経営者の本音を引き出す進行力\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"asuka-nakashima\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          ASUKA NAKASHIMA\n        </span>\n\n        <img alt=\"中島 あすか\" loading=\"lazy\" src=\"asuka-nakashima.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          中島 あすか\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          情報番組MC5年、民放仕込みのライブ感\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"airi-yamakita\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          AIRI YAMAKITA\n        </span>\n\n        <img alt=\"山北 愛琳\" loading=\"lazy\" src=\"airi-yamakita.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          山北 愛琳\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          NHK約10年。金融に強いキャスター\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    \n\n  \n\n        </div>\n\n      </section>\n\n\n\n      <section class=\"talent-group\" aria-labelledby=\"pro-mc-title\">\n\n        <p class=\"talent-group__eyebrow\">\n          PROFESSIONAL MC / NARRATOR\n        </p>\n\n\n        <h3 class=\"talent-group__title\" id=\"pro-mc-title\">\n          実績と対応力をもとに選定した、\n          プロMC・ナレーター\n        </h3>\n\n\n        <p class=\"talent-group__lead\">\n          企業イベント・展示会・式典・セミナーなど、\n          幅広い現場経験を持つ\n          プロフェッショナルを厳選。\n          進行力、表現力、現場対応力を備えた\n          人材をご提案します。\n        </p>\n\n\n        <div class=\"talent-cards\n          talent-cards--group\">\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"seira-minami\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          SEIRA MINAMI\n        </span>\n\n        <img alt=\"南 青良\" loading=\"lazy\" src=\"seira-new.jpeg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          南 青良\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          女優出身。信頼感、清潔感のある端正な進行\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"rika-hayakawa\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          RIKA HAYAKAWA\n        </span>\n\n        <img alt=\"早川 里香\" loading=\"lazy\" src=\"rika-hayakawa-main.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          早川 里香\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          安定感でリピートされるBtoBイベントMC\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n        </div>\n\n      </section>\n\n\n\n      <section class=\"talent-group\n        talent-group--young\" aria-labelledby=\"young-media-title\">\n\n        <p class=\"talent-group__eyebrow\">\n          NEXT GENERATION\n        </p>\n\n\n        <h3 class=\"talent-group__title\" id=\"young-media-title\">\n          ラジオ・キャスターなど、\n          メディア経験豊富な若手人材\n        </h3>\n\n\n        <p class=\"talent-group__lead\">\n          テレビ・ラジオ・リポート・イベントMCなどの\n          経験を持つ、\n          次世代のメディア人材です。\n        </p>\n\n\n        <div class=\"talent-cards\n          talent-cards--group\">\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"chizuru-hayakawa\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          CHIZURU HAYAKAWA\n        </span>\n\n        <img alt=\"早川 千鶴\" loading=\"lazy\" src=\"chizuru-hayakawa-main.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          早川 千鶴\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          現役早稲田リケジョ×防災士キャスター\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"miku-nakajima\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          MIKU NAKAJIMA\n        </span>\n\n        <img alt=\"中嶋 未来\" loading=\"lazy\" src=\"miku-nakajima.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          中嶋 未来\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          漫才準V×アナウンス準グランプリ\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"mitsuki-yamano\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          MITSUKI YAMANO\n        </span>\n\n        <img alt=\"山野 光希\" loading=\"lazy\" src=\"mitsuki-yamano-main.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          山野 光希\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          MBSラジオ×モデル、華のあるマルチ人材\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n        </div>\n\n      </section>\n\n    ";
+  const talents = [{"id": "asami-niijima", "name": "新島 麻生", "kana": "にいじま あさみ", "englishName": "ASAMI NIIJIMA", "pdf": "asami-niijima-profile.pdf", "cardImage": "niijima-suit.jpg", "photos": ["niijima-suit.jpg", "S__27672581_0.jpg", "S__27672582_0.jpg"], "summary": "NHKで朝のニュースキャスター、スポーツキャスター、報道リポーターとして経験を重ね、現在はフリーアナウンサーとして活動する一方、企業やブランドのマーケティング・PR支援にも携わる。\n\n大阪・関西万博やJリーグアウォーズなどの大型イベントでは、司会進行、ファシリテーション、インタビューを担当。報道現場で培った情報整理力と、相手の魅力や要点を的確に引き出す発信力を強みに、総裁選候補者へのスピーチ指導にも対応している。\n\n報道、スポーツ、旅番組から企業イベントまで、現場や目的に応じて柔軟に適応し、伝えるべき情報を分かりやすく伝える。", "profile": {"height": "160cm", "birthplace": "大阪府", "bloodType": "O型", "education": "関西学院大学 国際学部", "hobbies": "温泉、お酒", "skills": "ラクロス、ピアノ", "qualifications": "パーソナルカラー診断関連資格"}, "tags": ["ニュース・報道", "リポーター", "企業イベント", "国際イベント", "展示会", "式典", "スポーツ", "トークショー", "広告・企業VP", "スピーチ指導"], "careers": [{"category": "テレビ", "text": "NHK地方局アナウンサー／朝のニュースキャスター・スポーツキャスター・報道フィールドキャスター"}, {"category": "テレビ", "text": "KBS京都 ニュースキャスター"}, {"category": "テレビ", "text": "J:COM『LIVE news』リポーター"}, {"category": "テレビ", "text": "サンテレビ『NEWS×情報キャッチ＋』リポーター"}, {"category": "テレビ", "text": "サンテレビ『日本財団 海と日本PROJECT inひょうご 海LIVE』リポーター"}, {"category": "テレビ", "text": "TOKYO MX『阪急交通社 北海道4日間の旅』リポーター"}, {"category": "テレビ", "text": "BS『ONSEN TABI』リポーター ほか"}, {"category": "リポーター", "text": "笹川平和財団『ブルーエコノミー』現地調査リポート"}, {"category": "リポーター", "text": "Audi『チャージハブ』リポーター"}, {"category": "リポーター", "text": "docomo公式ゴルフコンテンツ『東大ゴルフ』リポーター"}, {"category": "リポーター", "text": "URBAN FUTURES presented by Livedoor リポーター・インタビュアー"}, {"category": "リポーター", "text": "MBSラジオ『ええかげんにせぇ！』リポーター ほか"}, {"category": "CM・企業VP・モデル", "text": "日立ソリューションズ タクシー広告"}, {"category": "CM・企業VP・モデル", "text": "東京インテリア テレビCM"}, {"category": "CM・企業VP・モデル", "text": "KDDI WEB広告・プロモーション映像"}, {"category": "CM・企業VP・モデル", "text": "大正製薬『アライ』WEB広告ナレーション"}, {"category": "CM・企業VP・モデル", "text": "JCB テレビ・インフォマーシャル"}, {"category": "CM・企業VP・モデル", "text": "オンライン家庭教師メガスタ 企業VP"}, {"category": "CM・企業VP・モデル", "text": "オリックス自動車 動画ナビゲーター"}, {"category": "CM・企業VP・モデル", "text": "YA-MAN／ニトリ／セキスイハイム／広告・WEB・店頭ビジュアル"}, {"category": "CM・企業VP・モデル", "text": "さんふらわあ PV・駅サイネージ・パンフレット"}, {"category": "イベント・カンファレンス", "text": "大阪・関西万博 BLUE OCEAN DOME ファシリテーター"}, {"category": "イベント・カンファレンス", "text": "大阪・関西万博 世界海の日特別イベント MatsuriステージMC"}, {"category": "イベント・カンファレンス", "text": "経済産業省主催ピッチコンテスト『アトツギ甲子園』"}, {"category": "イベント・カンファレンス", "text": "経団連主催 大企業経営層・人事担当者向けセミナー"}, {"category": "展示会・式典", "text": "TOYOTAグループ・BMW・OMRON・大塚商会・JTBグループ・Canonなど展示会MC"}, {"category": "展示会・式典", "text": "ZTE Japan 新製品発表会"}, {"category": "展示会・式典", "text": "JTB入社式 2023年〜"}, {"category": "展示会・式典", "text": "商船三井クルーズ×JTB 連携協定発表会"}, {"category": "展示会・式典", "text": "一般財団法人大阪国際経済振興センター30周年記念パーティ"}, {"category": "スポーツ", "text": "Jリーグアウォーズ 2023〜2025 MC"}, {"category": "スポーツ", "text": "ヴィッセル神戸 二冠優勝パーティ 司会"}, {"category": "スポーツ", "text": "セレッソ大阪 パブリックビューイング・選手ステージ進行"}, {"category": "スポーツ", "text": "三井不動産プレゼンツ サッカー日本代表戦パブリックビューイング"}, {"category": "スポーツ", "text": "ダンロップフェニックストーナメント前夜祭"}, {"category": "トークショー", "text": "西野七瀬さん・松下奈緒さん・柴田理恵さん・武井壮さん・佐久間宣之さん・福田正博さんほか"}, {"category": "トークショー", "text": "マセラティ 武井壮さんトークショー"}, {"category": "トークショー", "text": "BMW全国キャラバン・荒聖次ゲストトークショー"}, {"category": "スピーチ・登壇支援", "text": "2024年 総裁選候補者への表現・スピーチ指導"}, {"category": "スピーチ・登壇支援", "text": "国会議員・経営者の演説、登壇、プレゼンテーション支援"}], "youtube": [{"title": "番組リポートを見る", "url": "https://youtu.be/vvq74sqNiKg"}, {"title": "ナレーションを聴く", "url": "https://youtu.be/TTl4rADAoes"}, {"title": "イベント司会を見る", "url": ""}]}, {"id": "seira-minami", "name": "南 青良", "kana": "みなみ せいら", "englishName": "SEIRA MINAMI", "pdf": "seira-minami-profile.pdf", "cardImage": "seira-new.jpeg", "photos": ["seira-new.jpeg", "IMG_5397 (1).jpeg", "CCCC1076.jpeg"], "summary": "幼少期から歌手・女優として表現の世界で活動し、現在はモデル、MC、リポーターとしても幅広く活躍。長年培った表現力と、親しみやすく華やかな存在感を活かし、テレビ、企業イベント、展示会、広告、映像など多様な現場に対応する。ステージ上での進行力に加え、役柄やブランドの世界観を的確に表現できることを強みとする。", "profile": {"height": "160cm", "birthplace": "東京都", "bloodType": "A型", "education": "桜美林大学 卒業", "hobbies": "旅行、釣り、シュノーケリング", "skills": "歌、水泳", "qualifications": "実用英語技能検定 準2級、普通自動車運転免許"}, "tags": ["テレビ", "リポーター", "企業VP", "イベントMC", "カンファレンス", "展示会", "式典", "トークショー", "モデル", "広告"], "careers": [{"category": "テレビ・リポーター", "text": "NHK Eテレ 小学生ボッチャ競技会 進行MC"}, {"category": "テレビ・リポーター", "text": "TBS『Nスタ』出演"}, {"category": "テレビ・リポーター", "text": "J:COM『つながるセブン』『湘南デイリーニュース』"}, {"category": "テレビ・リポーター", "text": "J:COM IBSA柔道 東京国際オープントーナメント"}, {"category": "テレビ・リポーター", "text": "船橋競馬パドック中継・CS放送 平塚競輪・スカパー"}, {"category": "テレビ・リポーター", "text": "FM湘南ナパサ・レディオ湘南『GOOD MORNING』・FMヨコハマ"}, {"category": "広告・企業VP", "text": "積水ハウス 新施設紹介映像"}, {"category": "広告・企業VP", "text": "メディカル・コンシェルジュ 企業説明動画"}, {"category": "広告・企業VP", "text": "大阪中小企業投資育成 デジタルサイネージ映像"}, {"category": "広告・企業VP", "text": "ルーシッドCM・日本政策金融公庫・アクアプラネット MA・ナレーション"}, {"category": "広告・企業VP", "text": "企業紹介映像・サービス紹介映像・ナレーション 多数"}, {"category": "イベント・カンファレンス", "text": "Google Cloud Next Tokyo 2024・2025 MC"}, {"category": "イベント・カンファレンス", "text": "Gartner Symposium・CIO Leadership Forum・Digital Workplace Summit MC"}, {"category": "イベント・カンファレンス", "text": "PwC All Staff Meeting MC"}, {"category": "イベント・カンファレンス", "text": "日経xwoman・日経ヘルス・日経IR関連セミナー"}, {"category": "イベント・カンファレンス", "text": "Panasonic・サントリーホールディングス・デジタルアーツ オンラインイベント"}, {"category": "イベント・カンファレンス", "text": "Googleセミナー・CP＋主催者ステージ・FOODEX 美食女子"}, {"category": "イベント・カンファレンス", "text": "ENEOSパビリオン・大塚商会・freee・セイコーなど企業イベントMC"}, {"category": "イベント・カンファレンス", "text": "NikkeiBP Executive Women カンファレンス・J-MONEYカンファレンス"}, {"category": "展示会・式典", "text": "Japan Mobility Show 2025 主催者ステージMC・ナレーター"}, {"category": "展示会・式典", "text": "東京オートサロン・大阪オートメッセ・国際福祉機器展／SUZUKI"}, {"category": "展示会・式典", "text": "CP＋・Inter BEE・Interop Tokyo・JIMTOF・JASISなど展示会MC"}, {"category": "展示会・式典", "text": "ドラッグストアショー・リテールテック・CEATEC・働き方改革EXPOなど展示会MC"}, {"category": "展示会・式典", "text": "TOYOTA・いすゞ自動車 新車発表会"}, {"category": "展示会・式典", "text": "三菱電機・ウエルシア オープニングイベント・新ブランド発表会"}, {"category": "展示会・式典", "text": "習志野市シルバー人材センター40周年記念式典・企業表彰式・顧客招待イベント"}, {"category": "展示会・式典", "text": "企業表彰式・周年記念式典・新製品発表会 多数"}, {"category": "トークショー", "text": "dynabook35周年イベント／伊沢拓司"}, {"category": "トークショー", "text": "セイコーゴールデングランプリ陸上2024 セイコーブース"}, {"category": "トークショー", "text": "俳優・アスリート・文化人を迎えたトークショー司会"}, {"category": "モデル・広告", "text": "アデランス広告モデル／日本・中国・香港・台湾・タイ・シンガポール展開"}, {"category": "モデル・広告", "text": "日産自動車『SAKURA』紹介動画"}, {"category": "モデル・広告", "text": "SoftBank 広告・新商品発表会モデル"}, {"category": "モデル・広告", "text": "ニトリ ルームウェアモデル"}, {"category": "モデル・広告", "text": "Nikon 和装ウエディング・富士フイルム写真展イメージモデル"}, {"category": "モデル・広告", "text": "オリエンタルランド・ワタミ・第一興商・飛島建設など広告モデル"}, {"category": "モデル・広告", "text": "湘南ガールコンテスト準グランプリ・雑誌表紙・アパレルモデル"}, {"category": "モデル・広告", "text": "TVCM・WEB・スチール・カタログ・ブランドプロモーション出演多数"}], "youtube": [{"title": "企業VPを見る", "url": "https://youtu.be/3G7n4kBCafk"}, {"title": "ナレーションを聴く", "url": ""}, {"title": "イベント司会を見る", "url": ""}]}, {"id": "fumi-murakami", "name": "村上 史", "kana": "むらかみ ふみ", "englishName": "FUMI MURAKAMI", "cardImage": "S__27557921.jpg", "photos": ["S__27557921.jpg"], "summary": "新卒でラジオアナウンサーとしてキャリアをスタート。10年以上にわたり、放送・企業イベント・セミナー・式典・ナレーションなど、多様な現場で経験を重ねてきた。安定した進行力と落ち着き、聞き手に安心感を与える声に定評があり、格式ある式典から親しみやすいステージまで柔軟に対応。保育士資格を活かし、子ども向けイベントでも温かく丁寧な進行を行う。", "profile": {"height": "154cm", "birthplace": "", "bloodType": "O型", "education": "西南学院大学", "hobbies": "鳥と遊ぶ", "skills": "子どもと遊ぶ", "qualifications": "保育士資格"}, "tags": ["司会", "式典", "セミナー", "企業イベント", "インタビュー", "ナレーション", "オンライン配信"], "careers": [{"category": "企業イベント", "text": "企業カンファレンス・セミナー司会"}, {"category": "式典", "text": "表彰式・周年記念式典・開会式進行"}, {"category": "インタビュー", "text": "経営者・有識者・ゲストインタビュー"}, {"category": "ナレーション", "text": "企業映像・紹介映像・イベント映像ナレーション"}, {"category": "オンライン", "text": "オンラインイベント・ライブ配信進行"}, {"category": "その他", "text": "案件内容に合わせた台本読み、アナウンス、ステージ進行"}], "youtube": [{"title": "番組出演を見る", "url": ""}, {"title": "イベント司会を見る", "url": ""}]}, {"id": "asuka-nakashima", "name": "中島 あすか", "kana": "なかしま あすか", "englishName": "ASUKA NAKASHIMA", "pdf": "asuka-nakashima-profile.pdf", "cardImage": "asuka-nakashima.jpg", "photos": ["asuka-nakashima.jpg", "asuka-nakashima-2.jpg", "asuka-nakashima-3.jpg"], "summary": "青山学院大学法学部卒業後、2019年にテレビ岩手へアナウンサーとして入社。情報番組のMC、ニュース、天気・中継・取材リポート、スポーツ中継、ナレーションなど幅広く経験。2025年に退社後は愛知県を拠点に、会社員とアナウンサーの両立で活動している。", "profile": {"height": "", "birthplace": "兵庫県姫路市", "bloodType": "", "education": "青山学院大学 法学部", "hobbies": "サッカー観戦、旅行、御朱印巡り、香り、読書、ドライブ、音楽・映画鑑賞", "skills": "", "qualifications": "世界遺産検定2級、アロマテラピー検定1級"}, "tags": ["テレビ", "情報番組MC", "ニュース", "リポーター", "スポーツ", "ナレーション", "CM"], "careers": [{"category": "テレビ岩手", "text": "「5きげんテレビ」木曜MC／天気・中継・取材リポーター／番組内キャラクター「とんジロー」声"}, {"category": "テレビ岩手", "text": "「5きげんどようび」MC（5年間）"}, {"category": "テレビ岩手", "text": "「ニュースプラス1いわて」企画立案・放送／ストレイトニュース／「ねだらX」ナビゲーター"}, {"category": "スポーツ", "text": "全国高校サッカー選手権岩手県大会決勝 応援席リポーター／いわて盛岡シティマラソン 給水所リポーター／花巻イーハトーブレディース駅伝 ゴール実況"}, {"category": "現在出演", "text": "中京テレビ「PUSH！」リポーター／テレビ岩手「レゴランドジャパン」リポーター（不定期）"}, {"category": "CM", "text": "株式会社ベアレン醸造所／株式会社プロワーカー"}], "youtube": []}, {"id": "airi-yamakita", "name": "山北 愛琳", "kana": "やまきた あいり", "englishName": "AIRI YAMAKITA", "pdf": "airi-yamakita-profile.pdf", "cardImage": "airi-yamakita.jpg", "photos": ["airi-yamakita.jpg", "airi-yamakita-2.jpg", "airi-yamakita-3.jpg"], "summary": "京都女子大学卒業後、証券会社で個人・法人の資産運用に携わり、ファイナンシャルプランナー資格を取得。その後アナウンサーへ転身し、NHK高知放送局・奈良放送局で約10年間、夕方情報番組のキャスターを担当。スタジオMCに加え、自ら取材した内容を生中継やロケリポートで伝えてきた。現在はテレビ出演のほか、式典やステージイベントの司会として活動している。", "profile": {"height": "", "birthplace": "奈良県橿原市", "bloodType": "", "education": "京都女子大学", "hobbies": "ゴルフ（ベストスコア94）、かき氷、奈良案内", "skills": "", "qualifications": "ファイナンシャルプランナー"}, "tags": ["NHK", "キャスター", "リポーター", "生中継", "取材", "司会", "式典", "金融"], "careers": [{"category": "NHK", "text": "高知放送局・奈良放送局で約10年間、夕方情報番組のキャスター"}, {"category": "NHK", "text": "スタジオMCのほか、自ら取材した内容を生中継・ロケリポートで発信"}, {"category": "金融", "text": "証券会社で個人・法人の資産運用に従事"}, {"category": "現在", "text": "テレビ出演／式典・ステージイベントなどの司会"}], "youtube": []}, {"id": "chizuru-hayakawa", "name": "早川 千鶴", "kana": "はやかわ ちづる", "englishName": "CHIZURU HAYAKAWA", "pdf": "chizuru-hayakawa-profile.pdf", "cardImage": "chizuru-hayakawa-main.jpg", "photos": ["chizuru-hayakawa-main.jpg", "chizuru-hayakawa-sub.jpg"], "summary": "早稲田大学創造理工学部に在学しながら、アナウンサー・モデルとして活動。小学館「NEWSポストセブン」ではレギュラーキャスターとして出演し、リポーターやナレーション、イベントMC、ラジオにも活動の幅を広げている。防災士資格を持ち、環境問題を学ぶ理系学生としての視点も強み。", "profile": {"height": "", "birthplace": "埼玉県川越市", "bloodType": "", "education": "早稲田大学 創造理工学部 環境資源工学科 在学", "hobbies": "", "skills": "リポート、インタビュー", "qualifications": "防災士"}, "tags": ["キャスター", "リポーター", "ラジオ", "イベントMC", "モデル", "学生", "防災"], "careers": [{"category": "キャスター", "text": "小学館「NEWSポストセブン」レギュラーキャスター"}, {"category": "リポーター", "text": "キャリゾータイムズ リポーター／TOKYO MX「クラウドダンディ」学生リポーター"}, {"category": "ラジオ", "text": "interfm「CLUB CEO」出演／渋谷クロスFM「おーたPの部屋」出演／インターネットラジオ「地域色彩」MC"}, {"category": "MC", "text": "ベストオブミス埼玉大会／神奈川県警察主催 サギ撲滅キャンペーン／3rd Lab. Future Conference ほか"}, {"category": "モデル・受賞", "text": "Miss University 埼玉 2024 グランプリ／「理系ナビ」2025秋号 表紙モデル／FINEBOYS掲載"}], "youtube": [{"title": "出演動画を見る", "url": "https://youtu.be/XMecVOYFcWk"}]}, {"id": "miku-nakajima", "name": "中嶋 未来", "kana": "なかじま みく", "englishName": "MIKU NAKAJIMA", "pdf": "miku-nakajima-profile.pdf", "cardImage": "miku-nakajima.jpg", "photos": ["miku-nakajima.jpg"], "summary": "上智大学外国語学部英語学科在学。テレビ・ラジオ・イベントでリポーター、MC、キャスターとして活動し、自然体で話せる空気づくりと、相手の思いや魅力を引き出すコミュニケーションを大切にしている。企業取材では学生の目線も生かし、働く人の思いや仕事の魅力を分かりやすく伝える。", "profile": {"height": "", "birthplace": "三重県", "bloodType": "", "education": "上智大学 外国語学部 英語学科", "hobbies": "舞踊（フラメンコ、バレエ、フラダンスなど）", "skills": "糸東流空手 初段（黒帯）", "qualifications": "実用英語技能検定 準1級"}, "tags": ["テレビ", "リポーター", "キャスター", "ラジオ", "イベントMC", "英語", "インタビュー"], "careers": [{"category": "テレビ", "text": "関西テレビ「和牛のギュウギュウ学園」レギュラー／tvk「weather report」メインキャスター"}, {"category": "テレビ", "text": "RSK山陽放送「全力school応援団」リポーター／QAB琉球朝日放送 特番MC／TSSテレビ新広島 特番スペシャルリポーター"}, {"category": "テレビ", "text": "SBC信越放送「キャンたび」レギュラー／メ〜テレ「秋山歌謡祭2024」アフタートークゲスト"}, {"category": "ラジオ", "text": "TOKYO FM「夢叶えるサウナ」／MBSラジオ／FM愛知 アシスタントMC／全国ラジオ番組「愛の和を広げよう」パーソナリティ"}, {"category": "イベントMC", "text": "K-PRO牧場フェス2023／khb東日本放送 開局48周年記念イベント／全日本総合空手道選手権大会／上智大学「海洋資源イベント2024」"}, {"category": "受賞", "text": "2026東海テレビアナウンスコンテスト準グランプリ／Sophian’s contest 2024 グランプリ"}], "youtube": []}, {"id": "mitsuki-yamano", "name": "山野 光希", "kana": "やまの みつき", "englishName": "MITSUKI YAMANO", "pdf": "mitsuki-yamano-profile.pdf", "cardImage": "mitsuki-yamano-main.jpg", "photos": ["mitsuki-yamano-main.jpg", "mitsuki-yamano-sub1.jpg", "mitsuki-yamano-sub2.jpg"], "summary": "ラジオ、テレビ、WEB広告、モデル、演技など幅広いメディアで活動。MBSラジオの番組出演やラジオパーソナリティの経験を持ち、明るく親しみやすいキャラクターを活かして、トークからモデル・映像出演まで柔軟に対応する。", "profile": {"height": "161cm", "birthplace": "東京都", "bloodType": "", "education": "", "hobbies": "旅行、動画編集、デジカメ、飲食店・カフェ巡り、サスペンスドラマ鑑賞", "skills": "ソフトテニス、フラフープ、チアダンス", "qualifications": "TOEIC 720点、普通自動車運転免許"}, "tags": ["ラジオ", "テレビ", "パーソナリティ", "モデル", "WEB広告", "演技", "イベント"], "careers": [{"category": "ラジオ", "text": "MBSラジオ「オレたちゴチャ・まぜっ！〜集まれヤンヤン〜立志篇」レギュラー出演"}, {"category": "ラジオ", "text": "MBSラジオ「イマドキッ キャンパスナイト supported by dazzlin」／「アッパレやってまーす！〜土曜日です〜 加藤面接」出演"}, {"category": "ラジオ", "text": "ふくろうFM ラジオパーソナリティ（2025年9月〜）"}, {"category": "テレビ", "text": "MBS毎日放送「アプデしてる？」出演／新潟ラジオ・テレビ出演"}, {"category": "WEB広告・モデル", "text": "ジョブメドレー／アイドルbyやまと／ノエビア／マトメージュ／帝京大学 ほか"}, {"category": "演技", "text": "映画・テレビドラマ・WEB動画など出演"}, {"category": "その他", "text": "ミスサークルコンテスト2024審査員特別賞／第11代有田みかん大使／超十代ULTRA TEENS FES 2025ランウェイ"}], "youtube": []}, {"id": "rika-hayakawa", "name": "早川 里香", "kana": "はやかわ りか", "englishName": "RIKA HAYAKAWA", "pdf": "rika-hayakawa-profile.pdf", "cardImage": "rika-hayakawa-main.jpg", "photos": ["rika-hayakawa-main.jpg", "rika-hayakawa-work1.jpg", "rika-hayakawa-work2.jpg"], "summary": "理系メーカーでの開発職を経てMCへ転身。展示会・企業イベント・式典・スポーツイベントなど幅広い現場で司会を担当。技術系・BtoBイベントを得意とし、落ち着いた進行と臨機応変な対応力を強みとする。展示会プレゼンテーション、セミナー、記者発表会、インタビュー、リポート、ライブ配信、ナレーションまで幅広く対応。", "profile": {"height": "160cm", "birthplace": "鹿児島県", "bloodType": "", "education": "", "hobbies": "", "skills": "", "qualifications": "英検準2級、漢検準2級、数検2級"}, "tags": ["企業イベント", "展示会", "式典", "セミナー", "記者発表会", "トークショー", "インタビュー", "リポーター", "ライブ配信", "ナレーション", "BtoB"], "careers": [{"category": "式典・表彰式", "text": "EBARA WAVE アリーナおおた 新名称記念式典"}, {"category": "式典・表彰式", "text": "港区スポーツ推進委員60周年記念事業"}, {"category": "式典・表彰式", "text": "ナミテクノロジージャパン 設立1周年・新製品発表会"}, {"category": "式典・表彰式", "text": "自衛隊セレモニー 司会進行・インタビュー"}, {"category": "式典・表彰式", "text": "取手競輪FⅠ・伊東温泉競輪FⅠ 表彰式"}, {"category": "セミナー", "text": "Care Show Japan／越境セミナー／IT企業セミナー／イーコマースフェア東京／大塚商会セミナー"}, {"category": "イベント", "text": "フジタ技術フェア／埼玉モビリティフェア／My Yamaha motorcycle エキシビジョン"}, {"category": "イベント", "text": "Bayfm サマーキャンペーン／サイクルアートフェスティバル／INFLUENCER’S EXPO リポーター・司会"}, {"category": "展示会・ナレーター", "text": "CEATEC デルタ電子／Inter BEE NEC／リテールテック NEC／ENEX IHI"}, {"category": "展示会・ナレーター", "text": "モビリティショー パナソニック／東京おもちゃショー タカラトミー／内視鏡学会 富士フイルムメディカル"}, {"category": "展示会・ナレーター", "text": "SEMICON 日本精工／下水道展 パルテム技術協会／人とクルマのテクノロジー展 ヌヴォトンテクノロジージャパン"}, {"category": "展示会・ナレーター", "text": "テクノフロンティア・国際物流展 シナノケンシ／TOKYO PACK レンゴー ほか"}, {"category": "トークショー", "text": "サイクルアートフェスティバル／自衛官合同企業説明会／映画「レンタル家族」舞台挨拶"}, {"category": "テレビ・配信", "text": "松阪・富山ミッドナイト競輪 CS中継司会／競輪グランプリ・立川競輪などCS中継アシスタント・リポーター"}, {"category": "テレビ・配信", "text": "ABEMA 競輪・オートレース／伊勢崎オートレース公式／松山競輪 ほか"}, {"category": "MA・ナレーション", "text": "タカラトミーアーツ／横浜市観光局／パーフェクトワン ほか"}, {"category": "MA・ナレーション", "text": "ヌヴォトンテクノロジージャパン 会社紹介PV"}], "youtube": []}, {"id": "yurie-imai", "name": "今井 友理恵", "kana": "いまい ゆりえ", "englishName": "YURIE IMAI", "pdf": "", "cardImage": "yurie-imai-main.png", "photos": ["yurie-imai-main.png", "yurie-imai-full.png", "yurie-imai-sub.png"], "summary": "1993年11月24日生まれ、岩手県盛岡市出身。慶應義塾大学法学部政治学科卒業後、石川テレビにアナウンサーとして入社。5年間にわたり、平日朝の情報番組を中心に、ニュース、スポーツ、音楽番組、バラエティ、中継、インタビューなど幅広い現場を経験した。\n\n緊急の全国中継や著名人との共演など、臨機応変な対応が求められる現場も多数担当。2021年よりフリーアナウンサーとして、企業イベント、記者発表会、式典、セミナー、ラジオなどを中心に活動している。\n\n情報番組で培った安定した進行力と、ゲストの魅力を自然に引き出すコミュニケーション力を強みに、フォーマルな企業イベントからトークセッションまで幅広く対応する。", "profile": {"height": "164cm", "birthplace": "岩手県盛岡市", "bloodType": "", "education": "慶應義塾大学 法学部 政治学科", "hobbies": "海外旅行、ドラマ鑑賞、お酒、ダンス", "skills": "たくさん食べる、方言の使い分け、早起き", "qualifications": "SSI認定 日本酒ナビゲーター、世界遺産検定2級"}, "tags": ["元局アナウンサー", "情報番組", "ニュース・報道", "企業イベント", "記者発表会", "式典", "カンファレンス", "トークセッション", "ラジオ", "スポーツ", "インタビュー"], "careers": [{"category": "現在出演", "text": "FM yokohama「YOKOHAMA My Choice!」DJ"}, {"category": "現在出演", "text": "LuckyFM「ダイバーシティニュース」キャスター"}, {"category": "現在出演", "text": "グローバルウェイ「Next DX Leader」MC"}, {"category": "石川テレビ", "text": "アナウンサーとして5年間在籍。平日朝の情報番組を中心に、報道・バラエティ・スポーツ・音楽番組などを担当"}, {"category": "石川テレビ", "text": "「石川さん情報Live リフレッシュ」"}, {"category": "石川テレビ", "text": "「石川さんLive News it」"}, {"category": "石川テレビ", "text": "「ボクシング 拳の嵐」"}, {"category": "石川テレビ", "text": "「石川県ジュニアサッカー大会」／ゲスト：鈴木隆行"}, {"category": "石川テレビ", "text": "音楽情報番組「N-18凸」／Da-iCE、フジファブリックほかインタビュー"}, {"category": "石川テレビ", "text": "「池上彰が徹底解説！あなたの知らない石川の今」"}, {"category": "テレビ・全国放送", "text": "フジテレビ「めざましテレビ」"}, {"category": "テレビ・全国放送", "text": "フジテレビ「FNS27時間テレビ にほんのスポーツは強いっ！」"}, {"category": "テレビ・全国放送", "text": "フジテレビ「直撃LIVE グッディ！」／「バイキング」／「国分太一のおさんぽジャパン」"}, {"category": "テレビ・全国放送", "text": "FNS北陸「ぐっさんの北陸3県どんぶりハンター！」"}, {"category": "テレビ・全国放送", "text": "FNS北陸「TKOが北陸暮らしの外国人と出会った」／「JOY×北陸のご長寿さんマジRESPECT！」"}, {"category": "テレビ・全国放送", "text": "BSフジ「わがまま！気まま！旅気分」／つるの剛士とロケ共演"}, {"category": "テレビ・全国放送", "text": "関西テレビ「にじいろジーン」／ガレッジセールとロケ共演"}, {"category": "企業イベント・記者発表会", "text": "興和株式会社 大谷翔平選手 新CM発表会"}, {"category": "企業イベント・記者発表会", "text": "デル・テクノロジーズ株式会社 Dell XPS 13 記者発表会／ゲスト：渋谷凪咲"}, {"category": "企業イベント・記者発表会", "text": "株式会社PR TIMES 食べ物語 AWARDS & 試食会／プレスリリースアワード2023"}, {"category": "企業イベント・記者発表会", "text": "メルクバイオファーマ株式会社 オンラインシンポジウム／ゲスト：安田美沙子"}, {"category": "企業イベント・記者発表会", "text": "JR東海「いざいざ奈良」キャンペーンイベント"}, {"category": "企業イベント・記者発表会", "text": "NTTコミュニケーションズ 営業担当向けセミナー"}, {"category": "企業イベント・記者発表会", "text": "パーソル プロセス＆テクノロジー 社員総会"}, {"category": "企業イベント・記者発表会", "text": "マイナビ 社内新規事業 最終プレゼンテーション＆表彰式"}, {"category": "企業イベント・記者発表会", "text": "2024年 日本アクア決起大会 表彰式・懇親パーティー"}, {"category": "企業イベント・記者発表会", "text": "住友商事グローバルメタルズ 第3回浮体式洋上風力発電カンファレンス"}, {"category": "企業イベント・記者発表会", "text": "大興電子通信 エグゼクティブセミナー"}, {"category": "企業イベント・記者発表会", "text": "スターツ出版 オズモール×コート・デュ・ローヌ ワインパーティー"}, {"category": "イベントMC", "text": "石川さんカーニバル 2016〜2020／じゅんいちダビッドソン、アルコ＆ピースほか"}, {"category": "イベントMC", "text": "kimono佳扇 きものパーティー2020／ゲスト：市川由紀乃"}, {"category": "イベントMC", "text": "フォーエイト メジャーデビュー記念ミニライブイベント"}, {"category": "イベントMC", "text": "Honda Kids 親子向け体験型オンラインイベント／ゲスト：デカキン"}, {"category": "イベントMC", "text": "ダリア ヘアコンテスト D-CONTEST2022 -next generation- FINAL"}, {"category": "イベントMC", "text": "第41回 関東誠鏡会 総会・懇親会"}, {"category": "イベントMC", "text": "ダイヤモンド・プレミアム 3周年イベント オンラインセミナー"}, {"category": "トークセッション共演", "text": "高城れに／渋谷凪咲／髙橋ひかる／黒川友香／安田美沙子／休井美郷／角田夏実／笠原将弘／きじまりゅうた／太田賢一／フォーエイト／ロッチ／アルコ＆ピース／ほいけんた／そいつどいつ／鈴木隆行 ほか"}, {"category": "TV・ラジオ インタビュー", "text": "相川七瀬／役所広司／池松壮亮／仲野太賀／利重剛／伊東蒼／黒崎煌代／バッドボーイズ清人／フジファブリック／TOTALFAT ほか"}, {"category": "TVロケ共演", "text": "ぐっさん／つるの剛士／JOY／ガレッジセール／TKO／Da-iCE／寺田真二郎／国分太一 ほか"}], "youtube": []}, {"id": "maiko-tojo", "name": "東條 麻依子", "kana": "", "englishName": "MAIKO TOJO", "pdf": "", "cardImage": "maiko-tojo-main.png", "photos": ["maiko-tojo-main.png", "maiko-tojo-sub1.jpg", "maiko-tojo-full.png", "maiko-tojo-radio.png"], "summary": "同志社大学経済学部卒業後、2018年にテレビせとうちへ入社。8年間、局アナウンサーとして報道・経済・スポーツ番組を担当した。報道番組「TSCnews5」のキャスターを経て、経済番組「プライド せとうち経済のチカラ」では6年間にわたりMC・ディレクターを担当。200人を超える経営者への取材・対談を経験している。\n\n企業の事業内容を紹介するだけでなく、挑戦の背景や働く人の思いまで掘り下げるインタビューを得意とし、経営者との対談やシンポジウムでは、相手の言葉を受けて次の問いにつなげるファシリテーションを行う。\n\nスポーツ分野では2022年からファジアーノ岡山の実況を担当。2024年にはクラブ史上初となるJ1昇格の瞬間を実況。企業イベント、式典、トークショーから経済・スポーツまで、内容を理解したうえで安定した進行に対応する。", "profile": {"height": "", "birthplace": "", "bloodType": "", "education": "同志社大学 経済学部", "hobbies": "", "skills": "経営者インタビュー、ファシリテーション、スポーツ実況", "qualifications": ""}, "tags": ["元局アナウンサー", "経済番組", "ニュース・報道", "企業イベント", "式典", "トークショー", "ファシリテーション", "経営者インタビュー", "スポーツ実況", "ナレーション"], "careers": [{"category": "テレビせとうち", "text": "2018年入社。8年間、局アナウンサーとして報道・経済・スポーツ番組を担当"}, {"category": "テレビせとうち", "text": "「TSCnews5」キャスター（2018年〜2019年）"}, {"category": "テレビせとうち", "text": "「プライド せとうち経済のチカラ」MC・ディレクター（2020年〜2026年）"}, {"category": "テレビせとうち", "text": "「スタートアップテラス 集まれ！せとうち未来人」"}, {"category": "テレビせとうち", "text": "「LBS ザ・フォーラムせとうち in 岡山2025」"}, {"category": "テレビせとうち", "text": "「せとうち企業対決！困っている人を助けるものづくり選手権」"}, {"category": "テレビせとうち", "text": "「ジモサーチ 津山編」"}, {"category": "テレビせとうち", "text": "「みんなの岡山県議会」"}, {"category": "経済・企業取材", "text": "経済番組で6年間、MC・ディレクターとして200人を超える経営者を取材"}, {"category": "経済・企業取材", "text": "地元経営者との対談・討論でファシリテーターを担当し、経営戦略や地域経済について議論を進行"}, {"category": "スポーツ実況", "text": "ファジアーノ岡山 実況生中継"}, {"category": "スポーツ実況", "text": "実況16試合を担当。2024年、クラブ史上初となるJ1昇格の瞬間を実況"}, {"category": "式典・企業イベント", "text": "英田エンジニアリング 50周年式典"}, {"category": "式典・企業イベント", "text": "大松精機 赤磐工場竣工式 オープニングセレモニー＆トークショー"}, {"category": "式典・企業イベント", "text": "つなぐ・はばたく青年経済人シンポジウム"}, {"category": "式典・企業イベント", "text": "マルイ協力会 第29回総会＆トークショー"}, {"category": "式典・企業イベント", "text": "日本トリム Presents 第14回全国女子選抜フットサル大会"}, {"category": "ファシリテーション", "text": "シンポジウムや企業対談で、相手の回答を受けて問いを重ね、新たな視点や思いを引き出す進行を担当"}, {"category": "ナレーション", "text": "映像の展開や音楽の流れに合わせ、間や抑揚を意識したナレーション収録に対応"}], "youtube": []}];
+  const cardsHtml = "\n\n      <section class=\"talent-group\" aria-labelledby=\"broadcast-professionals-title\">\n\n        <p class=\"talent-group__eyebrow\">\n          BROADCAST PROFESSIONALS\n        </p>\n\n        <h3 class=\"talent-group__title\" id=\"broadcast-professionals-title\">\n          元局アナウンサー・放送経験豊富なプロフェッショナル\n        </h3>\n\n        <p class=\"talent-group__lead\">\n          ニュース・情報番組・リポート・大型イベント・式典など、\n          放送と現場の両方で経験を積んだ\n          プロフェッショナルです。\n        </p>\n\n\n        <div class=\"talent-cards\n          talent-cards--group\">\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"asami-niijima\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          ASAMI NIIJIMA\n        </span>\n\n        <img alt=\"新島 麻生\" loading=\"lazy\" src=\"niijima-suit.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          新島 麻生\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          スポーツとビジネスに強いアナウンサー\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"fumi-murakami\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          FUMI MURAKAMI\n        </span>\n\n        <img alt=\"村上 史\" loading=\"lazy\" src=\"S__27557921.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          村上 史\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          ラジオアナ→NHK。実力と親しみやすさ\n        </p>\n\n      </div>\n\n    </button><button type=\"button\" class=\"talent-card\" aria-haspopup=\"dialog\" data-talent-id=\"yurie-imai\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          YURIE IMAI\n        </span>\n\n        <img src=\"yurie-imai-main.png\" alt=\"今井 友理恵\" loading=\"lazy\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          今井 友理恵\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          石川テレビ5年。\n          報道×イベントの安定進行\n        </p>\n\n      </div>\n\n    </button><button type=\"button\" class=\"talent-card\" aria-haspopup=\"dialog\" data-talent-id=\"maiko-tojo\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          MAIKO TOJO\n        </span>\n\n        <img src=\"maiko-tojo-main.png\" alt=\"東條 麻依子\" loading=\"lazy\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          東條 麻依子\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          経済番組MC6年。\n          経営者の本音を引き出す進行力\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"asuka-nakashima\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          ASUKA NAKASHIMA\n        </span>\n\n        <img alt=\"中島 あすか\" loading=\"lazy\" src=\"asuka-nakashima.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          中島 あすか\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          情報番組MC5年、民放仕込みのライブ感\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"airi-yamakita\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          AIRI YAMAKITA\n        </span>\n\n        <img alt=\"山北 愛琳\" loading=\"lazy\" src=\"airi-yamakita.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          山北 愛琳\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          NHK約10年。金融に強いキャスター\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    \n\n  \n\n        </div>\n\n      </section>\n\n\n\n      <section class=\"talent-group\" aria-labelledby=\"pro-mc-title\">\n\n        <p class=\"talent-group__eyebrow\">\n          PROFESSIONAL MC / NARRATOR\n        </p>\n\n\n        <h3 class=\"talent-group__title\" id=\"pro-mc-title\">\n          実績と対応力をもとに選定した、\n          プロMC・ナレーター\n        </h3>\n\n\n        <p class=\"talent-group__lead\">\n          企業イベント・展示会・式典・セミナーなど、\n          幅広い現場経験を持つ\n          プロフェッショナルを厳選。\n          進行力、表現力、現場対応力を備えた\n          人材をご提案します。\n        </p>\n\n\n        <div class=\"talent-cards\n          talent-cards--group\">\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"seira-minami\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          SEIRA MINAMI\n        </span>\n\n        <img alt=\"南 青良\" loading=\"lazy\" src=\"seira-new.jpeg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          南 青良\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          女優出身。信頼感、清潔感のある端正な進行\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"rika-hayakawa\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          RIKA HAYAKAWA\n        </span>\n\n        <img alt=\"早川 里香\" loading=\"lazy\" src=\"rika-hayakawa-main.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          早川 里香\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          安定感でリピートされるBtoBイベントMC\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n        </div>\n\n      </section>\n\n\n\n      <section class=\"talent-group\n        talent-group--young\" aria-labelledby=\"young-media-title\">\n\n        <p class=\"talent-group__eyebrow\">\n          NEXT GENERATION\n        </p>\n\n\n        <h3 class=\"talent-group__title\" id=\"young-media-title\">\n          ラジオ・キャスターなど、\n          メディア経験豊富な若手人材\n        </h3>\n\n\n        <p class=\"talent-group__lead\">\n          テレビ・ラジオ・リポート・イベントMCなどの\n          経験を持つ、\n          次世代のメディア人材です。\n        </p>\n\n\n        <div class=\"talent-cards\n          talent-cards--group\">\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"chizuru-hayakawa\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          CHIZURU HAYAKAWA\n        </span>\n\n        <img alt=\"早川 千鶴\" loading=\"lazy\" src=\"chizuru-hayakawa-main.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          早川 千鶴\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          現役早稲田リケジョ×防災士キャスター\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"miku-nakajima\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          MIKU NAKAJIMA\n        </span>\n\n        <img alt=\"中嶋 未来\" loading=\"lazy\" src=\"miku-nakajima.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          中嶋 未来\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          漫才準V×アナウンス準グランプリ\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n\n          \n\n    <button aria-haspopup=\"dialog\" class=\"talent-card\" data-talent-id=\"mitsuki-yamano\" type=\"button\">\n\n      <div class=\"talent-card__media\">\n\n        <span class=\"talent-card__fallback\">\n          MITSUKI YAMANO\n        </span>\n\n        <img alt=\"山野 光希\" loading=\"lazy\" src=\"mitsuki-yamano-main.jpg\">\n\n      </div>\n\n\n      <div class=\"talent-card-body\">\n\n        <p class=\"talent-name\">\n          山野 光希\n        </p>\n\n        <p class=\"talent-catchphrase\">\n          MBSラジオ×モデル、華のあるマルチ人材\n        </p>\n\n      </div>\n\n    </button>\n\n  \n\n        </div>\n\n      </section>\n\n    ";
   const syncTalents = () => {
     if (Array.isArray(window.HELMIO_TALENTS)) {
       window.HELMIO_TALENTS.splice(0, window.HELMIO_TALENTS.length, ...talents);
