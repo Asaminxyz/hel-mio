@@ -6,10 +6,10 @@ const talents = [
     kana: "にいじま あさみ",
     englishName: "ASAMI NIIJIMA",
 
-    cardImage: "S__27566083.jpg",
+    cardImage: "niijima-suit.jpg",
 
     photos: [
-      "S__27566083.jpg",
+      "niijima-suit.jpg",
       "S__27672581_0.jpg",
       "S__27672582_0.jpg"
     ],
