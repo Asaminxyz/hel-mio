@@ -202,7 +202,7 @@
   /* 外国語対応MCのうち局アナ出身の3名：言語タグの横に金のタグ */
   const KYOKUANA = ['mika-nakatani', 'eri-tanaka', 'riho-takeshita', 'kyo-takatsuki'];
   /* ミス・ミセス系の受賞歴：同じ金のタグ */
-  const PAGEANT = [['mitsuki-tomimoto', 'Mrs. Japan グランプリ'], ['mai-goudo', 'ミス・ユニバース静岡代表']];
+  const PAGEANT = [['mitsuki-tomimoto', 'Mrs. Japan グランプリ'], ['mai-goudo', 'ミス・ユニバース静岡代表'], ['marina-araki', 'ミス慶應SFCコンテスト2015 グランプリ']];
   /* 日本語は当然なので言語タグから外す */
   const dropJapanese = () => {
     (window.HELMIO_TALENTS || []).forEach(t => { if (Array.isArray(t.langs)) t.langs = t.langs.filter(l => l !== '日本語'); });
