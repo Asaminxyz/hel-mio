@@ -16,6 +16,7 @@
     'asuka-nakashima': '元テレビ岩手 アナウンサー。情報番組MC5年',
     'airi-yamakita': '元NHKキャスター。金融に強い、夕方情報番組を約10年',
     'aoi-tanaka': '元BSN新潟放送・tvkテレビ神奈川 アナウンサー。気象予報士',
+    'riho-matsuyama': '元NHKキャスター。5局12年、式典から展示会・マネーセミナーまで',
     'mika-nakatani': '英語の国際会議から韓国語のイベントまで進行',
     'eri-tanaka': '万博・国際学会のレセプションを日英で進行',
     'riho-takeshita': '取材で培った質問力の日英バイリンガルMC',
@@ -34,7 +35,8 @@
     'yurie-imai': '元石川テレビ アナウンサー',
     'maiko-tojo': '元テレビせとうち アナウンサー',
     'asuka-nakashima': '元テレビ岩手 アナウンサー',
-    'aoi-tanaka': '元BSN新潟放送・tvkテレビ神奈川 アナウンサー'
+    'aoi-tanaka': '元BSN新潟放送・tvkテレビ神奈川 アナウンサー',
+    'riho-matsuyama': '元NHKキャスター'
   };
 
   /* 個別の修正 */
