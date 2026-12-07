@@ -42,7 +42,7 @@
   /* 個別の修正 */
   const PATCH = {
     'asami-niijima': t => {
-      t.photos = ['S__27566083.jpg', 'talents/niijima-mx.jpg', 'S__27672581_0.jpg', 'S__27672582_0.jpg'];
+      t.photos = ['niijima-suit.jpg', 'talents/niijima-mx.jpg', 'S__27672581_0.jpg', 'S__27672582_0.jpg'];
       t.careers = (t.careers || []).map(c => c.text.startsWith('NHK地方局アナウンサー')
         ? { category: c.category, text: '元NHKキャスター（熊本・山梨）／朝のニュースキャスター・スポーツキャスター・報道フィールドキャスター' } : c);
       if (!t.careers.some(c => /TOKYO ?MX|東京MX/.test(c.text))) t.careers.push({ category: 'テレビ', text: '東京MX 阪急交通社リポーター' });
@@ -204,7 +204,7 @@
   /* 外国語対応MCのうち局アナ出身の3名：言語タグの横に金のタグ */
   const KYOKUANA = ['mika-nakatani', 'eri-tanaka', 'riho-takeshita', 'kyo-takatsuki'];
   /* ミス・ミセス系の受賞歴：同じ金のタグ */
-  const PAGEANT = [['mitsuki-tomimoto', 'Mrs. Japan グランプリ'], ['mai-goudo', 'ミス・ユニバース静岡代表']];
+  const PAGEANT = [['mitsuki-tomimoto', 'Mrs. Japan グランプリ'], ['mai-goudo', 'ミス・ユニバース静岡代表'], ['marina-araki', 'ミス慶應SFCコンテスト2015 グランプリ']];
   /* 日本語は当然なので言語タグから外す */
   const dropJapanese = () => {
     (window.HELMIO_TALENTS || []).forEach(t => { if (Array.isArray(t.langs)) t.langs = t.langs.filter(l => l !== '日本語'); });

@@ -1078,6 +1078,105 @@
   "中国語"
  ],
  "catch": "大阪・関西万博 中国パビリオンの日中司会。300社以上の中国語ナレーション"
+},
+{
+ "id": "marina-araki",
+ "name": "荒木 毬菜",
+ "kana": "あらき まりな",
+ "englishName": "MARINA ARAKI",
+ "pdf": "",
+ "cardImage": "talents/araki-bust.jpg",
+ "photos": [
+  "talents/araki-bust.jpg",
+  "talents/araki-1.jpg",
+  "talents/araki-2.jpg"
+ ],
+ "summary": "ミス慶應SFCコンテスト2015 グランプリ。日英バイリンガルMCとして、オーストラリア大使館主催イベント、IHGの顧客感謝ディナー、慶應連合三田会の懇親会などの司会を担当。ショーコーラー・ステージマネージャーとしても、大阪・関西万博のカルティエ ステージ、HERMÈSのショー、Google Pixel 新製品事前説明会、タイ・ドイツでの国際イベントなど、海外ブランドの現場を英語で動かしてきました。台本の翻訳にも対応し、本国チームと日本側をつなぐ進行が強みです。",
+ "profile": {
+  "height": "160cm",
+  "birthplace": "神奈川県（湘南）",
+  "bloodType": "",
+  "education": "",
+  "hobbies": "",
+  "skills": "ピアノ（15年）、ヴァイオリン（9年）、ストリートダンス（16年）",
+  "qualifications": "英検準1級、HSK4級（中国語）"
+ },
+ "tags": [
+  "日英バイリンガル",
+  "海外ブランドのイベント",
+  "大使館・レセプション",
+  "新製品発表会",
+  "ショーコール・舞台進行",
+  "台本翻訳"
+ ],
+ "careers": [
+  {
+   "category": "対応言語",
+   "text": "日本語・英語（英検準1級）／中国語はHSK4級（中級）"
+  },
+  {
+   "category": "ゆかりの地",
+   "text": "神奈川・湘南（出身）"
+  },
+  {
+   "category": "司会・MC",
+   "text": "オーストラリア大使館主催イベント（日英MC）"
+  },
+  {
+   "category": "司会・MC",
+   "text": "IHG Luxury & Lifestyle Customer Appreciation Dinner 2026 司会"
+  },
+  {
+   "category": "司会・MC",
+   "text": "H. Moser & Cie. PUMP EVENT 司会"
+  },
+  {
+   "category": "司会・MC",
+   "text": "慶應連合三田会シンポジウム 懇親会／慶應連合三田会大会 卒業50年ご招待懇親会 司会"
+  },
+  {
+   "category": "司会・MC",
+   "text": "国際結婚式 披露宴（日英バイリンガル司会）"
+  },
+  {
+   "category": "舞台進行・英語対応",
+   "text": "大阪・関西万博 Cartier オープニング・クロージング ステージ（英語対応の舞台監督）"
+  },
+  {
+   "category": "舞台進行・英語対応",
+   "text": "Google Pixel 新製品事前説明会（ショーコーラー・英語対応の舞台監督）"
+  },
+  {
+   "category": "舞台進行・英語対応",
+   "text": "HERMÈS Men's Repeat Show 2026「BRIDGE OF LIGHT」／「MYSTERY AT THE GROOMS'」（本国チームの通訳）"
+  },
+  {
+   "category": "舞台進行・英語対応",
+   "text": "Dolce & Gabbana 東京トランクショー（本国スタイリストの通訳）"
+  },
+  {
+   "category": "舞台進行・英語対応",
+   "text": "eFootball™ World Festival in Bangkok／VOYAGE BERLIN（海外現場のステージマネージャー）"
+  },
+  {
+   "category": "舞台進行・英語対応",
+   "text": "NBA HOUSE TOKYO ステージ進行／Charlie Puth 東京公演 照明・映像の通訳"
+  },
+  {
+   "category": "受賞・出演",
+   "text": "ミス慶應SFCコンテスト2015 グランプリ／ミス・ユニバース・ジャパン2017 神奈川 セミファイナリスト"
+  },
+  {
+   "category": "受賞・出演",
+   "text": "東京都知事 表敬訪問 着物モデル／MARUNOUCHI FASHION WEEK 着物ショー"
+  }
+ ],
+ "youtube": [],
+ "langs": [
+  "日本語",
+  "英語"
+ ],
+ "catch": "大使館・海外ブランドの現場を英語で進行する日英バイリンガルMC"
 }
 ];
   const JAPANESE = [
@@ -1274,8 +1373,10 @@
  "kana": "ごとう ゆかり",
  "englishName": "YUKARI GOTO",
  "pdf": "",
- "cardImage": "talents/goto-bust.jpg",
+ "cardImage": "talents/goto-senzai.jpg",
  "photos": [
+  "talents/goto-senzai.jpg",
+  "talents/goto-senzai-full.jpg",
   "talents/goto-bust.jpg",
   "talents/goto-1.jpg",
   "talents/goto-2.jpg"
@@ -1378,6 +1479,105 @@
  "youtube": [],
  "langs": [],
  "catch": "農林水産省イベントの総合司会。展示会・カンファレンスに強いMC"
+},
+{
+ "id": "shiori-seko",
+ "name": "世古 詩織",
+ "kana": "せこ しおり",
+ "englishName": "SHIORI SEKO",
+ "pdf": "",
+ "cardImage": "talents/seko-bust.jpg",
+ "photos": [
+  "talents/seko-bust.jpg",
+  "talents/seko-2.jpg"
+ ],
+ "summary": "展示会ナレーター・イベント司会。ジャパンモビリティショー（豊田合成）、国際ロボット展（川崎重工）、リテールテックJAPAN（東芝・Shopify Japan）など、製造・IT・自動車の展示会で多数のブースを担当。式典・周年記念、記者発表会、医療・ITのセミナー、大阪・関西万博のステージまで幅広く進行します。化粧品会社の美容部員、NECの展示施設で5年以上の勤務経験があり、美容の商品説明や、実機デモでトラブルが起きても進行を止めないフォローが強みです。",
+ "profile": {
+  "height": "168cm",
+  "birthplace": "三重県",
+  "bloodType": "",
+  "education": "",
+  "hobbies": "",
+  "skills": "",
+  "qualifications": "ITパスポート"
+ },
+ "tags": [
+  "展示会ナレーター",
+  "式典・周年記念",
+  "記者発表会",
+  "セミナー・講演会",
+  "トークショー",
+  "モータースポーツ"
+ ],
+ "careers": [
+  {
+   "category": "ゆかりの地",
+   "text": "三重（出身）／関西（拠点）"
+  },
+  {
+   "category": "展示会",
+   "text": "ジャパンモビリティショー2023・2025／人とくるまのテクノロジー展（豊田合成）"
+  },
+  {
+   "category": "展示会",
+   "text": "国際ロボット展・H2&FC EXPO（川崎重工）／ロボットテクノロジージャパン（デンソー・DAIHEN）／ロボネクスト2026（不二越）"
+  },
+  {
+   "category": "展示会",
+   "text": "リテールテックJAPAN（東芝・Shopify Japan）／Japan IT Week・コールセンターCRM デモ＆コンファレンス（セールスフォース）"
+  },
+  {
+   "category": "展示会",
+   "text": "ものづくりワールド（デル・テクノロジーズ、ミスミ）／国際物流総合展（村田機械）／鉄道展（三菱電機）"
+  },
+  {
+   "category": "展示会",
+   "text": "ドラッグストアショー（太田胃散・シオノギ）／ビューティーワールド ジャパン／パナソニック プライベートショー／NTT R&D FORUM"
+  },
+  {
+   "category": "式典・表彰式",
+   "text": "マセラティ GT2 Stradale スペシャルアンヴェール"
+  },
+  {
+   "category": "式典・表彰式",
+   "text": "第58回日本薬剤師会学術大会／docomo 接客コンテスト2025"
+  },
+  {
+   "category": "式典・表彰式",
+   "text": "アマノ創立60周年記念式典／なんつね創立100周年記念祝賀会 ほか周年記念"
+  },
+  {
+   "category": "セミナー",
+   "text": "ServiceNow Put AI to Work Summit Osaka／Windows AI Day／IBM セミナー／Datadog Live／Tech GALA Japan 2026"
+  },
+  {
+   "category": "セミナー",
+   "text": "ダイハツ全国販売会社代表者会議／中外製薬・武田薬品・アッヴィ 医療セミナー"
+  },
+  {
+   "category": "イベント",
+   "text": "大阪・関西万博 ウーマンズパビリオン トークセッション／第20回アジア競技大会 TOYOTA スポーツハウス ステージMC"
+  },
+  {
+   "category": "イベント",
+   "text": "HIRO ODAGIRI BEAUTY SELECTED POP UP トークショーMC／HACCI 新作発売記念トークショー"
+  },
+  {
+   "category": "イベント",
+   "text": "DUNLOP SPORTMAX Q5 体感試乗会／JAF公認ジムカーナ競技会 MC"
+  },
+  {
+   "category": "記者発表会",
+   "text": "「レーシングマスター」ローンチイベント／通天閣 節分福豆まき 2025・2026"
+  },
+  {
+   "category": "放送・実況",
+   "text": "全国高校ハンドボール大会2024 実況／KBS京都「なんじゃかんじゃ調査団」リポーター"
+  }
+ ],
+ "youtube": [],
+ "langs": [],
+ "catch": "製造・IT・自動車の展示会ナレーター。美容の商品説明にも強い"
 }
 ];
   const ALL = FOREIGN.concat(JAPANESE, PRO);
