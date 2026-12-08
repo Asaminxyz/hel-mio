@@ -53,7 +53,33 @@
     '料金はどのように決まりますか？': '司会は1名1日60,000円〜が目安で、拘束時間・事前準備・開催場所によって決まります。ご相談内容を確認後、候補者とあわせてお見積もりをお送りします。',
     'バイリンガルMCはどの言語に対応できますか？': '英語・中国語・韓国語・スペイン語に対応できます。必要な言語と進行レベル、逐次通訳の要否を伺ったうえで候補者をご提案します。'
   };
-  const LANGS = '英語・中国語・韓国語・スペイン語に対応できるアナウンサーも在籍しています。';
+  // 出演者は全員業務提携のため「在籍」「所属」は使わない（2026-12-06）
+  const LANGS = '英語・中国語・韓国語・スペイン語で司会できるアナウンサーも手配できます。';
+
+  // 広告・VP：顔出しの出演とナレーションを1人で（2026-12-08 あささん）。「安い」とは書かない
+  const AD_DESC = '企業VP・商品紹介動画・WEB広告・採用映像で、顔出しの出演とナレーションを1人のアナウンサーが担当します。手配も収録も1回で済みます。';
+  const AD_EM = '知性・清潔感・社会的信頼。アナウンサーは、企業の顔になる広告モデルにも向いています。';
+  const AD_WORKS = [['日立ソリューションズ', 'タクシー広告'], ['東京都', 'カスタマーハラスメント防止 啓発動画']];
+  const AD_STYLE = `
+#service .hm-ad-works{margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(20,47,82,.12)}
+#service .hm-ad-works__label{display:block;margin:0 0 10px;color:#a8834a;font-size:11px;letter-spacing:.14em;font-weight:600}
+#service .hm-ad-works ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#service .hm-ad-works li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:14px;line-height:1.6;color:#142f52}
+#service .hm-ad-works li strong{font-family:'Noto Serif JP',serif;font-size:16px;font-weight:600}
+#service .hm-ad-works li span{font-size:13px;color:#4a5a70}`;
+
+  const fixAdCard = card => {
+    const desc = card.querySelector('.helmio-service-premium-description');
+    if (desc && desc.textContent.trim() !== AD_DESC) desc.textContent = AD_DESC;
+    if (!desc) return;
+    let em = card.querySelector('.hm-ad-em');
+    if (!em) { desc.insertAdjacentHTML('afterend', `<p class="helmio-service-premium-emphasis hm-ad-em">${AD_EM}</p>`); em = card.querySelector('.hm-ad-em'); }
+    else if (em.textContent !== AD_EM) em.textContent = AD_EM;
+    if (!card.querySelector('.hm-ad-works')) {
+      em.insertAdjacentHTML('afterend', `<div class="hm-ad-works"><span class="hm-ad-works__label">出演実績</span><ul>${AD_WORKS.map(([c, e]) => `<li><strong>${c}</strong><span>${e}</span></li>`).join('')}</ul></div>`);
+    }
+    if (!document.getElementById('hm-ad-style')) document.head.insertAdjacentHTML('beforeend', `<style id="hm-ad-style">${AD_STYLE}</style>`);
+  };
 
   const fixServices = () => {
     const sec = document.getElementById('service');
@@ -76,8 +102,9 @@
       const label = String(n).padStart(2, '0');
       if (num && num.textContent.trim() !== label) num.textContent = label;
       card.querySelectorAll('.helmio-service-premium-emphasis').forEach(e => {
-        if (e.textContent.includes('英語・中国語・韓国語に対応') && e.textContent.trim() !== LANGS) e.textContent = LANGS;
+        if ((e.textContent.includes('英語・中国語・韓国語') || e.textContent.includes('在籍')) && !e.classList.contains('hm-ad-em') && e.textContent.trim() !== LANGS) e.textContent = LANGS;
       });
+      if (h3 === '広告・VP・ナレーション') fixAdCard(card);
     });
     if (!grid.classList.contains('hm-two')) grid.classList.add('hm-two');
     if (!document.getElementById('hm-other-services')) {
