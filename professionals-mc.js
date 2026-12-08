@@ -59,14 +59,24 @@
   // 広告・VP：顔出しの出演とナレーションを1人で（2026-12-08 あささん）。「安い」とは書かない
   const AD_DESC = '企業VP・商品紹介動画・WEB広告・採用映像で、顔出しの出演とナレーションを1人のアナウンサーが担当します。手配も収録も1回で済みます。';
   const AD_EM = '知性・清潔感・社会的信頼。アナウンサーは、企業の顔になる広告モデルにも向いています。';
-  const AD_WORKS = [['日立ソリューションズ', 'タクシー広告'], ['東京都', 'カスタマーハラスメント防止 啓発動画']];
+  // 代表・参画メンバーの実績。大手・公的機関を先に（2026-12-08 拾い直し）
+  const AD_WORKS = [
+    ['出演', [['東京都', 'カスタマーハラスメント防止 啓発動画'], ['日立ソリューションズ', 'タクシー広告'], ['ソフトバンク', '広告モデル'], ['KDDI', 'WEB広告'], ['日産自動車', '「SAKURA」紹介動画'], ['docomo・小林製薬・富士急ハイランド', 'CM'], ['JCB', 'テレビ・インフォマーシャル'], ['アデランス', '広告モデル（アジア6か国・地域）']]],
+    ['ナレーション', [['Panasonic', '商品紹介'], ['PayPay', 'WEB広告・キャンペーンVP'], ['Honda', '新車紹介（FREED・N-BOX ほか）'], ['中外製薬・大和ハウス・大林組', '企業VP'], ['ほけんの窓口', 'テレビCM'], ['大和リビング「D-room」', 'CM']]]
+  ];
   const AD_STYLE = `
-#service .hm-ad-works{margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(20,47,82,.12)}
-#service .hm-ad-works__label{display:block;margin:0 0 10px;color:#a8834a;font-size:11px;letter-spacing:.14em;font-weight:600}
-#service .hm-ad-works ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#service .hm-ad-works li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:14px;line-height:1.6;color:#142f52}
-#service .hm-ad-works li strong{font-family:'Noto Serif JP',serif;font-size:16px;font-weight:600}
-#service .hm-ad-works li span{font-size:13px;color:#4a5a70}`;
+#service .hm-ad-works{margin:32px auto 0;max-width:820px;background:#fff;border:1px solid rgba(20,47,82,.1);padding:36px 40px 28px}
+#service .hm-ad-works__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid rgba(20,47,82,.12)}
+#service .hm-ad-works__head small{color:#a8834a;font-size:11px;letter-spacing:.18em;font-weight:600}
+#service .hm-ad-works__head h3{margin:0;color:#142f52;font-family:'Noto Serif JP',serif;font-size:22px;font-weight:600;letter-spacing:.04em}
+#service .hm-ad-works__cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px}
+#service .hm-ad-works__label{display:block;margin:0 0 12px;color:#a8834a;font-size:12px;letter-spacing:.14em;font-weight:600}
+#service .hm-ad-works ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#service .hm-ad-works li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;line-height:1.6;color:#142f52}
+#service .hm-ad-works li strong{font-family:'Noto Serif JP',serif;font-size:17px;font-weight:600}
+#service .hm-ad-works li span{font-size:13px;color:#4a5a70}
+#service .hm-ad-works__note{margin:22px 0 0;font-size:11px;color:#7a8698;line-height:1.6}
+@media (max-width:760px){#service .hm-ad-works{padding:26px 22px 22px;margin-top:28px}#service .hm-ad-works__cols{grid-template-columns:1fr;gap:24px}#service .hm-ad-works__head h3{font-size:19px}}`;
 
   const fixAdCard = card => {
     const desc = card.querySelector('.helmio-service-premium-description');
@@ -75,9 +85,6 @@
     let em = card.querySelector('.hm-ad-em');
     if (!em) { desc.insertAdjacentHTML('afterend', `<p class="helmio-service-premium-emphasis hm-ad-em">${AD_EM}</p>`); em = card.querySelector('.hm-ad-em'); }
     else if (em.textContent !== AD_EM) em.textContent = AD_EM;
-    if (!card.querySelector('.hm-ad-works')) {
-      em.insertAdjacentHTML('afterend', `<div class="hm-ad-works"><span class="hm-ad-works__label">出演実績</span><ul>${AD_WORKS.map(([c, e]) => `<li><strong>${c}</strong><span>${e}</span></li>`).join('')}</ul></div>`);
-    }
     if (!document.getElementById('hm-ad-style')) document.head.insertAdjacentHTML('beforeend', `<style id="hm-ad-style">${AD_STYLE}</style>`);
   };
 
@@ -107,8 +114,12 @@
       if (h3 === '広告・VP・ナレーション') fixAdCard(card);
     });
     if (!grid.classList.contains('hm-two')) grid.classList.add('hm-two');
+    if (!document.getElementById('hm-ad-works')) {
+      grid.insertAdjacentHTML('afterend', `<div class="hm-ad-works" id="hm-ad-works"><div class="hm-ad-works__head"><small>AD / VP / NARRATION</small><h3>広告・VP・ナレーションの主な実績</h3></div><div class="hm-ad-works__cols">${AD_WORKS.map(([g, items]) => `<div><span class="hm-ad-works__label">${g}</span><ul>${items.map(([c, e]) => `<li><strong>${c}</strong><span>${e}</span></li>`).join('')}</ul></div>`).join('')}</div><p class="hm-ad-works__note">※代表・参画メンバーの担当実績です（HELMIO設立以前を含みます）。</p></div>`);
+    }
+    if (!document.getElementById('hm-ad-style')) document.head.insertAdjacentHTML('beforeend', `<style id="hm-ad-style">${AD_STYLE}</style>`);
     if (!document.getElementById('hm-other-services')) {
-      grid.insertAdjacentHTML('afterend', '<p class="hm-other-services" id="hm-other-services">広報・PR支援や企業研修のご相談は、<a href="#casting-form">相談フォーム</a>からお気軽にどうぞ。</p>');
+      (document.getElementById('hm-ad-works') || grid).insertAdjacentHTML('afterend', '<p class="hm-other-services" id="hm-other-services">広報・PR支援や企業研修のご相談は、<a href="#casting-form">相談フォーム</a>からお気軽にどうぞ。</p>');
     }
   };
 
