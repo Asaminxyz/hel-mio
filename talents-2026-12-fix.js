@@ -2,7 +2,7 @@
    HELMIO 出演者の表記統一・写真更新・モデル枠（2026-12-04）
    ・肩書きは「元NHKキャスター」「元◯◯ アナウンサー」に統一
    ・東條・新島・今井・山北の写真を追加／差し替え
-   ・モデル枠（SANA・水城寧々）を最後に追加
+   ・モデル枠（SANA・水城寧々・優ひかる）を最後に追加
    ========================================================= */
 (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -120,6 +120,26 @@
       ],
       youtube: [], langs: [],
       catch: '大阪万博の宣伝広告に出演。着物・振袖も着こなすモデル'
+    },
+    {
+      id: 'hikaru-yu', name: '優 ひかる', kana: 'ゆう ひかる', englishName: 'HIKARU YU', pdf: '',
+      cardImage: 'talents/yu-card.jpg',
+      photos: ['talents/yu-bust.jpg', 'talents/yu-1.jpg', 'talents/yu-2.jpg', 'talents/yu-3.jpg'],
+      summary: '山梨県甲州市出身。宝塚歌劇団に95期生として入団し、2018年の退団まで月組の男役として『風と共に去りぬ』『ベルサイユのばら』『1789 ―バスティーユの恋人たち―』『ロミオとジュリエット』などに出演。退団後は山梨・東京を拠点に、モデル・タレント、ダンス講師、ラジオパーソナリティとして活動し、イベントMCも務める。やまなし大使・甲州市観光大使。料金は案件によりご相談のうえ、お見積りいたします。',
+      profile: { height: '170cm', birthplace: '山梨県甲州市', bloodType: '', education: '', hobbies: '', skills: 'ダンス講師／バレトンインストラクター', qualifications: '' },
+      tags: ['元宝塚歌劇団 月組', 'モデル', 'タレント', 'イベントMC', '自治体・観光PR'],
+      badge: 'タカラジェンヌ',
+      careers: [
+        { category: 'ゆかりの地', text: '山梨（出身・やまなし大使・甲州市観光大使）／東京（拠点）' },
+        { category: '舞台', text: '宝塚歌劇団 月組 男役（2009〜2018年、95期）' },
+        { category: '舞台', text: '『風と共に去りぬ』『ベルサイユのばら』『1789 ―バスティーユの恋人たち―』『ロミオとジュリエット』' },
+        { category: 'テレビ・ラジオ', text: 'YBSラジオ『優ひかるのシャイニングタイム』パーソナリティ（約5年半）' },
+        { category: 'テレビ・ラジオ', text: 'NHK甲府『かいラジ』公開生放送・『ニュースかいドキ』生出演（2025）' },
+        { category: 'イベント', text: '第51回 信玄公祭り 山本勘助役（2025）' },
+        { category: 'イベント', text: 'イベントMC／ダンス講師・バレトンインストラクター' }
+      ],
+      youtube: [], langs: [],
+      catch: '元宝塚歌劇団 月組の男役。170cmの長身と凛とした所作'
     }
   ];
 
@@ -170,6 +190,7 @@
       </div>
       <div class="talent-card-body">
         <p class="talent-name">${esc(t.name)}</p>
+        ${t.badge ? `<div class="talent-langs"><span class="talent-langs__badge">${esc(t.badge)}</span></div>` : ''}
         <p class="talent-catchphrase">${esc(t.catch)}</p>
       </div>`;
     b.querySelector('img').addEventListener('error', e => {
