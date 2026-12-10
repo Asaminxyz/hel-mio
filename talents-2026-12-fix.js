@@ -242,7 +242,7 @@
     if (!document.getElementById('helmio-kyokuana-style')) {
       const st = document.createElement('style');
       st.id = 'helmio-kyokuana-style';
-      st.textContent = '.talent-langs span.talent-langs__badge{background:#b18a43;color:#fff}';
+      st.textContent = '.talent-langs span.talent-langs__badge{background:#b18a43;color:#fff}.talent-card{display:flex;flex-direction:column;justify-content:flex-start}.talent-card>*{width:100%}';
       document.head.appendChild(st);
     }
     const BADGES = KYOKUANA.map(id => [id, '局アナ出身']).concat(PAGEANT);
