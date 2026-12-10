@@ -19,6 +19,7 @@
     'riho-matsuyama': '元NHKキャスター。5局12年、式典から展示会・マネーセミナーまで',
     'atsushi-ueda': '元宮崎放送・熊本放送 アナウンサー。五輪・パラの実況、全国大会の司会',
     'mikitoshi-yamada': '元山陰放送・文化放送 アナウンサー。プロ野球・箱根駅伝の実況、スタジアムMC',
+    'yutaro-yazaki': '元福島テレビ アナウンサー。著名人が登壇する式典・展示会の司会',
     'mika-nakatani': '英語の国際会議から韓国語のイベントまで進行',
     'eri-tanaka': '万博・国際学会のレセプションを日英で進行',
     'riho-takeshita': '取材で培った質問力の日英バイリンガルMC',
@@ -40,7 +41,8 @@
     'aoi-tanaka': '元BSN新潟放送・tvkテレビ神奈川 アナウンサー',
     'riho-matsuyama': '元NHKキャスター',
     'atsushi-ueda': '元宮崎放送・熊本放送 アナウンサー',
-    'mikitoshi-yamada': '元山陰放送・文化放送 アナウンサー'
+    'mikitoshi-yamada': '元山陰放送・文化放送 アナウンサー',
+    'yutaro-yazaki': '元福島テレビ アナウンサー'
   };
 
   /* 個別の修正 */
