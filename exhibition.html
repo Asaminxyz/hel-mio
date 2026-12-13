@@ -13225,5 +13225,87 @@ window.HELMIO_TALENTS = [
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
 })();
 </script>
+
+<script id="hm-service-simple">
+/* サービス内容：頼む側の言葉で3枚に整理（2026-12-13） */
+(() => {
+  const CARDS = [
+    { h: 'ナレーター・MCを手配する', c: '全国の元放送局アナウンサーを、1名1日から',
+      d: '地方の会場、男性ナレーター、英語・中国語・韓国語・スペイン語のMCも同じ料金で手配します。',
+      price: '100,000円〜', unit: '／1日', sub: '制作会社・代理店さまは 45,000円〜／1日',
+      link: ['#professionals', '出演者を見る'] },
+    { h: '台本から任せる', c: 'アナウンサーが原稿を書き、そのまま本番で話す',
+      d: '資料や取材をもとに台本を書き、読み合わせ・リハーサルまで担当します。ナレーター1名1日分込み。',
+      price: '350,000円〜', unit: '', sub: '',
+      link: ['#packages', '企画パックを見る'] },
+    { h: '商談まで設計する', c: 'マーケターが、足を止める一言から商談まで',
+      d: '来場者層の調査、ブースの導線、説明員の研修、会期中の改善、展示会後のフォローまで任せられます。',
+      price: '850,000円〜', unit: '', sub: '',
+      link: ['#packages', '企画パックを見る'] }
+  ];
+  const apply = () => {
+    const sec = document.getElementById('service');
+    if (!sec) return;
+    const lead = sec.querySelector('.section-head > p');
+    if (lead) lead.textContent = '頼みたいことから選んでください。どれも元放送局のアナウンサーが担当します。';
+    sec.querySelectorAll('.service-card').forEach((card, i) => {
+      const v = CARDS[i]; if (!v) return;
+      const q = sel => card.querySelector(sel);
+      if (q('h3')) q('h3').textContent = v.h;
+      if (q('.service-card__catch')) q('.service-card__catch').textContent = v.c;
+      if (q('.service-card__description')) q('.service-card__description').textContent = v.d;
+      const pr = q('.service-card__price');
+      if (pr) pr.innerHTML = '<span>税別</span><strong>' + v.price + '</strong>' + (v.unit ? '<small>' + v.unit + '</small>' : '') + (v.sub ? '<em class="hm-svc-sub">' + v.sub + '</em>' : '');
+      const a = q('.service-card__link');
+      if (a) { a.setAttribute('href', v.link[0]); a.textContent = v.link[1]; }
+    });
+    const note = sec.querySelector('.service-price-note');
+    if (note) note.textContent = '※価格は税別の目安です。会期・拘束時間・会場・制作範囲によりお見積りします。';
+  };
+  const run = () => { apply(); setTimeout(apply, 400); setTimeout(apply, 1500); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', () => setTimeout(apply, 50));
+})();
+</script>
+<style id="hm-service-simple-css">
+#service .service-card__price{flex-wrap:wrap;justify-content:center}
+#service .hm-svc-sub{flex-basis:100%;display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--navy,#102f52);font-weight:700}
+#service .service-card__catch{font-weight:700}
+</style>
+
+<script id="hm-package-simple">
+/* 料金欄：重複ブロックを畳み、プラン3つ＋1行ずつに（2026-12-13） */
+(() => {
+  const apply = () => {
+    const sec = document.getElementById('packages');
+    if (!sec) return;
+    const lead = sec.querySelector('.section-head > p');
+    if (lead) lead.textContent = '台本から任せたい方のプランです。どのプランも、ナレーター・MC 1名1日分の出演料込みです。';
+    ['.hm-plan__goal', '.hm-plan__fee', '.hm-plan__who', '.hm-compare-wrap', '.hm-yard', '.hm-sig']
+      .forEach(q => sec.querySelectorAll(q).forEach(el => { el.style.display = 'none'; }));
+    sec.querySelectorAll('.hm-plan__lead').forEach(el => { el.textContent = el.textContent.replace(/^こんな方に：/, ''); });
+    const common = sec.querySelector('.hm-compare-common');
+    if (common) common.innerHTML = '<b>全プラン共通</b>　台本（修正2回）／ナレーター・MCの手配と読み合わせ／スライドの監修／通路の3秒で足を止める一言／30秒・1分・3分の3段トーク';
+    const mb = sec.querySelector('.hm-monitor__body');
+    if (mb) mb.textContent = mb.textContent.replace('単品メニューも対象です。', '台本リライト・登壇者仕上げも対象です。');
+    const add = sec.querySelector('.hm-addons');
+    if (add && !add.dataset.simple) {
+      add.dataset.simple = '1';
+      add.innerHTML = '<p class="hm-one"><b>台本だけ・ご自身で話す方に</b>　台本リライト 80,000円〜（1本）／登壇者仕上げ 350,000円〜（15分程度のプレゼンを、原稿づくりからレッスン）</p>';
+    }
+    const note = sec.querySelector('.hm-note');
+    if (note) note.innerHTML = '<b>ナレーター・MCの追加</b>　1名1日 80,000円〜。<b>制作会社・代理店さま</b>は、派遣のみ 1名1日 45,000円〜、原稿づくりから 350,000円〜（ナレーター派遣込み）で、御社名義のままお受けします。価格はすべて税別です。';
+  };
+  const run = () => { apply(); setTimeout(apply, 400); setTimeout(apply, 1500); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', () => setTimeout(apply, 60));
+})();
+</script>
+<style id="hm-package-simple-css">
+#packages .hm-plan__lead{font-weight:700;color:var(--navy,#102f52)}
+#packages .hm-one,#packages .hm-compare-common,#packages .hm-note{font-size:14px;line-height:1.9;margin:14px 0 0;padding:14px 18px;background:rgba(16,47,82,.04);border-left:3px solid var(--gold,#b18a43);color:#333}
+#packages .hm-one b,#packages .hm-compare-common b,#packages .hm-note b{color:var(--navy,#102f52)}
+#packages .hm-addons{margin-top:0}
+</style>
 </body>
 </html>
