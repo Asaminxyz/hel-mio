@@ -13312,5 +13312,87 @@ window.HELMIO_TALENTS = [
 #packages .hm-addons{margin-top:0}
 @media (min-width:768px){#packages .hm-plan-grid.hm-plan-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-left:auto;margin-right:auto}}
 </style>
+
+<script id="hm-cases-simple">
+/* 課題欄：困りごと2点→HELMIOなら1行→価格→リンク の同じ型に（2026-12-13） */
+(() => {
+  const V = [
+    { who: '出展企業の方',
+      pains: ['台本はあるのに、来場者の足が止まらない', '資料を読み上げるだけのプレゼンになっている'],
+      fix: 'アナウンサーが台本から書き、そのまま本番で話します。',
+      price: '<strong>350,000円〜</strong><span>ナレーター・MC 1名1日分込み（税別）</span>',
+      link: ['#packages', '料金を見る'] },
+    { who: '制作会社・代理店の方',
+      pains: ['ステージの原稿が、本番直前まで固まらない', '繁忙期・地方・男性・外国語の枠が埋まらない'],
+      fix: '原稿づくりも手配も、御社名義のまま全国で引き受けます。',
+      price: '<strong>45,000円〜</strong><span>派遣のみ／1名1日（税別）</span><strong>350,000円〜</strong><span>原稿づくりから・派遣込み（税別）</span>',
+      link: ['#casting-form', 'ナレーター・MCの手配を相談する'] }
+  ];
+  const apply = () => {
+    const sec = document.getElementById('client-cases'); if (!sec) return;
+    sec.querySelectorAll('.client-case').forEach((c, i) => {
+      const v = V[i]; if (!v) return;
+      const t = c.querySelector('.client-case__target'); if (t) t.textContent = v.who;
+      const body = c.querySelector('.client-case__body'); if (!body || body.querySelector('.hm-pains')) return;
+      body.innerHTML = '<ul class="hm-pains">' + v.pains.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+        '<p class="hm-fix"><b>HELMIOなら</b>' + v.fix + '</p>' +
+        '<p class="hm-cprice">' + v.price + '</p>' +
+        '<a class="hm-case-link" href="' + v.link[0] + '">' + v.link[1] + ' →</a>';
+    });
+  };
+  const run = () => { apply(); [300, 800, 1500, 3000].forEach(t => setTimeout(apply, t)); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', () => setTimeout(apply, 70));
+})();
+</script>
+<style id="hm-cases-simple-css">
+#client-cases .client-case{display:flex;flex-direction:column}
+#client-cases .client-cases-grid{display:grid}
+#client-cases .client-case:nth-child(2){order:-1}
+#client-cases .client-case__number{display:none!important}
+#client-cases .client-case__target{display:inline-block!important;font-size:17px!important;line-height:1.4;color:#fff!important;background:var(--navy,#102f52);padding:7px 16px;border-radius:999px;font-weight:700;letter-spacing:.04em;margin:0!important}
+#client-cases .client-case h3{font-size:24px!important;line-height:1.5}
+#client-cases .client-case__body{display:flex;flex-direction:column;flex:1}
+#client-cases .hm-pains{list-style:none;margin:0 0 18px;padding:0}
+#client-cases .hm-pains li{position:relative;padding-left:26px;font-size:16px!important;line-height:1.7;margin:0 0 8px;color:#333}
+#client-cases .hm-pains li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border:2px solid var(--gold,#b18a43);border-radius:3px}
+#client-cases .hm-fix{font-size:16px!important;line-height:1.7;font-weight:700;color:var(--navy,#102f52);margin:0 0 16px}
+#client-cases .hm-fix b{display:inline-block;margin-right:10px;padding:1px 10px;background:var(--navy,#102f52);color:#fff;font-size:13px;border-radius:2px;vertical-align:2px}
+#client-cases .hm-cprice{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 12px;margin:auto 0 16px;padding:14px 0 0;border-top:1px solid rgba(16,47,82,.12)}
+#client-cases .hm-cprice strong{font-size:26px;color:var(--navy,#102f52);font-weight:700;letter-spacing:.01em}
+#client-cases .hm-cprice span{font-size:13px;color:#555}
+#client-cases .hm-case-link{font-size:15px;align-self:flex-start}
+@media (max-width:767px){#client-cases .client-case h3{font-size:20px!important}#client-cases .hm-cprice strong{font-size:22px}}
+</style>
+
+<script id="hm-exhibitor-page">
+/* 出展企業さま向けに絞る。制作会社・代理店さまは exhibition-partner.html へ（2026-12-13） */
+(() => {
+  const hide = el => { if (el) el.style.display = 'none'; };
+  const apply = () => {
+    const cs = document.getElementById('client-cases');
+    if (cs) {
+      const c = cs.querySelectorAll('.client-case'); hide(c[1]);
+      const g = cs.querySelector('.client-cases-grid'); if (g) g.classList.add('hm-one-case');
+      if (g && !cs.querySelector('.hm-to-partner')) {
+        const a = document.createElement('p'); a.className = 'hm-to-partner';
+        a.innerHTML = '制作会社・代理店の方は <a href="exhibition-partner.html">こちらのページ →</a>';
+        g.after(a);
+      }
+    }
+    document.querySelectorAll('#features .feature-item').forEach(it => { if (/御社の体制/.test(it.textContent)) hide(it); });
+    const note = document.querySelector('#packages .hm-note');
+    if (note) note.innerHTML = '<b>ナレーター・MCの追加</b>　プランへの追加も1名1日 45,000円〜。価格はすべて税別です。';
+  };
+  const run = () => { apply(); [300, 800, 1500, 3000].forEach(t => setTimeout(apply, t)); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', () => setTimeout(apply, 80));
+})();
+</script>
+<style id="hm-exhibitor-page-css">
+#client-cases .client-cases-grid.hm-one-case{grid-template-columns:minmax(0,1fr)!important;max-width:820px}
+#client-cases .hm-to-partner{margin:18px 0 0;font-size:15px;color:#444}
+#client-cases .hm-to-partner a{color:var(--navy,#102f52);font-weight:700;border-bottom:1px solid var(--gold,#b18a43)}
+</style>
 </body>
 </html>
