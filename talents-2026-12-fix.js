@@ -11,8 +11,8 @@
   const CATCH = {
     'asami-niijima': '元NHKキャスター。スポーツとビジネスに強いMC',
     'fumi-murakami': '元NHKキャスター。新卒から15年以上のベテラン',
-    'yurie-imai': '元石川テレビ アナウンサー。報道×イベントの安定進行',
-    'maiko-tojo': '元テレビせとうち アナウンサー。経営者200人以上を取材',
+    'yurie-imai': '石川テレビ5年。報道×イベントの安定進行',
+    'maiko-tojo': '経済番組MC6年。経営者の本音を引き出す進行力',
     'asuka-nakashima': '元テレビ岩手 アナウンサー。情報番組MC5年',
     'airi-yamakita': '元NHKキャスター。金融に強い、夕方情報番組を約10年',
     'aoi-tanaka': '元BSN新潟放送・tvkテレビ神奈川 アナウンサー。気象予報士',
