@@ -5,7 +5,7 @@
 
   const TITLE = '展示会のナレーター・MC手配｜局アナ出身｜HELMIO';
   const DESC = '元放送局のアナウンサーを中心に、展示会のステージ・ブースのナレーター・MCを全国に手配します。ナレーターだけでも、原稿づくりからでも、制作会社・代理店さまの名義のままお受けします。';
-  const H1 = '<span><em class="hero-highlight">展示会のナレーター・MCを、</em></span><span>全国の会場に手配します。</span>';
+  const H1 = '<span><em class="hero-highlight">全国の展示会に、<i class="hm-h1-l">ナレーター・MCを。</i></em></span><span>手配だけでも、台本からでも。</span>';
   const LEAD = '元放送局のアナウンサーを中心に、展示会のステージ・ブースのナレーター・MCを手配します。ナレーターだけのご依頼も、ステージの原稿づくりからのご依頼も、御社名義のままお受けします。';
   const BADGES = ['Japan Mobility Show 2025', 'CP+ キヤノンブース', '東京オートサロン', '大阪・関西万博', 'TOYOTA 新車発表会', '総裁選候補者のスピーチ指導', '英・中・韓・西語のMC'];
 
@@ -169,10 +169,11 @@
 
     const title = document.getElementById('professionals-title');
     if (title && title.dataset.hmMc !== '1') { title.innerHTML = H1; title.dataset.hmMc = '1'; }
-    if (title && !title.textContent.includes('全国の会場に')) { title.innerHTML = H1; }
+    if (title && !title.textContent.includes('全国の展示会に')) { title.innerHTML = H1; }
 
     const lead = document.querySelector('.pro-hero__lead');
     if (lead && lead.textContent !== LEAD) lead.textContent = LEAD;
+    if (lead) lead.style.display = 'none';
     if (lead && !document.getElementById('hm-mc-badges')) {
       lead.insertAdjacentHTML('afterend', `<ul class="hm-proof-badges" id="hm-mc-badges">${BADGES.map(b => `<li>${b}</li>`).join('')}</ul>`);
     }
