@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ひとことのお願い | HELMIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#fff;color:#111;font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.8;font-size:15px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:2px solid #111}
+header b{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em}
+main{max-width:560px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:22px;font-weight:900;margin:6px 0 14px;line-height:1.45}
+h1:after{content:"";display:block;width:48px;height:6px;background:#C7F83D;margin-top:10px}
+.card{border:2px solid #111;border-radius:18px;padding:14px 16px;margin:14px 0}
+.card small{display:block;color:#555;font-size:12.5px}
+label{display:block;font-weight:700;margin:16px 0 6px;font-size:14px} label span{font-weight:400;color:#555}
+input,textarea{width:100%;box-sizing:border-box;border:1.5px solid #111;border-radius:14px;padding:12px 14px;font:inherit}
+textarea{resize:vertical}
+button{font:inherit;font-weight:700;border:2px solid #111;border-radius:99px;padding:12px 18px;background:#111;color:#fff;cursor:pointer;width:100%;margin-top:18px}
+button:disabled{opacity:.35}
+.note{color:#555;font-size:12.5px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left;vertical-align:top}
+code{background:#f2f2f2;border-radius:6px;padding:2px 6px;word-break:break-all;font-size:12px}
+.sm{width:auto;padding:4px 12px;margin:4px 0 0;font-size:12px;background:#fff;color:#111}</style></head><body><header><b>HELMIO</b></header><main id="m"><p class="note">読み込み中…</p></main>
+<script>
+const API="https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api";const t=new URLSearchParams(location.search).get('t')||'';const m=document.getElementById('m');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const post=b=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+(async()=>{let d;try{const r=await post({action:'getVoice',token:t});if(!r.ok)throw 0;d=await r.json()}catch(e){m.innerHTML='<h1>リンクが見つかりません</h1><p>リンクが正しいか、学生の方にご確認ください。</p>';return}
+if(d.done){m.innerHTML='<h1>ありがとうございました</h1><p>ひとことは、すでに学生の記録に届いています。</p>';return}
+m.innerHTML=`<h1>一緒に活動した学生から、<br>ひとことのお願いです</h1>
+<div class="card"><b>${esc(d.co)}</b>${d.what?`<small>${esc(d.what)}</small>`:''}${d.date?`<small>${esc(d.date)}</small>`:''}${d.msg?`<p style="margin:10px 0 0;white-space:pre-wrap">${esc(d.msg)}</p>`:''}</div>
+<p>学生が大学生活の記録として残している活動について、一緒に過ごして気づいたことを、ひとことお願いします。点数や評価をつけるものではありません。</p>
+<label>会社・団体名</label><input id="org" maxlength="200" placeholder="例：〇〇株式会社">
+<label>部署・役割 <span>（任意）</span></label><input id="role" maxlength="200" placeholder="例：人事部、プロジェクト担当">
+<label>ひとこと</label><textarea id="body" rows="5" maxlength="1000" placeholder="例：アンケートの集計を任せたとき、数字だけでなく自由記述まで読み込んで、気づいたことをまとめてくれました。"></textarea>
+<p class="note">「どんな場面で、どんな行動が見えたか」を書いていただくと、学生が自分の強みを言葉にする助けになります。</p>
+<p class="note">学生の記録には、会社・団体名と部署・役割だけが表示されます。お名前やメールアドレスはお聞きしません。送信後は修正できません。</p>
+<button id="send" disabled>送信する</button>`;
+const f=()=>{document.getElementById('send').disabled=!(document.getElementById('org').value.trim()&&document.getElementById('body').value.trim())};
+m.addEventListener('input',f);
+document.getElementById('send').onclick=async()=>{const b=document.getElementById('send');b.disabled=true;b.textContent='送信中…';
+ const r=await post({action:'submitVoice',token:t,org:document.getElementById('org').value,role:document.getElementById('role').value,body:document.getElementById('body').value});
+ if(r.ok){m.innerHTML='<h1>ありがとうございました</h1><p>ひとことを学生の記録に届けました。</p>'}else{b.disabled=false;b.textContent='送信する';alert(r.status===409?'すでに送信済みです。':'送信できませんでした。もう一度お試しください。')}}})();
+</script></body></html>
