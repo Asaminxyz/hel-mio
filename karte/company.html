@@ -24,54 +24,77 @@ select{width:100%;box-sizing:border-box;border:1.5px solid #111;border-radius:14
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{width:auto;margin:0;padding:6px 14px;font-size:13px;background:#fff;color:#111;border:1.5px solid #111;font-weight:500}.chip[aria-pressed=true]{background:#C7F83D}
 .ask{background:#f7f7f7;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:14px}.ask li{margin:4px 0}
 .ghost{background:#fff;color:#111}
+.pt{margin:8px 0 0;padding-left:20px}.pt li{margin:2px 0}
+.qa{margin:10px 0}.qa b{font-size:14px}.row2{display:flex;gap:8px}.row2 button{margin-top:10px}
+.pv{border:2px solid #111;border-radius:14px;padding:12px 14px;margin:10px 0}.pv p{margin:0 0 8px;font-size:14px}.pv b{display:block}
+input[type=checkbox]{accent-color:#111}
 </style></head><body><header><b>HELMIO</b></header><main id="m"><p class="note">読み込み中…</p></main>
 <script>
-const API="https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api";const t=new URLSearchParams(location.search).get('t')||'';const m=document.getElementById('m');
+const API="https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api";const t=new URLSearchParams(location.search).get('t')||'';const m=document.getElementById('m');const LS='hm_co_'+t.slice(0,12);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const post=b=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
 const KIND=['職場見学・1日体験','数日の仕事体験','共同プロジェクト','長期インターン（有給）','座談会・説明会','アンケート・モニター'];
 const GR=['1年','2年','3年','4年','大学院'];const LOC=['北海道・東北','関東','中部','近畿','中国・四国','九州・沖縄','海外'];
-let D={company:'',title:'',spec:{}},AI=null,ASK=[],left=0,SRC='',HP='';
-const g=id=>{const e=document.getElementById(id);return e?e.value:''};
-function keep(){if(!document.getElementById('c_co'))return;D.company=g('c_co').trim();D.title=g('c_ti').trim();const s=D.spec;['kind','what','gain','only','msg','hp','period','loc','online','paid','deadline','url'].forEach(k=>s[k]=g('c_'+k));s.beginner=document.getElementById('c_beg').checked;SRC=g('src');HP=g('src_hp')}
+let D={company:'',title:'',spec:{}},AI=null,ASK=[],ANS={},left=0,SRC='',HP='',PV=false,MSG='';
+const g=id=>{const e=document.getElementById(id);return e?e.value:''};const ck=id=>{const e=document.getElementById(id);return e?e.checked:false};
+function keep(){if(document.getElementById('src')){SRC=g('src');HP=g('src_hp')}ASK.forEach((q,i)=>{if(document.getElementById('qa'+i))ANS[i]=g('qa'+i)});if(!document.getElementById('c_co'))return;D.company=g('c_co').trim();D.title=g('c_ti').trim();const s=D.spec;['kind','what','gain','only','msg','hp','period','loc','online','paid','deadline','url','cap'].forEach(k=>s[k]=g('c_'+k));s.beginner=ck('c_beg');s.anymajor=ck('c_maj');try{localStorage.setItem(LS,JSON.stringify({D,SRC,HP}))}catch(e){}}
 const sel=(id,list,v,ph)=>`<select id="${id}"><option value="">${ph||'選んでください'}</option>${list.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
 const ta=(k,ph,r)=>`<textarea id="c_${k}" rows="${r||4}" maxlength="1000" placeholder="${ph}">${esc(D.spec[k]||'')}</textarea>`;
 const inp=(k,ph,type)=>`<input id="c_${k}" ${type?`type="${type}"`:''} maxlength="500" value="${esc(D.spec[k]||'')}" placeholder="${ph}">`;
-function draw(msg){const s=D.spec;m.innerHTML=`<h1>インターン・仕事体験の<br>募集情報を入力してください</h1>
-<p>HELMIOが学生に届ける募集ページの中身です。送っていただいた内容は、HELMIOが確認してから公開します。送ったあとも、公開までは何度でも直せます。</p>
-<div class="card"><b>お手元の募集文から、AIが下書きします（任意）</b><small>自社サイトや募集ページの文章を貼ると、下の欄をAIが埋めます。必ず中身をご確認ください。</small>
-<label>会社のホームページ <span>（任意）</span></label><input id="src_hp" maxlength="500" value="${esc(HP||s.hp||'')}" placeholder="https://…">
-<label>募集の文章</label><textarea id="src" rows="5" maxlength="20000" placeholder="募集ページや社内の案内文を、そのまま貼り付けてください">${esc(SRC)}</textarea>
-<button id="ai" class="ghost" ${left>0?'':'disabled'}>AIで下書きする${left>0?`（あと${left}回）`:'（回数の上限です）'}</button>${msg?`<p class="note">${msg}</p>`:''}</div>
-${ASK.length?`<div class="ask"><b>学生が知りたいのに、文章に書かれていなかったこと</b><ul>${ASK.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><small class="note">答えられるものは、下の「この経験で得られること」「この会社ならではの魅力」に書き足してください。</small></div>`:''}
+const br=x=>esc(x).replace(/\n/g,'<br>');
+function preview(){const s=D.spec;const c=[s.kind,s.period,s.online==='オンライン'?'オンライン':s.loc].filter(Boolean).map(esc).join('・');const cond=[s.grades&&s.grades.length?'対象：'+s.grades.join('・'):'',s.beginner?'事前の知識・経験は不要':'',s.anymajor?'専攻・学部は問わない':'',s.cap?'定員：'+esc(s.cap):'',s.paid?'報酬：'+esc(s.paid):'',s.deadline?'締切：'+esc(s.deadline):''].filter(Boolean).join('／');
+ return `<div class="pv"><p><b>${esc(D.company)}｜${esc(D.title)}</b><small class="note">${c}</small></p>${s.what?`<p><b>やること</b>${br(s.what)}</p>`:''}${s.gain?`<p><b>この経験で得られること</b>${br(s.gain)}</p>`:''}${s.only?`<p><b>この会社ならでは</b>${br(s.only)}</p>`:''}${s.msg?`<p><b>会社から伝えたいこと</b>${br(s.msg)}</p>`:''}${cond?`<p>${cond}</p>`:''}<p class="note">実際のページでは、ここに学生本人の書いたことと募集のつながり（AIの一言）や、参加した人の声も出ます。HELMIOが言葉を整えることがあります。</p></div>`}
+function draw(){const s=D.spec;m.innerHTML=`<h1>インターン・仕事体験の<br>募集情報</h1>
+<p>御社の仕事の面白さが学生に伝わるよう、HELMIOが募集原稿づくりをお手伝いします。</p>
+<ul class="pt"><li>原稿づくり・掲載・反応レポート（掲載の約1か月後）は無料です</li><li>必要なのは<b>会社名と、募集ページのURLか募集文だけ</b>。分からない欄は空欄で大丈夫です</li><li>送っても、すぐには公開されません。公開前に、HELMIOが整えた原稿をこのリンクでご確認いただけます</li><li>公開までは何度でも直せます。入力途中の内容は、この端末に自動で残ります</li></ul>
+<div class="card"><b>1. 募集の情報を共有する</b>
 <label>会社名</label><input id="c_co" maxlength="200" value="${esc(D.company)}">
-<label>募集名</label><input id="c_ti" maxlength="300" value="${esc(D.title==='（企業が入力中）'?'':D.title)}" placeholder="例：自社の部品が使われている製品を探す2日間">
+<label>募集ページのURL <span>（自社サイト・就職サイトなど）</span></label><input id="src_hp" maxlength="500" value="${esc(HP)}" placeholder="https://…">
+<label>または、募集の文章 <span>（社内の案内文でも大丈夫です）</span></label><textarea id="src" rows="5" maxlength="20000" placeholder="そのまま貼り付けてください">${esc(SRC)}</textarea>
+<button id="leave">ここまででHELMIOに任せる（おすすめ）</button><p class="note">HELMIOが学生向けの原稿をつくり、公開前にこのリンクでご確認いただきます。</p>
+<button id="ai" class="ghost" ${left>0?'':'disabled'}>自分で下書きを作って直す（AIが下の欄を埋めます）${left>0&&left<=3?`（あと${left}回）`:''}${left>0?'':'（回数の上限です）'}</button>${MSG?`<p class="note">${MSG}</p>`:''}</div>
+${ASK.length?`<div class="card"><b>もう少し教えていただけると、仕事の魅力が伝わります</b><small>学生が参加する姿を想像しやすくするための質問です。すべて任意。短い答えで大丈夫です。</small>${ASK.slice(0,3).map((q,i)=>`<div class="qa"><b>${esc(q)}</b><textarea id="qa${i}" rows="2" maxlength="800">${esc(ANS[i]||'')}</textarea></div>`).join('')}<div class="row2"><button id="qa_go" ${left>0?'':'disabled'}>答えを原稿に反映する</button><button id="qa_skip" class="ghost">スキップ</button></div></div>`:''}
+<div class="card"><b>2. 中身を確認する</b>
+<label>募集名</label><input id="c_ti" maxlength="300" value="${esc(/^（.*）$/.test(D.title)?'':D.title)}" placeholder="例：自社の部品が使われている製品を探す2日間">
 <label>形式</label>${sel('c_kind',KIND,s.kind)}
-<label>実際にやること</label>${ta('what','例：1日目は工場を見学し、技術者に質問します。2日目は3人チームで新しい使い道を考え、営業部に提案します。')}<p class="note">学生がいちばん見る欄です。「会社説明」ではなく、学生が手を動かす中身を具体的に。</p>
-<label>この経験で得られること</label>${ta('gain','・営業の社員から、提案のどこが通じてどこが足りないかを理由つきで聞ける（2日目の提案のあと）')}<p class="note">参加したあと学生に残るもの（分かること・次に伸ばす手がかり・人に話せる経験）を、それが起きる場面とセットで。報酬はここではなく下の欄へ。</p>
-<label>この会社ならではの魅力</label>${ta('only','例：社員80人ですが、医療機器や人工衛星にも使われる部品をつくっています。',3)}
-<label>学生に必ず伝えたいこと <span>（任意・この言葉のまま載ります）</span></label>${ta('msg','例：工場見学では作業服をお貸しします。服装は自由です。',3)}
-<label>会社のホームページ <span>（任意・学生に表示されます）</span></label>${inp('hp','https://…')}
+<label>学生は当日、何をしますか？</label>${ta('what','例：1日目は工場を見学し、技術者に質問します。2日目は3人チームで部品の新しい使い道を考え、営業部に提案します。')}<p class="note">学生がいちばん見る欄です。会社説明より、学生が手を動かす中身を。</p>
+<label>学生には、どんな体験やフィードバックがありますか？</label>${ta('gain','例：提案のあと、営業部長が「お客さんならどう思うか」の観点でコメントします。')}
+<label>学生は、どんな社員・製品・現場に触れられますか？</label>${ta('only','例：入社3年目の営業社員と1日一緒に動きます。人工衛星にも使われる部品を手に取れます。',3)}
+<label>学生へのメッセージ <span>（任意・原文のまま載せます）</span></label>${ta('msg','例：メーカーに詳しくなくても大丈夫です。ものづくりに少しでも興味があれば、ぜひ。',3)}
+<label>会社のホームページ <span>（任意・学生に表示されます）</span></label>${inp('hp','https://…')}</div>
+<div class="card"><b>3. 参加の条件</b>
 <label>対象</label><div class="chips">${GR.map(x=>`<button type="button" class="chip" data-gr="${x}" aria-pressed="${(s.grades||[]).includes(x)}">${x}</button>`).join('')}</div>
-<label style="font-weight:500"><input type="checkbox" id="c_beg" style="width:auto" ${s.beginner?'checked':''}> 未経験・専攻外でも参加できる</label>
+<label style="font-weight:500"><input type="checkbox" id="c_beg" ${s.beginner?'checked':''}> 事前の知識・経験は不要</label>
+<label style="font-weight:500;margin-top:4px"><input type="checkbox" id="c_maj" ${s.anymajor?'checked':''}> 専攻・学部は問わない</label>
 <label>日程・期間</label>${inp('period','例：2月14日・15日（2日間）')}
-<label>場所（地域）</label>${sel('c_loc',LOC,D.spec.loc)}<div style="margin-top:8px">${sel('c_online',['対面','オンライン','両方'],s.online,'対面かオンラインか')}</div>
-<label>報酬・交通費 <span>（任意）</span></label>${inp('paid','例：交通費支給／時給1,200円')}
+<label>場所（地域）</label>${sel('c_loc',LOC,s.loc)}<div style="margin-top:8px">${sel('c_online',['対面','オンライン','両方'],s.online,'対面かオンラインか')}</div>
+<label>定員 <span>（任意）</span></label>${inp('cap','例：6名')}
+<label>報酬・交通費 <span>（任意）</span></label>${inp('paid','例：報酬なし・交通費全額支給／時給1,200円')}
 <label>締切 <span>（任意）</span></label>${inp('deadline','','date')}
-<label>応募方法・URL <span>（任意）</span></label>${inp('url','https://…（自社の応募ページなど）')}
-<p class="note">学生の応募は、HELMIOを通さず御社に直接届きます。個人を特定できる学生の情報を、HELMIOから御社にお渡しすることはありません。</p>
-<button id="send">HELMIOに送る</button>`;bind()}
-function bind(){m.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>{keep();const a=D.spec.grades=D.spec.grades||[];const i=a.indexOf(b.dataset.gr);i<0?a.push(b.dataset.gr):a.splice(i,1);draw()});
- document.getElementById('ai').onclick=async e=>{keep();if(SRC.trim().length<30){alert('募集の文章をもう少し長く貼ってください');return}e.target.disabled=true;e.target.textContent='AIが読んでいます…（30秒ほど）';
-  try{const r=await post({action:'companyAi',t,text:SRC,hp:HP});if(!r.ok)throw r.status;const d=(await r.json()).draft;left=Math.max(0,left-1);AI=d;ASK=d.ask||[];const s=D.spec;
-   if(!D.company&&d.company)D.company=d.company;if((!D.title||D.title==='（企業が入力中）')&&d.title)D.title=d.title;['kind','what','gain','only','period','loc','online','paid','deadline','url'].forEach(k=>{if(d[k])s[k]=d[k]});if(d.grades&&d.grades.length)s.grades=d.grades;if(d.beginner!=null)s.beginner=d.beginner;if(!s.hp&&HP)s.hp=HP;
-   draw('下書きを入れました。<b>AIの読み取りなので、必ず中身を確認・修正してから送ってください。</b>'+(d.unclear&&d.unclear.length?'<br>文章から分からなかった項目：'+d.unclear.map(esc).join('、'):''))}
-  catch(x){left=x===429?0:left;draw(x===429?'AIの回数の上限に達しました。欄に直接入力してください。':'AIの下書きができませんでした。欄に直接入力してください。')}};
- document.getElementById('send').onclick=async e=>{keep();if(!D.company||!D.title||!D.spec.what.trim()){alert('会社名・募集名・実際にやることは入力してください');return}e.target.disabled=true;e.target.textContent='送信中…';
-  const r=await post({action:'companySave',t,company:D.company,title:D.title,spec:D.spec,ai:AI?{roles:AI.roles,fields:AI.fields,learn:AI.learn,values:AI.values,env:AI.env,ask:AI.ask}:undefined});
-  if(r.ok){m.innerHTML='<h1>ありがとうございました</h1><p>募集情報をHELMIOに送りました。内容を確認し、公開前にご連絡します。公開までは、このリンクから何度でも直せます。</p><button class="ghost" onclick="location.reload()">内容を見直す</button>'}
-  else{e.target.disabled=false;e.target.textContent='HELMIOに送る';alert(r.status===409?'公開済みのため、ここからは直せません。HELMIOにご連絡ください。':'送信できませんでした。もう一度お試しください。')}}}
-(async()=>{try{const r=await post({action:'companyLoad',t});if(!r.ok)throw 0;const d=await r.json();D={company:d.company,title:d.title,spec:d.spec||{}};left=d.aiLeft;
- if(d.locked){const s=D.spec;m.innerHTML=`<h1>この募集は公開済みです</h1><p>内容を直したい場合は、HELMIOにご連絡ください。</p><div class="card"><b>${esc(D.company)}｜${esc(D.title)}</b>${s.what?`<p style="white-space:pre-wrap;margin:8px 0 0">${esc(s.what)}</p>`:''}</div>`;return}
- draw(d.submitted?'前回送っていただいた内容です。直して送り直せます。':'')}catch(e){m.innerHTML='<h1>リンクが見つかりません</h1><p>リンクが正しいか、HELMIOにご確認ください。</p>'}})();
+<label>応募方法・URL <span>（任意・公開前に確認します）</span></label>${inp('url','https://…（自社の応募ページなど）')}
+<p class="note">学生の応募は、HELMIOを通さず御社に直接届きます。個人を特定できる学生の情報を、HELMIOから御社にお渡しすることはありません。</p></div>
+<button id="pv" class="ghost">${PV?'学生からの見え方を閉じる':'学生からの見え方を確認する'}</button>${PV?preview():''}
+<button id="send">HELMIOに送る（まだ公開されません）</button>`;bind()}
+async function runAi(qa){keep();if(SRC.trim().length<30&&!HP){alert('募集の文章を貼るか、URLを入れてください');return}
+ const b=document.getElementById(qa?'qa_go':'ai');b.disabled=true;b.textContent='AIが読んでいます…（30秒ほど）';
+ try{const r=await post({action:'companyAi',t,text:SRC.trim().length>=30?SRC:'募集の文章はありません。会社のホームページの文章だけを参考に、分かる範囲で下書きしてください。',hp:HP,qa});if(!r.ok)throw r.status;const d=(await r.json()).draft;left=Math.max(0,left-1);AI=d;const s=D.spec;
+  if(!D.company&&d.company)D.company=d.company;if((!D.title||/^（.*）$/.test(D.title))&&d.title)D.title=d.title;['kind','what','gain','only','period','loc','online','paid','deadline','url'].forEach(k=>{if(d[k])s[k]=d[k]});if(d.grades&&d.grades.length)s.grades=d.grades;if(d.beginner!=null)s.beginner=d.beginner;if(!s.hp&&HP&&!/\/(recruit|saiyo|intern|entry|job)/i.test(HP))s.hp=HP;
+  if(qa){ASK=[];ANS={}}else{ASK=d.ask||[];ANS={}}
+  MSG='下の欄に下書きを入れました。<b>AIの読み取りなので、必ず中身を確認・修正してください。</b>'+(d.unclear&&d.unclear.length?'<br>文章から分からなかった項目：'+d.unclear.map(esc).join('、'):'');draw();try{localStorage.setItem(LS,JSON.stringify({D,SRC,HP}))}catch(e){}}
+ catch(x){if(x===429)left=0;MSG=x===429?'AIの回数の上限に達しました。欄に直接入力するか、HELMIOに任せてください。':'AIの下書きができませんでした。欄に直接入力するか、HELMIOに任せてください。';draw()}}
+async function send(e,leave){keep();const s=D.spec;if(!D.company){alert('会社名を入れてください');return}
+ if(leave){if(SRC.trim().length<10&&!HP){alert('募集ページのURLか、募集の文章を入れてください');return}}else if(!s.what.trim()&&SRC.trim().length<10&&!HP){alert('「学生は当日、何をしますか？」を入れるか、上で募集の情報を共有してください');return}
+ s.raw=SRC;if(HP&&!s.url&&!s.hp)s.url=HP;e.target.disabled=true;e.target.textContent='送信中…';
+ const r=await post({action:'companySave',t,company:D.company,title:D.title&&!/^（.*）$/.test(D.title)?D.title:'',spec:s,ai:AI?{roles:AI.roles,fields:AI.fields,learn:AI.learn,values:AI.values,env:AI.env,ask:AI.ask}:undefined});
+ if(r.ok){try{localStorage.removeItem(LS)}catch(x){}m.innerHTML='<h1>受け付けました</h1><p>ありがとうございます。HELMIOが内容を確認し、学生向けの原稿に整えます。公開前に、このリンクで最終の原稿をご確認いただけるようご連絡します。</p><p>公開までは、このリンクから何度でも直せます。</p><button class="ghost" onclick="location.reload()">内容を見直す</button>'}
+ else{e.target.disabled=false;e.target.textContent=leave?'ここまででHELMIOに任せる（おすすめ）':'HELMIOに送る（まだ公開されません）';alert(r.status===409?'公開済みのため、ここからは直せません。HELMIOにご連絡ください。':'送信できませんでした。もう一度お試しください。')}}
+function bind(){m.oninput=keep;m.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>{keep();const a=D.spec.grades=D.spec.grades||[];const i=a.indexOf(b.dataset.gr);i<0?a.push(b.dataset.gr):a.splice(i,1);draw()});
+ document.getElementById('ai').onclick=()=>runAi();document.getElementById('leave').onclick=e=>send(e,true);document.getElementById('send').onclick=e=>send(e,false);
+ document.getElementById('pv').onclick=()=>{keep();PV=!PV;draw();if(PV)document.querySelector('.pv').scrollIntoView({behavior:'smooth'})};
+ const qg=document.getElementById('qa_go');if(qg){qg.onclick=()=>{keep();const qa=ASK.slice(0,3).map((q,i)=>({q,a:ANS[i]||''})).filter(x=>x.a.trim());if(!qa.length){alert('答えを1つ以上入れてください');return}runAi(qa)};document.getElementById('qa_skip').onclick=()=>{keep();ASK=[];draw()}}}
+(async()=>{try{const r=await post({action:'companyLoad',t});if(!r.ok)throw 0;const d=await r.json();D={company:d.company,title:d.title,spec:d.spec||{}};left=d.aiLeft;SRC=D.spec.raw||'';HP='';
+ if(d.locked){const s=D.spec;m.innerHTML=`<h1>この募集は公開中です</h1><p>内容を直したい場合は、HELMIOにご連絡ください。</p>${preview()}`;return}
+ let loc=null;try{loc=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+ if(loc&&loc.D){D=loc.D;SRC=loc.SRC||'';HP=loc.HP||'';MSG='前回の入力途中の内容を戻しました。'}else if(d.submitted)MSG='いまの原稿です。直して送り直せます。';
+ draw()}catch(e){m.innerHTML='<h1>リンクが見つかりません</h1><p>リンクが正しいか、HELMIOにご確認ください。</p>'}})();
 </script></body></html>
