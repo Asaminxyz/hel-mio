@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <title>募集情報の入力 | HELMIO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -85,6 +85,7 @@ ${ASK.length?`<div class="card"><b>もう少し教えていただけると、仕
 <label>応募方法・URL <span>（任意・公開前に確認します）</span></label>${inp('url','https://…（自社の応募ページなど）')}
 <p class="note">学生の応募は、HELMIOを通さず御社に直接届きます。個人を特定できる学生の情報を、HELMIOから御社にお渡しすることはありません。</p></div>
 <button id="pv" class="ghost">${PV?'学生からの見え方を閉じる':'学生からの見え方を確認する'}</button>${PV?preview():''}
+<p class="note">いただいた情報は、この募集の掲載と反応レポートにだけ使います。AI（OpenAI）は、送った内容を学習に使わない設定で利用しています。このリンクは御社専用です。社外に転送しないでください。</p>
 <button id="send">${pre?'確認した内容をHELMIOに送る（まだ公開されません）':'HELMIOに送る（まだ公開されません）'}</button>`;bind()}
 async function runAi(qa){keep();if(SRC.trim().length<30&&!HP){alert('募集の文章を貼るか、URLを入れてください');return}
  if(!qa&&(D.spec.what||D.spec.gain||D.spec.only)&&!confirm('いま入っている「当日やること」などの文章を、AIの下書きで置き換えます。日程・報酬など入力済みの条件は変えません。よろしいですか？'))return;
