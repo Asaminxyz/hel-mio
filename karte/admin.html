@@ -19,17 +19,69 @@ button:disabled{opacity:.35}
 .note{color:#555;font-size:12.5px;margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left;vertical-align:top}
 code{background:#f2f2f2;border-radius:6px;padding:2px 6px;word-break:break-all;font-size:12px}
-.sm{width:auto;padding:4px 12px;margin:4px 0 0;font-size:12px;background:#fff;color:#111}</style></head><body><header><b>HELMIO</b></header><main id="m"><p class="note">読み込み中…</p></main>
+.sm{width:auto;padding:4px 12px;margin:4px 0 0;font-size:12px;background:#fff;color:#111}
+.tabs{display:flex;gap:8px;margin:0 0 8px}.tabs button{width:auto;margin:0;padding:8px 16px;background:#fff;color:#111}.tabs button[aria-pressed=true]{background:#111;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{width:auto;margin:0;padding:6px 12px;font-size:13px;font-weight:500;background:#fff;color:#111;border-width:1.5px}.chips button[aria-pressed=true]{background:#C7F83D;border-color:#111;font-weight:700}
+select{width:100%;border:1.5px solid #111;border-radius:14px;padding:12px 14px;font:inherit;background:#fff}
+.pole{font-size:12.5px;margin:8px 0}.pole .chips button{font-size:12px}
+.st{display:inline-block;font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px}</style></head><body><header><b>HELMIO</b></header><main id="m"><p class="note">読み込み中…</p></main>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 const LIFF_ID='2013275584-PnYrj27e',API="https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api";let IDT;const m=document.getElementById('m');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(action,extra){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-line-id-token':IDT},body:JSON.stringify({action,...(extra||{})})});if(!r.ok)throw new Error(r.status);return r.json()}
-function draw(evs){m.innerHTML=`<h1>HELMIO経由の活動</h1>
+
+let EVS=[],POS=[],ED=null;
+const V={R:'モノを扱う',I:'調べる',A:'表現する',S:'支える',E:'人を動かす',C:'整える'};
+const KIND=['職場見学・1日体験','数日の仕事体験','共同プロジェクト','長期インターン（有給）','座談会・説明会','アンケート・モニター'];
+const FIELDS=["医療・健康","自然・動物・農業","メディア・広告・SNS","デザイン・アート","音楽・エンタメ・舞台","言葉・文章・語学","食・料理","ものづくり・機械・建築","IT・データ・理数","教育・人の成長","福祉・社会の課題","人事・接客・サービス","お金・経営・事務","ビジネス・起業・営業","法律・政治・行政","スポーツ・体を動かす","交通・安全・防災"];
+const IND=['メーカー','商社','小売','金融','サービス・インフラ','ソフトウェア・通信','広告・出版・マスコミ','官公庁・公社・団体'];
+const LOC=['北海道・東北','関東','中部','近畿','中国・四国','九州・沖縄','海外'];
+const SKILLS=['誰もやらない時、最初に手を挙げられる人','バラバラなチームを、ひとつにまとめられる人','しんどくなっても、最後まで投げ出さない人','みんなが流している時に、「ここおかしくない？」と気づける人','ゴールから逆算して、段取りを組める人','行き詰まった時に、「こうしたら？」と新しい案を出せる人','大事な場面で、自分の意見をはっきり言える人','相手が本当に言いたいことを、引き出せる人','予定外のことが起きても、落ち着いて切り替えられる人','チームの中で、今自分がやるべきことが分かる人','締切や約束を、当たり前に守れる人','プレッシャーの中でも、自分を保てる人'];
+const MUST=['達成感','成長','専門性','社会貢献','自由（自分で決める）','プライベートとの両立','安定','人間関係','安全・健康','お金','社会的な評価'];
+const POLES=[['一人で進める時間が多い','人と一緒に進める時間が多い'],['毎日やることが変わる','やることが決まっている'],['手順を自分で組み立てる','手順が決まっている'],['競い合う','協力し合う'],['こまめに確認しながら進める','ある程度まとめてから見せる'],['静かな場所','にぎやかな場所']];
+const GR=['1年','2年','3年','4年','大学院'];const STL={draft:'下書き',open:'公開',closed:'終了'};
+const tabs=a=>`<div class="tabs"><button data-tab="ev" aria-pressed="${a==='ev'}">参加リンク</button><button data-tab="po" aria-pressed="${a==='po'}">募集データ</button></div>`;
+function bindTabs(){m.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{if(b.dataset.tab==='ev')return draw(EVS);try{const r=await api('adminPostings');POS=r.postings;ED=null;drawP()}catch(e){alert('読み込めませんでした')}})}
+const blank=()=>({id:null,company:'',title:'',status:'draft',spec:{roles:[],fields:[],learn:[],values:[],grades:[],env:['','','','','',''],beginner:true}});
+function chipSet(key,list,max,lab){const a=ED.spec[key]||[];return `<div class="chips">${list.map(x=>`<button type="button" data-c="${key}" data-m="${max}" data-v="${esc(x)}" aria-pressed="${a.includes(x)}">${esc(lab?lab(x):x)}</button>`).join('')}</div>`}
+const sel=(id,list,v,ph)=>`<select id="${id}"><option value="">${ph||'選ぶ'}</option>${list.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+function drawP(){if(!ED)ED=blank();const s=ED.spec;m.innerHTML=tabs('po')+`<h1>募集データ</h1>
+<p class="note">学生へのおすすめに使う募集の中身です。企業から聞いた内容をここに入れます。「公開」にした募集だけが、あとで学生側に出ます（学生側の表示は準備中）。</p>
+<div class="card">
+<label style="margin-top:0">会社・団体名</label><input id="p_co" maxlength="200" value="${esc(ED.company)}">
+<label>募集名</label><input id="p_ti" maxlength="300" value="${esc(ED.title)}" placeholder="例：新商品のSNS企画を考える3日間">
+<label>形式</label>${sel('p_kind',KIND,s.kind)}
+<label>実際にやること</label><textarea id="p_what" rows="3" maxlength="1000" placeholder="例：社員と一緒に新商品のSNS投稿案を3つつくり、最終日にマーケ部長の前で発表">${esc(s.what||'')}</textarea><p class="note">学生がいちばん見る欄です。「業界研究」「会社説明」だけでなく、手を動かす中身を具体的に。</p>
+<label>主に使う興味 <span>（2つまで）</span></label>${chipSet('roles',Object.keys(V),2,x=>V[x])}
+<label>分野 <span>（複数可）</span></label>${chipSet('fields',FIELDS,20)}
+<label>業界</label>${sel('p_ind',IND,s.ind)}
+<label>身につく・使う力 <span>（3つまで）</span></label>${chipSet('learn',SKILLS,3)}
+<label>この職場で得やすいこと <span>（3つまで・比べる情報として出し、おすすめの順番には使いません）</span></label>${chipSet('values',MUST,3)}
+<label>職場の進め方 <span>（当てはまる側だけ）</span></label>${POLES.map(([a,b],k)=>`<div class="pole"><div class="chips">${[['a',a],['','どちらとも'],['b',b]].map(([v,l])=>`<button type="button" data-pole="${k}" data-v="${v}" aria-pressed="${(s.env||[])[k]===v}">${l}</button>`).join('')}</div></div>`).join('')}
+<label>対象</label>${chipSet('grades',GR,5)}<label style="font-weight:500"><input type="checkbox" id="p_beg" style="width:auto" ${s.beginner?'checked':''}> 未経験でも参加できる</label>
+<label>日程・期間</label><input id="p_period" maxlength="200" value="${esc(s.period||'')}" placeholder="例：2月の土日 2日間／週2日・3か月以上">
+<label>場所</label>${sel('p_loc',LOC,s.loc)}${sel('p_online',['対面','オンライン','両方'],s.online,'対面かオンラインか')}
+<label>報酬・交通費 <span>（任意）</span></label><input id="p_paid" maxlength="200" value="${esc(s.paid||'')}" placeholder="例：時給1,200円／交通費支給／なし">
+<label>締切 <span>（任意）</span></label><input id="p_dl" type="date" value="${esc(s.deadline||'')}">
+<label>応募方法・URL <span>（任意）</span></label><input id="p_url" maxlength="500" value="${esc(s.url||'')}">
+<label>メモ <span>（社内用・学生には出しません）</span></label><textarea id="p_note" rows="2" maxlength="1000">${esc(s.note||'')}</textarea>
+<label>状態</label>${sel('p_st',Object.values(STL),STL[ED.status],'')}
+<p class="note">1・2年生向けの募集には「選考」「早期選考」と書かないでください。</p>
+<button id="p_save">${ED.id?'更新する':'保存する'}</button>${ED.id?'<button id="p_new" class="sm" style="width:100%;margin-top:8px;padding:10px">新しく入力する</button>':''}</div>
+<table><tr><th>募集</th><th>状態</th></tr>${POS.map(p=>`<tr><td><b>${esc(p.company)}</b><br><small>${esc(p.title)}</small><br><button class="sm" data-ed="${p.id}">編集</button></td><td><span class="st">${STL[p.status]||''}</span></td></tr>`).join('')||'<tr><td colspan="2" class="note">まだありません</td></tr>'}</table>`;
+bindTabs();
+m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c,v=b.dataset.v,mx=+b.dataset.m;const a=ED.spec[k]=ED.spec[k]||[];const i=a.indexOf(v);if(i>=0)a.splice(i,1);else{if(a.length>=mx)return;a.push(v)}keep();drawP()});
+m.querySelectorAll('[data-pole]').forEach(b=>b.onclick=()=>{ED.spec.env=ED.spec.env||['','','','','',''];ED.spec.env[+b.dataset.pole]=b.dataset.v;keep();drawP()});
+m.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{const p=POS.find(x=>x.id==b.dataset.ed);ED=JSON.parse(JSON.stringify(p));ED.spec.env=ED.spec.env||['','','','','',''];drawP();scrollTo(0,0)});
+const nw=document.getElementById('p_new');if(nw)nw.onclick=()=>{ED=blank();drawP()};
+document.getElementById('p_save').onclick=async()=>{keep();if(!ED.company||!ED.title){alert('会社・団体名と募集名を入れてください');return}try{const r=await api('adminSavePosting',{id:ED.id,company:ED.company,title:ED.title,status:ED.status,spec:ED.spec});POS=r.postings;ED=null;drawP();scrollTo(0,0)}catch(e){alert('保存できませんでした')}}}
+function keep(){const g=id=>{const e=document.getElementById(id);return e?e.value:''};ED.company=g('p_co').trim();ED.title=g('p_ti').trim();const s=ED.spec;s.kind=g('p_kind');s.what=g('p_what');s.ind=g('p_ind');s.period=g('p_period');s.loc=g('p_loc');s.online=g('p_online');s.paid=g('p_paid');s.deadline=g('p_dl');s.url=g('p_url');s.note=g('p_note');s.beginner=!!(document.getElementById('p_beg')||{}).checked;const st=g('p_st');ED.status=Object.keys(STL).find(k=>STL[k]===st)||'draft'}
+function draw(evs){EVS=evs;m.innerHTML=tabs('ev')+`<h1>HELMIO経由の活動</h1>
 <p class="note">活動をつくると「参加リンク」ができます。参加が決まった学生にLINE（エルメ）でこのリンクを送ると、学生のカルテの予定に「HELMIO経由」で入り、参加後の記録も「HELMIO経由」になります。</p>
 <div class="card"><label style="margin-top:0">会社・団体名</label><input id="co" maxlength="200"><label>内容 <span>（任意）</span></label><input id="ti" maxlength="300" placeholder="例：1day仕事体験（企画職）"><label>日付 <span>（任意）</span></label><input id="dt" type="date"><button id="mk">活動をつくる</button></div>
 <table><tr><th>活動</th><th>参加/記録</th></tr>${evs.map(e=>{const u='https://liff.line.me/'+LIFF_ID+'?ev='+e.code;return `<tr><td><b>${esc(e.company)}</b><br><small>${esc(e.title||'')} ${esc(e.date||'')}</small><br><code>${u}</code><br><button class="sm" data-u="${u}">リンクをコピー</button></td><td>${e.joined}人 / ${e.recorded}件</td></tr>`}).join('')||'<tr><td colspan="2" class="note">まだありません</td></tr>'}</table>`;
 document.getElementById('mk').onclick=async()=>{const co=document.getElementById('co').value.trim();if(!co){alert('会社・団体名を入れてください');return}try{const r=await api('adminCreateEvent',{company:co,title:document.getElementById('ti').value,date:document.getElementById('dt').value});draw(r.events)}catch(e){alert('作れませんでした')}};
-m.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.u);b.textContent='コピーしました'}catch(e){prompt('コピーしてください',b.dataset.u)}})}
+bindTabs();m.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.u);b.textContent='コピーしました'}catch(e){prompt('コピーしてください',b.dataset.u)}})}
 (async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}IDT=liff.getIDToken();const r=await api('adminEvents');draw(r.events)}catch(e){m.innerHTML='<h1>このページは管理者だけが使えます</h1>'}})();
 </script></body></html>
