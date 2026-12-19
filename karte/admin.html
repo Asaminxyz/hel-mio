@@ -41,13 +41,18 @@ const SKILLS=['誰もやらない時、最初に手を挙げられる人','バ�
 const MUST=['達成感','成長','専門性','社会貢献','自由（自分で決める）','プライベートとの両立','安定','人間関係','安全・健康','お金','社会的な評価'];
 const POLES=[['一人で進める時間が多い','人と一緒に進める時間が多い'],['毎日やることが変わる','やることが決まっている'],['手順を自分で組み立てる','手順が決まっている'],['競い合う','協力し合う'],['こまめに確認しながら進める','ある程度まとめてから見せる'],['静かな場所','にぎやかな場所']];
 const GR=['1年','2年','3年','4年','大学院'];const STL={draft:'下書き',open:'公開',closed:'終了'};
-const tabs=a=>`<div class="tabs"><button data-tab="ev" aria-pressed="${a==='ev'}">参加リンク</button><button data-tab="po" aria-pressed="${a==='po'}">募集データ</button></div>`;
-function bindTabs(){m.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{if(b.dataset.tab==='ev')return draw(EVS);try{const r=await api('adminPostings');POS=r.postings;ED=null;drawP()}catch(e){alert('読み込めませんでした')}})}
+const tabs=a=>`<div class="tabs"><button data-tab="ev" aria-pressed="${a==='ev'}">参加リンク</button><button data-tab="po" aria-pressed="${a==='po'}">募集データ</button><button data-tab="rv" aria-pressed="${a==='rv'}">体験の声</button></div>`;
+function bindTabs(){m.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{if(b.dataset.tab==='ev')return draw(EVS);if(b.dataset.tab==='rv'){try{drawR((await api('adminReviews')).reviews)}catch(e){alert('読み込めませんでした')}return}try{const r=await api('adminPostings');POS=r.postings;ED=null;drawP()}catch(e){alert('読み込めませんでした')}})}
 const blank=()=>({id:null,company:'',title:'',status:'draft',spec:{roles:[],fields:[],learn:[],values:[],grades:[],env:['','','','','',''],beginner:true}});
 function chipSet(key,list,max,lab){const a=ED.spec[key]||[];return `<div class="chips">${list.map(x=>`<button type="button" data-c="${key}" data-m="${max}" data-v="${esc(x)}" aria-pressed="${a.includes(x)}">${esc(lab?lab(x):x)}</button>`).join('')}</div>`}
 const sel=(id,list,v,ph)=>`<select id="${id}"><option value="">${ph||'選ぶ'}</option>${list.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+const RVST={pending:'未確認',ok:'公開OK',hidden:'出さない'};
+function drawR(rs){m.innerHTML=tabs('rv')+`<h1>体験の声</h1>
+<p class="note">学生が振り返りで書いた声です。「公開OK」にしたものが、同じ募集で3件たまると学生側の募集ページに名前なしで出ます。個人名・社外秘・悪口・連絡先が入っていたら「出さない」に。「会社にだけ」は学生に出ず、企業へのレポート用です。</p>
+${rs.length?rs.map(r=>`<div class="card"><b>${esc((r.postings&&r.postings.company)||'')}｜${esc((r.postings&&r.postings.title)||'')}</b><p class="note">${RVST[r.status]}${r.share?'':'／本人は「見せてOK」にしていません（公開できません）'}${r.warn?'／<b>要注意の言葉があります</b>':''}</p>${r.fun?`<p><span class="note">面白かった瞬間</span><br>${esc(r.fun)}</p>`:''}${r.know?`<p><span class="note">知っておけばよかったこと</span><br>${esc(r.know)}</p>`:''}${r.fix?`<p><span class="note">会社にだけ伝えたいこと</span><br>${esc(r.fix)}</p>`:''}${r.share?`<button class="sm" data-rv="${r.id}" data-st="ok">公開OK</button> `:''}<button class="sm" data-rv="${r.id}" data-st="hidden">出さない</button></div>`).join(''):'<p class="note">まだありません。</p>'}`;bindTabs();
+m.querySelectorAll('[data-rv]').forEach(b=>b.onclick=async()=>{try{drawR((await api('adminSetReview',{id:+b.dataset.rv,status:b.dataset.st})).reviews)}catch(e){alert('保存できませんでした')}})}
 function drawP(){if(!ED)ED=blank();const s=ED.spec;m.innerHTML=tabs('po')+`<h1>募集データ</h1>
-<p class="note">学生へのおすすめに使う募集の中身です。企業から聞いた内容をここに入れます。「公開」にした募集だけが、あとで学生側に出ます（学生側の表示は準備中）。</p>
+<p class="note">学生へのおすすめに使う募集の中身です。企業から聞いた内容をここに入れます。「公開」にした募集だけが、あとで学生側に出ます。</p>
 <div class="card"><label style="margin-top:0">募集ページの文章から下書きする（AI）</label><input id="ai_hp" maxlength="500" placeholder="会社のホームページのURL（任意・https://…）　AIが読んで「この会社ならでは」に使います" value="${esc(AIHP)}" style="margin-bottom:8px"><textarea id="ai_src" rows="4" maxlength="20000" placeholder="企業の募集ページや案内の文章を、そのまま貼り付けてください">${esc(AISRC)}</textarea><button id="ai_go" class="sm" style="width:100%;margin-top:8px;padding:10px">AIで下書きする</button>${AIMSG?`<p class="note">${AIMSG}</p>`:''}</div>
 <div class="card">
 <label style="margin-top:0">会社・団体名</label><input id="p_co" maxlength="200" value="${esc(ED.company)}">
