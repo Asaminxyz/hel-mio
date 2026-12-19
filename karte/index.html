@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HELMIO 自己理解カルテ（見本）</title>
+<meta name="claude:search" content="HELMIOの学生向け自己理解カルテの画面見本。登録時の約15問（興味＝ホランド6分類を動詞で、伸ばしたい力、譲れないもの、参加しやすい条件）と結果画面、あとから追加できる合う職場6問、活動で増える記録。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--sub:#5c5c58;--soft:#eeeeea;--lime:#c7f83d;--line:#d9d9d4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+.en{font-family:"Inter Tight",sans-serif}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;border-inline:2px solid var(--ink)}
+@media(max-width:540px){.app{border-inline:0}}
+.top{position:sticky;top:0;background:#fff;z-index:3;border-bottom:2px solid var(--ink);padding:12px 18px}
+.top .r{display:flex;align-items:center;gap:10px}
+.logo{font:800 18px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.tag{margin-left:auto;font:700 12px inherit;border:1.5px solid var(--ink);border-radius:99px;padding:3px 10px}
+.steps{display:flex;gap:4px;margin-top:10px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--soft)}
+.steps i.on{background:var(--ink)}
+.stage{flex:1;padding:26px 18px 130px}
+.qn{font:600 13px "Inter Tight",sans-serif;color:var(--sub)}
+h1{font-size:clamp(22px,6vw,28px);line-height:1.3;font-weight:900;margin:6px 0 6px;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:17px;font-weight:900;margin:28px 0 10px}
+.why{font-size:13.5px;color:var(--sub);margin-bottom:18px}
+.why b{color:var(--ink);background:var(--lime);padding:0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ink);border-radius:99px;padding:10px 15px;font:700 14px/1 inherit;font-family:inherit;background:#fff;cursor:pointer;min-height:42px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.item{border:1.5px solid var(--ink);border-radius:16px;padding:14px;margin-bottom:10px}
+.item p{margin:0 0 10px;font-weight:700;font-size:15.5px;line-height:1.5}
+.item p small{display:block;font-weight:500;font-size:12.5px;color:var(--sub);margin-top:3px}
+.lead{border:2px solid var(--ink);border-radius:18px;background:var(--lime);padding:14px 16px;font-size:13.5px;margin:8px 0 14px}
+.lead b{display:block;font-size:18px;font-weight:900;margin-bottom:4px}
+.map{margin:8px 0 14px}
+.map small{font-size:11.5px;color:var(--sub)}
+.map div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pill{border:1.5px solid var(--line);color:#aaa;border-radius:99px;padding:3px 11px;font-weight:700;font-size:13px;transition:.25s}
+.pill.warm{border-color:var(--ink);color:var(--ink)}
+.pill.hot{border-color:var(--ink);background:var(--lime);color:var(--ink)}
+.qcard{border:2px solid var(--ink);border-radius:22px;padding:20px 16px 16px;box-shadow:6px 6px 0 var(--ink)}
+.qcard .verb{display:inline-block;font-weight:900;font-size:13px;background:var(--ink);color:#fff;border-radius:99px;padding:2px 12px}
+.qcard .q{font-size:20px;font-weight:900;line-height:1.45;margin:10px 0 6px}
+.qcard .eg{font-size:13px;color:var(--sub);margin:0 0 16px}
+.quad button{min-height:56px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.quad button{border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:8px 6px;font-family:inherit;cursor:pointer;line-height:1.3}
+.quad button b{display:block;font-size:14px}
+.quad button small{font-size:11px;color:var(--sub)}
+.quad .wide{grid-column:1/-1;padding:7px}
+.quad .wide b{font-size:12.5px;font-weight:500}
+.quad button[aria-pressed=true]{background:var(--lime)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tri button{border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:9px 0;font:700 13px inherit;font-family:inherit;cursor:pointer}
+.tri button[aria-pressed=true]{background:var(--lime)}
+.five5{display:grid;gap:8px}.five5 button{border:1.5px solid var(--ink);border-radius:14px;padding:12px;background:#fff;font:inherit;font-weight:700;text-align:left}.five5 button[aria-pressed=true]{background:var(--lime,#c7f83d)}
+.tr{margin:0 0 16px}.tr .ends{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;margin-bottom:6px}.tr .ends span:last-child{text-align:right}.tr .ln{position:relative;display:flex;justify-content:space-between;align-items:center;height:18px}.tr .ln:before{content:'';position:absolute;left:8px;right:8px;top:8px;height:2px;background:#111}.tr .ln i{position:relative;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #111}.tr .ln i.on{background:#c7f83d;width:22px;height:22px;box-shadow:2px 2px 0 #111}.tr .cap{font-size:11.5px;color:var(--sub);margin-top:4px;text-align:center}
+.pole{border:1.5px solid var(--ink);border-radius:16px;padding:14px;margin-bottom:10px}
+.pole .ends{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:700;margin-bottom:10px}
+.pole .ends span:last-child{text-align:right}
+.pole .ends small{display:block;font-weight:500;font-size:11.5px;color:var(--sub)}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.five{justify-items:center}
+.five button{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;font:800 14px "Inter Tight",sans-serif}
+.five button[aria-pressed=true]{background:var(--ink);color:#fff}
+.radio{display:grid;gap:8px}
+.radio button{text-align:left;border:1.5px solid var(--ink);border-radius:14px;background:#fff;padding:12px 14px;font:inherit;cursor:pointer}
+.radio button b{display:block;font-size:15px}
+.radio button small{color:var(--sub);font-size:12.5px}
+.radio button[aria-pressed=true]{background:var(--lime)}
+.note{font-size:12.5px;color:var(--sub);margin-top:10px}
+.foot{position:fixed;left:0;right:0;bottom:0;pointer-events:none}
+.foot .in{max-width:520px;margin:0 auto;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#fff 30%);display:flex;gap:10px;pointer-events:auto}
+.b{min-height:52px;border:2px solid var(--ink);border-radius:99px;font:700 15px inherit;font-family:inherit;cursor:pointer;padding:0 20px;background:#fff}
+.b.main{flex:1;background:var(--ink);color:#fff}
+.b.main:disabled{background:#fff;color:var(--ink);opacity:.4;cursor:not-allowed}
+.hero{border:2px solid var(--ink);border-radius:20px;background:var(--lime);padding:22px 18px;box-shadow:8px 8px 0 var(--ink)}
+.hero h1{font-size:clamp(26px,7vw,34px);margin:0 0 8px}
+.hero p{margin:0;font-size:14.5px}
+ul.plain{padding-left:1.1em;margin:14px 0 0;font-size:14px}
+ul.plain li{margin-bottom:6px}
+.card{border:2px solid var(--ink);border-radius:20px;overflow:hidden;margin-bottom:16px}
+.card .h{padding:12px 16px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .h b{font-size:15.5px;font-weight:900}
+.card .h small{font-size:11.5px;color:var(--sub)}
+.card .bd{padding:14px 16px;font-size:14px}
+.card.lime .h{background:var(--lime)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.bar .t{height:14px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar.hi .t i{background:var(--lime)}
+.verbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.verbs span{font-weight:900;font-size:20px;border-bottom:4px solid var(--lime)}
+.rec{display:grid;gap:10px}
+.rec .r{border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px}
+.rec .k{display:inline-block;font:700 11px inherit;background:var(--ink);color:#fff;border-radius:99px;padding:1px 9px;margin-bottom:4px}
+.rec b{display:block;font-size:15px}
+.rec small{color:var(--sub);font-size:12.5px}
+.lock{border:1.5px dashed var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lock b{display:block;font-size:14.5px}
+.lock small{color:var(--sub);font-size:12px}
+.lock button{flex:none}
+.sm{min-height:38px;font-size:13px;padding:0 14px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.who div{border:1.5px solid var(--line);border-radius:12px;padding:10px}
+.who b{display:block;font-size:12px;color:var(--sub)}
+.mock{font-size:11px;color:var(--sub);text-align:center;margin-top:18px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1.5px solid #111;z-index:50;max-width:520px;margin:0 auto}
+.tabbar button{flex:1;border:0;background:none;padding:12px 2px 16px;font:inherit;font-size:12px;font-weight:700;color:#999}
+.tabbar button[aria-pressed=true]{color:#111;box-shadow:inset 0 3px 0 #C7F83D}
+.subtabs{display:flex;gap:8px;margin:6px 0 14px}.subtabs button{border:1.5px solid #111;background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:13px}.subtabs button[aria-pressed=true]{background:#111;color:#fff}
+.pf{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eee}.pf b{flex:1;font-size:14px}.pf small{color:#777}
+
+.pr{border-bottom:1px solid #eee}.pr summary{list-style:none;display:flex;gap:12px;align-items:baseline;padding:12px 0;cursor:pointer}.pr summary::-webkit-details-marker{display:none}.pr summary:after{content:'›';margin-left:auto;color:#999;font-weight:700}.pr[open] summary:after{transform:rotate(90deg)}
+.pl{flex:none;width:8.6em;font-size:12.5px;color:var(--sub);font-weight:700}.pl small{display:block;font-weight:500;font-size:11px}.pv{font-weight:900;font-size:15px;line-height:1.5}.pv small{display:block;font-weight:500;font-size:12px;color:var(--sub)}.pd{padding:0 0 12px}.pd .card{box-shadow:none}
+.pl2{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.pl2 b{display:block;font-size:14.5px}.pl2 small{color:var(--sub);font-size:12px}.pdt{flex:none;width:3.6em;font:800 15px "Inter Tight",sans-serif}.pst{flex:none;font-size:11.5px;font-weight:700;border:1.5px solid var(--ink);border-radius:99px;padding:1px 8px}
+.lik{display:grid;gap:6px}.lik.row{grid-template-columns:repeat(3,1fr)}.lik button{border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:10px 8px;font:inherit;font-size:14px;cursor:pointer}.lik button[aria-pressed=true]{background:var(--lime);font-weight:700}
+.why2{margin-top:6px;font-size:12px;color:var(--sub)}.why2 span{font-weight:700;margin-right:6px;color:var(--ink)}.why2 i{font-style:normal;display:inline-block;margin-right:8px}.why2 i:before{content:'・'}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="r"><span class="logo">HELMIO</span><span class="tag">自己理解カルテ</span></div><div class="steps" id="steps"></div></div>
+  <main class="stage" id="stage"></main>
+</div>
+<div class="foot"><div class="in"><button class="b" id="back">戻る</button><button class="b main" id="next">はじめる</button></div></div>
+<script>
+const VC={R:'var(--c-r)',I:'var(--c-i)',A:'var(--c-a)',S:'var(--c-s)',E:'var(--c-e)',C:'var(--c-c)'};const V={R:'モノを扱う',I:'調べる',A:'表現する',S:'支える',E:'人を動かす',C:'整える'};
+const ITEMS=[
+ ['R','手を動かして、モノや仕組みを作る・直す','例：自転車やPCを自分で直す、棚や模型を作ってみる'],
+ ['I','データや情報を集めて、原因を突き止める','例：試合の動画を見返して負けた理由を探す、バズった投稿がなぜ伸びたか調べる'],
+ ['A','デザイン・文章・映像で、自分なりに表現する','例：部のSNSの写真や動画を作る、文化祭のポスターを描く'],
+ ['S','人に教えたり、相談に乗ったりする','例：後輩に練習メニューを教える、友達の就活の相談に乗る'],
+ ['E','人を説得して、周りを巻き込む','例：友達をイベントや新しいお店に誘う、グループで自分の案を通す'],
+ ['C','情報や資料を、見やすく整理する','例：部の会計やシフト表を管理する、ゼミの資料を見やすくまとめる'],
+ ['R','現場に出て、体を動かしながら働く','例：イベント設営、引っ越しや飲食店のホールのバイト'],
+ ['I','仕組みや理屈を、納得いくまで考える','例：「なぜこの戦術が効くのか」を突き詰める、ニュースの背景を調べ込む'],
+ ['A','ゼロから、新しいアイデアを考える','例：新歓の企画を考える、「こんなサービスあったら」を考える'],
+ ['S','人の世話や手助けをする','例：新入生や留学生に学内を案内する、友達の引っ越しを手伝う'],
+ ['E','みんなの先頭に立って、物事を進める','例：飲み会や旅行の幹事をする、グループ課題で役割分担を決める'],
+ ['C','計画を立てて、そのとおりに進める','例：試験までの勉強計画を立てる、旅行の行程を組む']];
+const SKILLS=['誰もやらない時、最初に手を挙げられる人','バラバラなチームを、ひとつにまとめられる人','しんどくなっても、最後まで投げ出さない人','みんなが流している時に、「ここおかしくない？」と気づける人','ゴールから逆算して、段取りを組める人','行き詰まった時に、「こうしたら？」と新しい案を出せる人','大事な場面で、自分の意見をはっきり言える人','相手が本当に言いたいことを、引き出せる人','予定外のことが起きても、落ち着いて切り替えられる人','チームの中で、今自分がやるべきことが分かる人','締切や約束を、当たり前に守れる人','プレッシャーの中でも、自分を保てる人','まだ分からない'];
+const EG={'一人で進める時間が多い方が集中できる':'例：黙々と資料を作る','人と一緒に進める時間が多い方が集中できる':'例：相談しながら進める','毎日やることが変わる方が集中できる':'例：日によって違う仕事','やることが決まっている方が集中できる':'例：毎日の流れが同じ','手順を自分で組み立てる方が集中できる':'例：やり方は任される','手順が決まっている方が集中できる':'例：マニュアルがある','競い合う方が力が出る':'例：成績ランキングがある','協力し合う方が力が出る':'例：チームで成果を出す','こまめに確認しながら進める方が集中できる':'例：毎日声をかけてもらう','ある程度まとめてから見せる方が集中できる':'例：困った時だけ相談','静かな場所の方が集中できる':'例：集中できるオフィス','にぎやかな場所の方が集中できる':'例：会話が多い職場','誰もやらない時、最初に手を挙げられる人':'','バラバラなチームを、ひとつにまとめられる人':'','しんどくなっても、最後まで投げ出さない人':'','みんなが流している時に、「ここおかしくない？」と気づける人':'','ゴールから逆算して、段取りを組める人':'','行き詰まった時に、「こうしたら？」と新しい案を出せる人':'','大事な場面で、自分の意見をはっきり言える人':'','相手が本当に言いたいことを、引き出せる人':'','予定外のことが起きても、落ち着いて切り替えられる人':'','チームの中で、今自分がやるべきことが分かる人':'','締切や約束を、当たり前に守れる人':'','プレッシャーの中でも、自分を保てる人':'','自分から動く':'例：言われる前に手を挙げる、自分で始める','人を巻き込む・引っぱる':'例：周りに声をかけて、チームを目標に向かわせる（リーダーシップ）','最後までやり切る':'例：長期の活動を途中で投げ出さずに続ける','課題を見つける':'例：「ここが問題では？」に気づける','計画を立てる':'例：ゴールから逆算して段取りを組む','アイデアを生み出す':'例：今までにない企画を考える','自分の考えを伝える':'例：プレゼン、文章、SNSで自分の意見を伝える','人の話を聴く':'例：相手の本音を引き出す','変化に対応する':'例：予定外のことにも柔軟に対応する','周りの状況をつかむ':'例：チームの中で自分の役割を見つける','約束やルールを守る':'例：締切や時間をきちんと守る','ストレスとうまく付き合う':'例：プレッシャーの中でも落ち着いて動く','まだ分からない':'試しながら見つければ大丈夫','達成感':'難しいことをやり遂げた手応えを大事にしたい','成長':'できることが増えていく実感を大事にしたい','専門性':'ひとつの分野を深めていくことを大事にしたい','社会貢献':'仕事が、社会や誰かの役に立つことを大事にしたい','自由（自分で決める）':'仕事の進め方を、自分で決められることを大事にしたい','プライベートとの両立':'仕事以外の時間を、しっかり持てることを大事にしたい','安定':'先の見通しを持って、長く働けることを大事にしたい','安全・健康':'体や心に無理のない働き方を大事にしたい','お金':'収入の高さを大事にしたい','社会的な評価':'仕事の成果が、周りや世の中に知られることを大事にしたい','人間関係':'一緒に働く人との関係を大事にしたい','授業・部活と両立できる':'例：平日夜や土日だけ、練習のない日だけ','報酬がある':'例：謝礼や部費、時給が出る','オンラインで参加できる':'例：家からZoomで参加','短時間で参加できる':'例：1〜2時間で終わる','家や大学から通いやすい':'例：キャンパスの近く、乗り換えなし','特に条件はない':'','一人で集中する時間が多い':'例：黙々と資料を作る','人と一緒に進める時間が多い':'例：相談しながら進める','毎日やることが変わる':'例：日によって違う仕事','やることが決まっている':'例：毎日の流れが同じ','自分で決めて進める':'例：やり方は任される','手順がはっきりしている':'例：マニュアルがある','競い合って高め合う':'例：成績ランキングがある','協力して進める':'例：チームで成果を出す','こまめに見てもらう':'例：毎日声をかけてもらう','任せてもらう':'例：困った時だけ相談','静かな場所':'例：集中できるオフィス','にぎやかな場所':'例：会話が多い職場'};
+const FIELDS=["医療・健康", "自然・動物・農業", "メディア・広告・SNS", "デザイン・アート", "音楽・エンタメ・舞台", "言葉・文章・語学", "食・料理", "ものづくり・機械・建築", "IT・データ・理数", "教育・人の成長", "福祉・社会の課題", "人事・接客・サービス", "お金・経営・事務", "ビジネス・起業・営業", "法律・政治・行政", "スポーツ・体を動かす", "交通・安全・防災", "特にない"];Object.assign(EG,{'医療・健康':'例：病院、ヘルスケア、スポーツ医学','自然・動物・農業':'例：アウトドア、動物、食の生産','メディア・広告・SNS':'例：動画、記事、広告づくり','デザイン・アート':'例：グラフィック、ファッション、空間デザイン','音楽・エンタメ・舞台':'例：ライブ、イベント、演劇','言葉・文章・語学':'例：小説、コピー、翻訳','食・料理':'例：飲食店、商品開発、食のイベント','ものづくり・機械・建築':'例：家電、車、建物','IT・データ・理数':'例：アプリ、AI、データ分析','教育・人の成長':'例：塾、研修、部活の指導','福祉・社会の課題':'例：地域、子育て支援、障がい','人事・接客・サービス':'例：採用、ホテル、販売','お金・経営・事務':'例：会計、金融、会社の運営','ビジネス・起業・営業':'例：新規事業、営業、コンサル','法律・政治・行政':'例：弁護士、公務員、政策','スポーツ・体を動かす':'例：競技、トレーナー、大会運営','交通・安全・防災':'例：鉄道、航空、警察・消防'});
+const FMAP={S:['教育・人の成長','福祉・社会の課題','医療・健康','人事・接客・サービス','スポーツ・体を動かす'],I:['IT・データ・理数','医療・健康','自然・動物・農業','法律・政治・行政'],R:['ものづくり・機械・建築','自然・動物・農業','交通・安全・防災','スポーツ・体を動かす','食・料理'],A:['デザイン・アート','音楽・エンタメ・舞台','言葉・文章・語学','メディア・広告・SNS','食・料理'],E:['ビジネス・起業・営業','メディア・広告・SNS','法律・政治・行政','お金・経営・事務'],C:['お金・経営・事務','人事・接客・サービス','IT・データ・理数','交通・安全・防災']};
+const MUST=['達成感','成長','専門性','社会貢献','自由（自分で決める）','プライベートとの両立','安定','人間関係','安全・健康','お金','社会的な評価','まだ分からない'];
+const GOALS=['インターンや企業とのプロジェクトに参加したい','謝礼つきのアンケートやモニターに参加したい','部・団体の協賛を探したい','まだ分からない、見てみたい'];
+const WHEN=['平日の夕方以降','土日','春休み・夏休みなどの長期休み','いつでも調整できる'];const HOW=['オンラインなら参加しやすい','対面でも大丈夫'];const LEN=['1日で終わるもの','数日〜1週間','1か月以上の長期'];const PAY=['報酬があるものだけ見たい','報酬はなくてもいい'];
+const SPONLY=()=>s.goal.length===1&&s.goal[0]==='部・団体の協賛を探したい';
+const BFI=[["E", "人と会ったり話したりする時間が多い日の方が、元気が出る。", 0], ["A", "自分の予定と友達の頼みが重なったら、自分の予定を選ぶことが多い。", 1], ["C", "自分でやると決めたことは、途中で飽きても最後まで進めることが多い。", 0], ["N", "しっかり準備した発表でも、直前になると落ち着かないことが多い。", 1], ["O", "ノートやスライドを作るとき、色や形、言い回しを自分なりに工夫したくなる。", 0], ["E", "自由に過ごせる時間は、誰かと話すより一人で過ごしたい。", 1], ["A", "話し合いで意見が分かれたら、自分が折れて収めることが多い。", 0], ["C", "締め切りまで余裕のある課題でも、取り組む時間を先に決めておく。", 0], ["N", "ちょっとした嫌な出来事なら、翌日には気持ちが落ち着いていることが多い。", 0], ["O", "ぼーっと空想にふけることは、あまりない。", 1], ["E", "何人かで話しているとき、自分から新しい話題を出すことは少ない。", 1], ["A", "人に嫌な思いをさせるくらいなら、自分のしたいことを我慢する。", 0], ["C", "部屋や机が散らかっていても、あまり気にならない。", 1], ["N", "大きな支障がなくても、急な予定変更があるとイライラすることが多い。", 1], ["O", "ふだん疑問に思ったことについて、その仕組みや理由を深く考えることは少ない。", 1], ["E", "初対面の人もいる集まりに、機会があれば参加したくなる。", 0], ["A", "意見が違うときは、相手の受け止め方より、自分の考えをそのまま伝えることを優先する。", 1], ["C", "ほかの予定に余裕があっても、課題に取りかかるのは締め切り直前になることが多い。", 1], ["N", "人に急かされても、気持ちはふだんどおりでいられる。", 0], ["O", "自分と違う考え方に出会うと、その考え方を理解してみたくなる。", 0]];
+const TRAITS=[['E','一人の時間で元気が出る','人と話す時間で元気が出る'],['A','ぶつかった時、自分の側を取ることが多い','ぶつかった時、相手の側を取ることが多い'],['C','課題は、やる気が出た時に進めることが多い','課題は、やる時間を先に決めて進めることが多い'],['N','本番前や急な予定変更で、気持ちがざわつきやすい','本番前や急な予定変更でも、気持ちがざわつきにくい'],['O','目の前のやることを、そのまま進めることが多い','空想したり、仕組みを考えたり、自分なりに工夫したりすることが多い']];
+const L5=['全くあてはまらない','あてはまらない','どちらともいえない','あてはまる','とてもよくあてはまる'];
+function trait(t){let sum=0;BFI.forEach(([d,,r],k)=>{if(d===t){const v=s.bfi[k];sum+=r?6-v:v}});const m=sum/4;return m<=2.33?0:m>=3.67?2:1}
+const POLES=[['一人で進める時間が多い方が集中できる','人と一緒に進める時間が多い方が集中できる'],['毎日やることが変わる方が集中できる','やることが決まっている方が集中できる'],['手順を自分で組み立てる方が集中できる','手順が決まっている方が集中できる'],['競い合う方が力が出る','協力し合う方が力が出る'],['こまめに確認しながら進める方が集中できる','ある程度まとめてから見せる方が集中できる'],['静かな場所の方が集中できる','にぎやかな場所の方が集中できる']];
+const ACT={"R": ["試作やモノづくりを手伝うインターン", "現場の仕事を体験する1日インターン"], "I": ["調査やデータ分析を手伝うインターン", "学生アンケートを分析するプロジェクト"], "A": ["企画やSNS発信を手伝うインターン", "動画や記事をつくるプロジェクト"], "S": ["人のサポートや相談対応を手伝うインターン", "イベントで参加者を案内・サポートする役"], "E": ["営業や提案を手伝うインターン", "企業に企画を提案するプロジェクト"], "C": ["事務や進行管理を手伝うインターン", "イベントの段取り・進行管理を担当する役"]};
+const OCC=[["乳製品製造",5,55,3.58,3.05,2.65,3.17,2.98,3.35],["清酒製造",9,53,3.55,3.1,2.79,3.16,3.03,3.21],["しょうゆ製造",11,56,3.67,3.23,2.51,3.08,3.08,3.44],["ワイン製造",13,42,3.71,3.29,2.96,3.38,3.29,3.38],["建築設計技術者",20,80,3.48,3.42,3.44,3.42,3.62,3.35],["建築施工管理技術者",21,65,3.57,3.1,2.72,3.49,3.38,3.21],["土木設計技術者",22,73,3.31,3.38,2.97,3.24,3.2,3.25],["土木施工管理技術者",23,51,3.59,3.16,2.79,3.43,3.35,3.06],["CADオペレーター",25,42,3.43,3.22,3.22,2.84,2.98,3.32],["ホテル・旅館支配人",52,51,2.68,2.71,3.04,4.32,3.82,3.14],["銀行支店長",53,96,2.86,2.89,2.44,3.73,3.79,3.29],["デパート店員",54,38,3.2,2.53,3.11,4.25,3.28,3.24],["スーパー店長",55,69,2.98,2.78,2.68,3.69,3.48,3.22],["商社営業",58,67,3.36,2.97,2.3,3.66,3.6,3.18],["住宅・不動産営業",59,74,2.71,2.55,2.39,4.01,3.52,3.33],["自動車営業",60,46,3.44,3.06,2.55,3.95,3.47,3.15],["広告営業",61,76,3.03,3.11,3.44,3.98,3.97,3.0],["印刷営業",62,62,3.17,3.0,3.04,3.47,3.33,3.31],["医薬情報担当者（MR）",63,92,2.76,3.32,2.27,4.14,3.77,3.33],["コールセンターオペレーター",64,35,2.59,2.55,2.04,3.77,2.82,3.56],["せり人",65,61,2.78,2.66,2.46,3.81,3.51,3.24],["フラワーショップ店員",66,37,3.79,3.03,4.1,4.07,3.26,3.41],["電器店店員",67,54,3.51,2.89,2.6,3.83,3.2,3.07],["書店員",68,44,3.33,2.94,3.25,3.97,3.22,3.41],["メガネ販売",69,60,3.89,3.28,3.0,4.18,3.3,3.31],["スポーツ用品販売",70,57,3.51,2.86,2.78,3.99,3.56,3.26],["ホームセンター店員",71,38,3.53,2.77,2.84,3.83,3.05,3.28],["衣料品販売",73,46,2.79,2.72,3.24,4.16,3.2,2.88],["フランチャイズチェーン・スーパーバイザー",75,57,2.37,3.0,2.37,3.83,3.83,3.13],["中小企業診断士",80,92,2.77,3.32,2.71,3.68,3.93,2.77],["経営コンサルタント",81,66,2.98,3.51,2.74,3.72,3.88,2.72],["ファイナンシャル・プランナー",82,74,2.5,3.07,2.28,3.83,3.5,3.03],["社会保険労務士",83,83,2.54,3.18,2.38,3.87,3.71,3.54],["司法書士",84,84,2.8,3.51,2.15,3.83,3.25,3.71],["行政書士",85,87,2.65,3.27,2.2,3.9,3.45,3.42],["土地家屋調査士",86,61,3.62,3.72,2.68,3.67,3.2,3.45],["翻訳者",87,81,3.02,3.86,3.2,2.94,2.77,3.14],["通訳者",88,66,2.82,3.52,2.99,3.97,3.15,3.27],["公認会計士",90,81,2.86,3.83,2.29,4.18,3.83,3.54],["弁理士",91,74,3.54,3.72,2.54,3.34,3.03,3.31],["税理士",92,64,2.61,3.33,2.21,3.81,3.32,3.54],["不動産鑑定士",93,86,2.95,3.34,2.28,3.32,3.08,3.02],["気象予報士",94,85,3.22,3.63,2.89,3.15,3.11,2.93],["旅行会社カウンター係",109,72,3.13,2.93,2.83,3.87,3.48,3.36],["ツアーコンダクター",110,57,2.82,3.17,3.03,4.29,3.69,2.88],["通訳ガイド",114,78,2.84,3.55,3.48,4.27,3.67,3.04],["スポーツインストラクター",120,47,3.46,3.24,3.09,3.97,3.45,3.14],["音楽教室講師",122,77,3.29,3.73,4.45,4.07,3.33,3.21],["レンタカー店舗スタッフ",124,42,3.27,2.65,2.48,3.72,3.23,3.2],["児童相談所相談員",129,67,2.46,2.97,2.54,3.97,3.17,2.79],["福祉事務所ケースワーカー",130,65,2.72,2.88,2.45,4.2,2.91,3.26],["手話通訳者",135,48,2.74,2.89,2.85,3.85,3.33,2.78],["キャリアカウンセラー/キャリアコンサルタント",136,73,2.44,3.03,2.39,4.46,3.56,2.76],["福祉用具専門相談員",137,42,3.54,3.01,2.44,3.94,3.21,3.3],["国家公務員（行政事務）",138,86,3.07,3.1,2.43,3.55,3.21,3.74],["地方公務員（行政事務）",139,78,3.04,2.86,2.37,3.49,3.26,3.35],["警察官（都道府県警察）",140,92,3.16,3.05,2.38,4.27,3.27,3.61],["麻薬取締官",142,86,3.62,3.75,1.7,4.46,3.79,3.46],["入国警備官",143,64,3.2,3.8,1.6,4.24,3.56,4.04],["家庭裁判所調査官",146,100,3.0,4.0,2.74,4.9,3.79,3.1],["法務教官",147,96,3.28,3.6,3.16,4.04,3.44,3.32],["刑務官",148,75,2.72,2.41,1.93,3.43,2.79,3.48],["税務事務官",149,69,2.91,3.24,2.29,3.72,3.43,3.52],["外務公務員（外交官）",150,95,3.05,4.38,3.05,4.45,4.09,3.62],["国際公務員",151,61,2.73,3.0,2.73,2.82,2.77,2.96],["消防官",155,67,3.55,3.24,2.39,3.4,2.94,3.24],["細胞検査士",162,72,3.54,4.1,2.82,2.92,2.69,3.21],["図書館司書",182,83,3.17,3.83,3.43,4.04,3.47,3.67],["学芸員",185,65,3.7,4.3,3.81,4.0,3.65,3.3],["パイロット",189,86,3.86,3.41,2.59,3.62,3.11,3.56],["空港グランドスタッフ",194,66,3.18,2.71,2.43,3.98,3.16,3.27],["駅務員",195,64,2.95,2.43,2.18,3.54,2.99,3.54],["通関士",202,85,2.79,3.08,2.42,3.2,2.79,3.35],["航空管制官",203,76,3.61,3.1,2.95,3.56,3.17,3.46],["ディスパッチャー（航空機運航管理者）",204,88,3.31,3.35,2.23,3.27,3.35,3.46],["客室乗務員",205,84,2.94,2.54,2.73,4.42,3.22,3.36],["新聞記者",208,85,3.03,3.6,3.28,3.93,3.38,2.85],["雑誌記者",209,74,3.21,3.56,3.64,4.04,3.65,2.83],["図書編集者",210,75,3.08,3.94,3.53,3.87,3.71,2.95],["雑誌編集者",211,76,3.35,3.51,3.84,3.85,3.68,2.91],["テレビ・ラジオ放送技術者",212,69,3.92,3.25,3.62,3.47,3.38,3.05],["映像編集者",214,61,3.95,3.44,4.2,3.67,3.22,2.89],["放送記者",215,94,3.47,3.88,3.47,4.38,3.72,2.72],["アナウンサー",216,71,2.86,3.3,3.63,4.09,3.53,2.89],["放送ディレクター",217,83,3.93,3.66,4.01,4.33,4.1,2.88],["アウトドアインストラクター",219,57,3.56,3.39,3.03,3.64,3.31,3.12],["水産技術者",228,58,3.46,3.48,2.48,3.09,3.15,2.85],["ネット通販の運営",239,28,3.51,2.75,2.83,3.28,3.47,3.3],["Webマーケティング（ネット広告・販売促進）",240,67,3.07,3.63,3.65,3.4,3.49,3.21],["学童保育指導員",242,46,3.02,2.98,2.95,3.54,3.05,3.0],["児童指導員",243,52,3.0,3.05,3.03,3.53,3.08,2.91],["障害者福祉施設指導専門員（生活支援員、就労支援員等）",244,52,2.81,2.83,2.7,3.23,2.95,2.86],["起業、創業",250,44,2.92,2.89,2.62,3.38,3.13,2.91],["機械設計技術者",262,67,3.57,3.47,2.84,3.19,3.21,2.89],["半導体技術者",267,64,3.57,3.55,2.61,3.0,3.07,2.91],["半導体製造",268,48,3.58,2.89,2.27,2.76,2.58,3.35],["自動車技術者",270,57,3.67,3.63,2.93,3.21,3.19,2.98],["精密機器技術者",271,57,3.6,3.42,2.82,3.2,3.16,2.98],["電気技術者",272,54,3.49,3.17,2.17,2.56,2.83,3.02],["電子機器技術者",273,60,3.83,3.55,2.48,2.98,3.05,3.07],["電気通信技術者",274,51,3.39,2.95,2.4,3.12,3.14,2.84],["家電修理",275,46,3.53,3.26,2.77,3.14,2.77,2.96],["プラント設計技術者",276,51,3.36,3.0,2.57,3.15,3.19,3.02],["医薬品製造",295,47,3.29,2.96,2.83,3.0,2.92,3.12],["生産・品質管理技術者",296,47,3.41,3.19,2.46,3.17,3.24,3.25],["タイヤ製造",297,42,3.08,2.46,2.38,2.69,2.62,2.88],["化粧品製造",298,36,3.47,3.0,2.33,2.64,2.56,3.31],["原子力技術者",301,69,3.56,3.4,2.44,3.16,3.4,3.2],["発電所運転管理",302,46,3.76,2.96,2.57,3.15,3.22,3.35],["分析化学技術者",303,62,3.98,4.11,2.18,2.9,2.76,3.44],["ファインセラミックス製造技術者",305,49,3.77,3.9,2.48,2.88,3.27,2.88],["高分子化学技術者",308,77,3.46,3.79,2.5,2.83,2.88,2.62],["バイオテクノロジー技術者",309,76,3.69,3.92,2.69,2.9,3.23,2.81],["宇宙開発技術者",310,70,2.96,3.48,2.7,2.83,2.96,2.91],["航空機開発エンジニア（ジェットエンジン）",311,74,3.74,3.61,2.96,3.13,3.13,3.13],["システムエンジニア（受託開発）",312,85,3.29,3.15,2.71,3.24,3.19,2.98],["プログラマー",313,65,3.75,3.76,2.73,2.9,2.88,3.12],["システムエンジニア（Webサービス開発）",314,85,3.24,3.24,2.82,3.13,3.1,3.0],["システムエンジニア（組込み、IoT）",315,72,3.74,3.68,2.86,3.36,3.14,3.04],["ソフトウェア開発（パッケージソフト）",316,78,3.31,3.49,2.64,3.0,3.15,2.85],["ソフトウェア開発（スマホアプリ）",317,67,3.32,3.4,2.97,2.79,3.03,2.6],["システムエンジニア（基盤システム）",318,84,3.45,3.35,2.76,3.48,3.41,3.12],["運用・管理（IT）",319,63,3.6,3.32,2.63,2.82,2.9,3.15],["ヘルプデスク（IT）",320,61,3.37,3.27,2.4,3.37,2.98,3.31],["セキュリティエキスパート（オペレーション）",321,75,3.1,3.4,2.6,2.95,2.88,2.73],["プロジェクトマネージャ（IT）",322,84,3.57,2.86,2.52,3.43,3.38,2.91],["データサイエンティスト",323,55,3.36,3.85,2.72,3.03,3.21,2.72],["DXプロデューサー",324,95,2.81,3.14,2.76,3.38,3.81,2.24],["AIエンジニア",325,64,3.48,3.76,3.0,2.97,2.94,2.82],["Webデザイナー（Web制作会社）",326,45,3.56,3.41,3.65,3.2,3.26,3.2],["Webディレクター（Web制作会社）",327,71,3.34,3.38,3.55,3.55,3.75,2.97],["動画制作",328,33,3.52,3.52,4.05,3.58,3.55,2.94],["アートディレクター",331,66,3.48,3.39,3.86,3.48,3.59,2.88],["広告デザイナー",332,47,3.11,3.0,3.67,3.16,3.18,2.91],["広告ディレクター",333,75,3.13,3.31,3.59,3.56,3.72,2.74],["コピーライター",335,67,3.21,3.52,3.86,3.52,3.5,2.74],["インテリアデザイナー",337,64,3.58,3.25,3.71,3.46,3.32,3.03],["インテリアコーディネーター",338,56,3.68,3.36,3.96,4.02,3.51,2.77],["イラストレーター",342,32,3.59,3.73,4.42,3.14,2.98,2.69],["ジュエリーデザイナー",350,33,3.95,3.52,4.52,3.71,3.81,2.43],["インダストリアルデザイナー",354,63,4.42,4.21,4.25,3.62,3.58,2.42],["商業カメラマン",355,40,3.83,3.3,3.96,3.52,3.47,2.88],["テレビカメラマン",356,58,3.86,3.36,3.64,3.44,3.39,3.11],["報道カメラマン",357,78,3.35,3.17,3.44,3.52,3.17,2.87],["テクニカルライター",358,56,3.59,3.11,3.56,3.37,3.11,3.22],["ITコンサルタント",362,75,3.22,3.55,2.71,3.55,3.73,2.88],["広報コンサルタント",363,75,2.84,3.27,3.22,3.36,3.49,2.47],["人事コンサルタント",364,87,2.47,2.66,2.45,3.34,3.25,2.68],["知的財産コーディネーター",365,78,3.22,3.45,2.55,2.96,3.0,2.9],["知的財産サーチャー",366,69,3.21,3.75,2.17,3.04,2.92,3.21],["土木・建築工学研究者",388,59,3.41,3.33,2.83,3.28,3.35,2.8],["情報工学研究者",389,64,3.56,4.31,2.81,2.94,3.25,2.44],["科学捜査研究所鑑定技術職員",391,95,4.61,4.63,1.93,3.63,2.85,4.27],["薬学研究者",392,62,3.62,4.17,2.47,3.21,3.26,2.94],["バイオテクノロジー研究者",393,79,3.71,4.05,2.89,3.09,3.15,2.72],["学習塾教師",396,75,3.07,3.04,2.76,3.9,3.24,3.19],["日本語教師",397,83,3.34,3.48,3.0,3.78,3.19,3.08],["英会話教師",398,68,3.02,3.25,3.05,3.77,3.22,3.13],["職業訓練指導員",399,49,3.65,3.33,2.86,3.96,3.35,3.44],["社会教育主事",400,80,3.04,2.98,2.98,3.16,3.04,2.89],["治験コーディネーター",407,82,2.23,2.57,2.3,2.7,2.59,2.7],["医療ソーシャルワーカー",408,86,2.79,2.83,2.63,3.15,2.96,2.87],["福祉ソーシャルワーカー",409,64,2.74,2.78,2.68,3.56,3.1,2.94],["カウンセラー（医療福祉分野）",411,56,2.95,3.37,3.05,3.93,2.91,2.65],["スクールカウンセラー",412,59,2.58,3.04,2.98,4.0,3.16,2.64],["調香師",419,81,3.65,4.68,4.26,4.07,3.68,2.81],["秘書",426,69,3.3,2.98,2.67,3.65,3.13,3.68],["受付事務",427,46,2.71,2.48,2.71,3.35,3.0,3.1],["一般事務",428,42,3.13,2.79,2.62,3.18,2.89,3.25],["経理事務",430,64,2.89,2.7,2.17,2.78,3.02,3.23],["営業事務",431,58,2.93,2.82,2.63,3.38,3.15,3.17],["人事事務",432,79,3.02,3.0,2.49,3.27,3.24,3.39],["総務事務",433,56,3.36,3.25,2.74,3.33,3.41,3.44],["企画・調査担当",434,84,3.15,3.11,2.78,3.17,3.57,2.93],["調剤薬局事務",435,35,3.29,2.87,2.48,3.44,2.75,3.31],["生産・工程管理事務",437,68,3.31,3.11,2.53,2.87,3.16,3.0],["銀行等窓口事務",438,62,3.48,2.8,2.31,3.78,2.98,3.74],["貿易事務",439,72,3.11,2.97,2.5,3.08,3.03,3.32],["損害保険事務",440,74,3.04,3.07,2.18,3.39,2.89,3.09],["通信販売受付事務",441,42,2.58,2.24,2.27,3.41,2.63,3.27],["学校事務",442,82,3.25,3.25,2.66,3.96,3.66,3.52],["広報・PR担当",444,72,3.12,3.23,3.3,3.66,3.52,3.09],["IR広報担当",445,91,3.48,3.6,3.32,4.08,3.84,3.08],["企業法務担当",446,91,2.88,3.74,2.44,3.64,3.58,3.32],["コンプライアンス推進担当",447,89,2.88,3.26,2.58,3.33,3.53,3.25],["医薬品販売/登録販売者",448,37,2.92,2.95,2.55,3.37,2.97,3.07],["携帯電話販売",450,51,3.13,2.68,2.57,3.8,3.17,2.97],["コンサルティング営業（IT）",452,74,3.3,3.17,2.83,3.33,3.2,3.1],["保険営業（生命保険、損害保険）",453,55,2.91,2.98,2.67,3.46,3.22,3.18],["銀行・信用金庫渉外担当",454,91,2.96,2.8,2.43,3.71,3.43,3.21],["ディーラー",455,48,3.23,3.46,2.6,2.67,3.0,3.14],["マーケティング・リサーチャー",456,87,3.07,3.22,2.78,3.47,3.69,2.96],["証券アナリスト",457,84,3.4,3.78,2.47,3.2,3.29,2.78],["商品企画開発（チェーンストア）",461,54,3.11,3.38,2.96,3.64,3.47,2.75],["OA機器営業",462,77,3.15,2.65,2.58,3.33,3.13,3.0],["証券外務員",463,87,2.75,3.02,2.3,3.44,2.95,3.04],["アクチュアリー",468,92,2.95,4.59,2.27,3.8,4.2,3.56],["内部監査人",469,93,2.86,3.23,2.2,3.3,3.44,3.23],["ファンドマネージャー",470,83,3.5,4.12,2.42,3.58,3.77,3.0],["M&Aマネージャー、M&Aコンサルタント/M&Aアドバイザー",471,77,2.88,3.04,2.71,3.33,3.67,2.46],["代理店営業（保険会社）",472,50,2.67,2.7,2.4,3.15,2.95,3.17],["マンション管理員",473,40,3.14,2.65,2.29,3.51,2.94,3.38],["マンション管理フロント",474,54,3.12,2.75,2.48,3.44,3.23,3.33],["畜産技術者",508,46,3.83,3.83,2.27,3.23,3.1,3.27],["国際協力専門家",513,62,3.33,3.76,3.19,3.95,3.71,2.81],["会社経営者",514,54,2.87,3.06,2.53,3.35,3.46,2.91],["法務技官（心理）（矯正心理専門職）",516,100,2.83,4.23,3.13,4.73,3.53,3.47],["入国審査官",517,83,3.0,3.8,1.9,4.37,3.17,4.2],["検察事務官",518,90,3.17,3.83,2.07,4.24,3.03,4.45],["労働基準監督官",519,95,3.9,4.26,1.87,4.74,2.9,4.32],["特許審査官",521,96,3.04,3.88,2.04,3.12,2.83,4.38],["食品営業（食品メーカー）",527,50,3.28,2.8,2.6,3.88,3.52,3.16],["自動運転開発エンジニア（自動車）",528,57,3.91,3.68,2.64,3.64,3.73,3.41],["医療機器開発技術者",529,73,3.75,3.65,2.35,3.4,3.15,3.15],["総務課長",536,78,3.73,3.09,2.33,3.97,4.0,3.76],["人事課長",537,85,3.15,3.27,2.46,4.12,4.04,3.27],["経理課長",538,58,2.86,3.0,2.17,3.1,3.31,3.72],["営業課長",539,61,3.61,2.84,2.26,4.23,3.77,3.29],["デバッグ作業",540,35,3.58,3.65,2.85,3.19,3.04,3.5],["出荷・受荷事務",542,48,3.36,2.64,2.41,3.32,2.91,3.54],["マーチャンダイザー、バイヤー",544,69,2.96,3.04,3.09,4.13,3.91,2.96],["保育補助者",546,41,3.42,2.71,3.46,4.17,3.12,3.25],["イベントの企画・運営",566,70,3.43,3.25,3.5,4.25,4.11,3.18],["学校事務（私立大学）",567,83,2.97,3.15,2.54,3.58,3.64,3.36],["衛生管理者",576,56,3.27,3.4,2.46,3.65,3.6,3.48],["パラリーガル（弁護士補助職）",425,89,2.48,3.25,2.37,3.29,2.62,3.31]];const TI="RIASEC";const PCACHE={};
+function corr(a,b){const ma=a.reduce((x,y)=>x+y)/6,mb=b.reduce((x,y)=>x+y)/6;let n=0,da=0,db=0;for(let k=0;k<6;k++){n+=(a[k]-ma)*(b[k]-mb);da+=(a[k]-ma)**2;db+=(b[k]-mb)**2}return da&&db?n/Math.sqrt(da*db):0}
+function pickJobs(){const sc=scores();const me=[...TI].map(t=>sc[t]);if(Math.max(...me)===Math.min(...me))return {main:[],more:[]};
+ if(PCACHE.k===me.join())return PCACHE.v;
+ const L=OCC.map(o=>({n:o[0],id:o[1],u:o[2],r:corr(me,o.slice(3))})).sort((x,y)=>y.r-x.r).slice(0,30);
+ const main=L.slice(0,12).slice().sort((x,y)=>y.u-x.u).slice(0,4);
+ const more=L.filter(x=>!main.includes(x)).slice(0,12);
+ PCACHE.k=me.join();return PCACHE.v={main,more};}
+const SK2ACT={"誰もやらない時、最初に手を挙げられる人": "新しい企画を立ち上げるプロジェクト", "バラバラなチームを、ひとつにまとめられる人": "チームのリーダー役を担うプロジェクト", "しんどくなっても、最後まで投げ出さない人": "1か月以上続く長期インターン", "みんなが流している時に、「ここおかしくない？」と気づける人": "企業の課題を探して提案するプロジェクト", "ゴールから逆算して、段取りを組める人": "イベントの段取り・進行管理を担当する役", "行き詰まった時に、「こうしたら？」と新しい案を出せる人": "新しい企画のアイデアを出すプロジェクト", "大事な場面で、自分の意見をはっきり言える人": "企業の前で発表するプロジェクト", "相手が本当に言いたいことを、引き出せる人": "座談会やインタビューで話を聞く役", "予定外のことが起きても、落ち着いて切り替えられる人": "イベント当日の運営を担当する役", "チームの中で、今自分がやるべきことが分かる人": "学生チームで進める共同プロジェクト", "締切や約束を、当たり前に守れる人": "事務や進行管理を手伝うインターン", "プレッシャーの中でも、自分を保てる人": "本番がある企画（イベント・発表）を担当する役"};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let s={major:null,club:null,goal:[],when:[],how:[],len:[],pay:[],ii:0,i:0,grade:null,now:null,wish:'',ans:Array(12).fill(null),exp:Array(12).fill(null),skills:[],must:[],cond:[],poles:Array(6).fill(null),env:false,bfi:Array(20).fill(null),bi:0,per:false,field:[],ftxt:'',ctxt:'',logs:[],logtxt:'',draft:'',drafting:false,cp:{name:'',univ:'',kind:'',size:'',act:'',can:[],sns:'',rec:''},cpSaved:false,cpErr:false,fac:'',want:'',plans:[],pl:{co:'',what:'',date:'',st:'参加予定'},lsub:'plan',pub:{}};
+const FULL=['intro','goal','me','int','skill','must','cond','result'];const QUICK=['intro','goal','me','cond','done'];const UPG=['done','int','field','skill','must','result'];let flow=QUICK;
+let screen='intro';
+const $=q=>document.querySelector(q);
+function chips(list,key,max){return '<div class="radio">'+list.map(x=>`<button aria-pressed="${s[key].includes(x)}" data-k="${key}" data-v="${x}" data-m="${max}">${key==='must'&&EG[x]?`<b>${EG[x]}</b><small>${x}</small>`:`<b>${x}</b>${EG[x]?`<small>${EG[x]}</small>`:''}`}</button>`).join('')+'</div>'}
+function radio(list,key){return '<div class="radio">'+list.map(([v,b,sm])=>`<button aria-pressed="${s[key]===v}" data-r="${key}" data-v="${v}"><b>${b}</b>${sm?`<small>${sm}</small>`:''}</button>`).join('')+'</div>'}
+function scores(){const o={R:0,I:0,A:0,S:0,E:0,C:0};ITEMS.forEach(([t],k)=>{o[t]+=s.ans[k]==null?0:(+s.ans[k]-1)});return o}
+function cls(k){const v=+s.ans[k],e=s.exp[k];if(!v)return null;if(v>=4)return e==='y'?'L':'W';if(v<=2)return e==='y'?'X':'N';return 'M'}
+function typesWith(c){const o={};ITEMS.forEach(([t],k)=>{if(cls(k)===c)o[t]=(o[t]||0)+1});return Object.keys(o).sort((a,b)=>o[b]-o[a])}
+function hiT(t){return ITEMS.some(([x],k)=>x===t&&+s.ans[k]>=4)}
+function render(){
+ const idx=flow.indexOf(screen);const n=flow.length-2;
+ $('#steps').innerHTML=(screen==='env'||screen==='per'||screen==='log'||screen==='club'||screen==='plan')?'':Array.from({length:n},(_,k)=>`<i class="${k<idx?'on':''}"></i>`).join('');
+ let h='',ok=true,label='次へ';
+ if(screen==='intro'){label='';
+  h=`<div class="hero" style="padding:28px 20px 30px"><h1 style="margin:0">知っている仕事だけで<br>決めるには、まだ早い。</h1></div>
+  <ul class="plain" style="margin-top:26px"><li><b>あなたの知らなかった可能性に出会える場所。</b>気になる仕事から、まだ知らない仕事、将来につながる経験まで。インターンや企業とのプロジェクトが届きます。</li><li>参加した活動の記録が貯まり、<b>ガクチカ・強み・志望動機の下書き</b>の材料になります。</li><li><span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-right:4px">準備中</span>あなたの記録と、企業が求める人物像が合ったとき、<b>企業からスカウトが届く</b>仕組みも準備しています。</li></ul><button class="b" data-entry="quick" style="width:100%;margin-top:20px;background:#111;color:#fff">無料ではじめる</button><p class="note">無料で使えます。企業に公開する情報は、自分で選べます。</p>`}
+ if(screen==='done'){label='募集を見る（準備中）';
+  h=`<div class="hero"><h1>登録できました。</h1><p>条件に合う募集が出たら、LINEでお知らせします。</p></div><div class="card" style="margin-top:20px"><div class="h"><b>あなたに合った機会を、もっと見つけよう。</b></div><div class="bd"><p style="margin:0 0 12px">ここで答えた分だけ、おすすめがあなたに合っていきます。まだ知らない仕事や、新しい挑戦の機会も届きます。</p><div class="map" style="margin:0 0 6px"><small>結果の見本</small><div><span class="pill hot">調べる</span><span class="pill warm">支える</span><span class="pill">モノを扱う</span><span class="pill">表現する</span><span class="pill">人を動かす</span><span class="pill">整える</span></div></div><p class="note" style="margin:0 0 12px">あなたがワクワクすること／次に試してみたい経験／まだ知らない仕事</p><button class="b" data-entry="upgrade" style="width:100%;background:#111;color:#fff">自己理解チェックをはじめる</button><p class="note" style="text-align:center;margin:10px 0 0">あとで回答する場合は、LINEのメニューからいつでも始められます</p></div></div>`}
+ if(screen==='me'){ok=s.grade&&s.now&&s.major;
+  h=`<div class="qn">登録 1/2</div><h1>今のあなたについて</h1><p class="why">学年</p>${radio([['1','1年生'],['2','2年生'],['3','3年生'],['4','4年生・院生']],'grade')}
+  <p class="why" style="margin-top:20px">専攻</p>${radio([['bun','文系'],['ri','理系'],['other','その他・どちらとも言えない']],'major')}
+  <p class="why" style="margin-top:20px">学部・学科<span style="font-weight:400">（任意）</span></p><input type="text" id="fac" placeholder="例：経済学部、情報工学科" value="${esc(s.fac||'')}" style="width:100%;margin-top:10px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit">
+  <p class="why" style="margin-top:20px">主な所属<span style="font-weight:400">（部活・サークル・団体など。いくつでも。なければ空欄で大丈夫）</span></p><input type="text" id="ctxt" placeholder="例：サッカー部、軽音サークル" value="${s.ctxt||''}" style="width:100%;margin-top:10px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit">
+  <p class="why" style="margin-top:20px">やりたいことは？</p>${radio([['yes','ある','例：この業界・この仕事に行きたい、と言える'],['maybe','なんとなくある','例：人と関わる仕事がいいかも、くらい'],['no','まだない','それで大丈夫。ここで見つけよう']],'now')}${s.now&&s.now!=='no'?`<p class="why" style="margin-top:20px">どんな仕事？（任意）<br><b>書くと</b>その仕事につながる募集が届きやすくなり、自己理解で伸ばしたい力と並べて見られます。</p><input type="text" id="wish" placeholder="例：国家公務員、商社、スポーツに関わる仕事" value="${esc(s.wish||'')}" style="width:100%;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit">`:''}`}
+ if(screen==='int'){const k=s.ii;const [t,txt,eg]=ITEMS[k];const sc=scores();const done=s.ans.filter((x,j)=>x!=null&&s.exp[j]!=null).length;const mx=Math.max(...Object.values(sc));
+  ok=done===12;label=ok?'次へ':`あと${12-done}問`;
+  const map=Object.keys(V).map(x=>`<span class="pill ${sc[x]>0&&sc[x]===mx?'hot':sc[x]>0?'warm':''}">${V[x]}</span>`).join('');
+  h=`<div class="qn">自己理解 1/4 · ${k+1}/12</div>
+  ${k===0&&done===0?`<div class="lead"><b>好きな“もの”より、夢中になれる“こと”。</b>サッカーが好き＝スポーツ業界、とは限りません。「戦術を分析する」「チームを盛り上げる」のように、何をするのが好きかで見ると、知らなかった仕事につながることがあります。12問で、あなたが夢中になれることを見つけます。</div>`:''}
+  ${done===12?`<div class="map"><small>見えてきた、あなたがワクワクすること</small><div>${map}</div></div>`:`<div class="steps" style="margin:8px 0 14px">${Array.from({length:12},(_,j)=>`<i class="${s.ans[j]!=null&&s.exp[j]!=null?'on':''}"></i>`).join('')}</div>`}
+  <div class="qcard"><div class="verb">${V[t]}</div><p class="q">${txt}</p><p class="eg">${eg}</p>
+  <p class="note" style="margin:12px 0 6px"><b>こうしたことに、どのくらい興味がある？</b><br>やったことがあるかどうかに関係なく、興味の強さで答えてください。</p><div class="lik">${[['5','とても興味がある'],['4','少し興味がある'],['3','どちらともいえない'],['2','あまり興味がない'],['1','興味がない']].map(([v,l])=>`<button aria-pressed="${s.ans[k]===v}" data-a="${k}" data-v="${v}">${l}</button>`).join('')}</div><p class="note" style="margin:14px 0 6px"><b>こうした経験はある？</b></p><div class="lik row">${[['y','ある'],['n','ない'],['u','覚えていない']].map(([v,l])=>`<button aria-pressed="${s.exp[k]===v}" data-e="${k}" data-v="${v}">${l}</button>`).join('')}</div></div>
+  <p class="note" style="text-align:center">${done<12?`あと${12-done}問で、あなたに合う活動が届きます`:'できました。次へ進むと、おすすめが出ます'}</p>`}
+ if(screen==='field'){ok=true;
+  h=`<div class="qn">自己理解 2/4 · 任意</div><h1>今、関心がある分野は？</h1><p class="why">いくつでも。<b>選ぶと</b>、その分野の仕事やインターンが見つかりやすくなります。選ばなかった分野の募集も届きます。</p>${chips(FIELDS,'field',17)}<p class="why" style="margin-top:20px">ほかにあれば（任意）</p><input type="text" id="ftxt" placeholder="例：子ども、地元、推し活" value="${s.ftxt||''}" style="width:100%;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit">`}
+ if(screen==='skill'){ok=true;
+  h=`<div class="qn">自己理解 3/4 · 任意</div><h1>こんな時、こんな人でいたい。</h1><p class="why">今できるかどうかは関係ありません。経験を重ねると変わっていくので、あとから何度でも選び直せます。<b>2つまで</b>。答えると、その力を実際に使えるインターンやプロジェクトが「なりたい自分に近づく」のおすすめに届きます。</p>${chips(SKILLS,'skills',2)}`}
+ if(screen==='must'){ok=s.must.length>0;
+  h=`<div class="qn">自己理解 4/4</div><h1>働くうえで、特に大事にしたいことは？</h1><p class="why">全部大事でも、<b>本音で3つだけ</b>選んでください。あとから何度でも変えられます。答えると、あなたの軸に合う募集が上に出て、志望動機の下書きの材料になります<span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-left:4px">準備中</span>。</p>${chips(MUST,'must',3)}`}
+ if(screen==='goal'){ok=s.goal.length>0;
+  h=`<div class="qn">はじめに</div><h1>HELMIOで、何をしたい？</h1><p class="why">いくつでも。<b>答えると</b>、あなたに関係ある質問とお知らせだけになります。</p>${chips(GOALS,'goal',4)}`}
+ if(screen==='cond'){label='結果を見る';
+  const g=(t,list,key,m)=>`<p class="why" style="margin:18px 0 8px"><b style="background:none;padding:0">${t}</b></p>${chips(list,key,m)}`;
+  h=`<div class="qn">登録 2/2 · 任意</div><h1>どんな条件なら、参加しやすい？</h1><p class="why"><b>答えると</b>参加できない募集が減り、届くお知らせが「行けるもの」だけになります。</p>${g('参加できるタイミング（いくつでも）',WHEN,'when',4)}${g('参加の仕方',HOW,'how',2)}${g('長さ（いくつでも）',LEN,'len',3)}${g('報酬',PAY,'pay',1)}`}
+ if(screen==='env'){ok=s.poles.every(x=>x!=null);label='カルテに追加';
+  h=`<div class="qn">追加 · 6問</div><h1>どんな環境だと、力を出しやすい？</h1><p class="why">どちらが良い悪いはありません。<b>今の自分に近いほう</b>を選んでください。答えると、インターン選びの目安になり、参加後に答え合わせできます<span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-left:4px">準備中</span>。</p>`+
+  POLES.map(([a,b],k)=>`<div class="pole"><div class="ends"><span>${a}<small>${EG[a]||''}</small></span><span>${b}<small>${EG[b]||''}</small></span></div><div class="five">${[1,2,3,4,5].map(v=>`<button aria-pressed="${s.poles[k]===v}" data-p="${k}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')}
+ if(screen==='per'){const k=s.bi;const done=s.bfi.filter(x=>x!=null).length;ok=done===20;label=ok?'カルテに追加':(done?`あと${20-done}問`:'次へ');
+  h=`<div class="qn">追加 · ${k+1}/20 · 試作版</div>${k===0&&done===0?`<h1>性格・行動のくせ</h1><p class="why">20問。<b>答えると</b>、自分がどんな場面で力を出しやすいかを振り返る材料になります。結果はあなただけに表示され、企業には見せません。</p>`:''}<div class="steps" style="margin:8px 0 14px">${Array.from({length:20},(_,j)=>`<i class="${s.bfi[j]!=null?'on':''}"></i>`).join('')}</div>
+  <div class="qcard"><p class="eg" style="margin:0">ふだんの自分に、どれくらい近いですか？</p><p class="q">${BFI[k][1]}</p><div class="five5">${L5.map((l,j)=>`<button aria-pressed="${s.bfi[k]===j+1}" data-b="${k}" data-v="${j+1}">${l}</button>`).join('')}</div></div>
+  <p class="note" style="text-align:center">試作版：Bäckström（2021）NB5I（CC BY 4.0）をHELMIOが翻訳・短縮。学生の回答で検証中です</p>`}
+ if(screen==='log'){label='記録する';
+  h=`<div class="qn">経験を追加</div><h1>参加したインターンや活動を、残しておこう</h1><p class="why">ほかのサービスで参加したものでも大丈夫。何をして、自分はどう動いたかを書いておくと、あとでガクチカや強みの下書きに使えます。</p><textarea id="logtxt" rows="7" placeholder="例：〇〇社の3日間インターンで、新サービスの企画をチームで考えた。意見が割れたとき、自分は…" style="width:100%;margin-top:6px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit;resize:vertical">${esc(s.logtxt||'')}</textarea>`}
+ if(screen==='club'){label='保存する';const c=s.cp;const inp=(id,v,ph)=>`<input type="text" id="${id}" value="${esc(v)}" placeholder="${ph}" style="width:100%;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit">`;const ta=(id,v,ph)=>`<textarea id="${id}" rows="4" placeholder="${ph}" style="width:100%;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit;resize:vertical">${esc(v)}</textarea>`;const ck=(k,opts,multi)=>`<div class="chips">${opts.map(o=>`<button class="chip" data-ck="${k}" data-cv="${o}" data-cm="${multi?1:0}" aria-pressed="${multi?c[k].includes(o):c[k]===o}">${o}</button>`).join('')}</div>`;
+  h=`<div class="qn">部・団体のページ</div><h1>部・団体のことを教えてください</h1><p class="why">企業が協賛や協力の相手を探すときに見るページです。あとから何度でも直せます。</p>
+  ${s.cpErr?'<p class="note" style="color:#c00">名前・種類・活動内容は入れてください</p>':''}
+  <p class="why" style="margin:14px 0 6px">部・団体の名前</p>${inp('cp_name',c.name,'例：〇〇大学 体育会サッカー部')}
+  <p class="why" style="margin:14px 0 6px">大学</p>${inp('cp_univ',c.univ,'例：〇〇大学')}
+  <p class="why" style="margin:14px 0 6px">種類</p>${ck('kind',['体育会','文化系の部活','運動系のサークル','文化系のサークル','学生団体','その他'],false)}
+  <p class="why" style="margin:14px 0 6px">人数</p>${ck('size',['10人以下','11〜30人','31〜50人','51〜100人','101人以上'],false)}
+  <p class="why" style="margin:14px 0 6px">活動内容</p>${ta('cp_act',c.act,'例：関東リーグ2部。週5日練習、年2回の合宿。')}
+  <p class="why" style="margin:14px 0 6px">部として協力できること（いくつでも）</p>${ck('can',['アンケートに答える','座談会・インタビューに出る','商品やサービスを試す','SNSで告知する','試合やイベントで告知する','企業と一緒に企画をつくる'],true)}
+  <p class="why" style="margin:14px 0 6px">主な実績（任意）</p>${ta('cp_rec',c.rec,'例：2025年 関東大会ベスト8')}
+  <p class="why" style="margin:14px 0 6px">SNS（任意）</p>${inp('cp_sns',c.sns,'例：Instagram @xxxx')}
+  <p class="note">部員一人ひとりの名前や連絡先は、ここには書かないでください。</p>`}
+ if(screen==='plan'){label='追加する';const c=s.pl;
+  h=`<div class="qn">予定を追加</div><h1>インターンや選考の予定を入れておこう</h1><p class="why">ほかのサービスで申し込んだものもまとめて見られます。</p>
+  <p class="why" style="margin:14px 0 0">会社・団体名</p><input type="text" id="pl_co" value="${esc(c.co)}" placeholder="例：〇〇株式会社" style="width:100%;margin-top:10px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit">
+  <p class="why" style="margin:14px 0 0">内容</p><input type="text" id="pl_what" value="${esc(c.what)}" placeholder="例：3日間インターン（企画職）" style="width:100%;margin-top:10px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit">
+  <p class="why" style="margin:14px 0 0">日付</p><input type="date" id="pl_date" value="${esc(c.date)}" style="width:100%;margin-top:10px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit">
+  <p class="why" style="margin:14px 0 6px">状況</p><div class="chips">${['応募中','参加予定','参加した'].map(o=>`<button class="chip" data-plst="${o}" aria-pressed="${c.st===o}">${o}</button>`).join('')}</div>`}
+ if(screen==='result'){label='カルテを保存';h=result()}
+ $('#stage').innerHTML=h;$('#next').textContent=label;$('#next').disabled=!ok;$('#next').style.display=(screen==='intro'||screen==='result')?'none':'';$('#back').style.display=screen==='result'?'none':'';$('#back').style.visibility=screen==='intro'?'hidden':'visible';$('#stage').style.paddingBottom=screen==='result'?'90px':'';if(lastScreen!==screen){window.scrollTo(0,0);lastScreen=screen}if(['me','cond','int','field','skill','must','env','per'].includes(screen)){const sn=document.createElement('p');sn.className='note';sn.style.textAlign='center';sn.textContent='答えた分は自動で保存されます。途中でやめても、続きから始められます。';$('#stage').appendChild(sn)}queueSave();}
+function result(){
+ const sc=scores();const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);const top=ord.filter(hiT).slice(0,3);const low=ord[5];
+ const mx=4;
+ const bars=ord.map((t,k)=>`<div class="bar ${k<3&&sc[t]>0?'hi':''}"><span>${V[t]}</span><span class="t"><i style="width:${Math.max(4,sc[t]/mx*100)}%"></i></span></div>`).join('');
+ const sk=s.skills.find(x=>SK2ACT[x]);const liked=typesWith('L');const want=typesWith('W');const deep=liked[0]||top[0];const bad=typesWith('X');const wide=want.find(t=>t!==deep)||typesWith('N').find(t=>t!==deep)||ord.slice().reverse().find(t=>t!==deep&&!bad.includes(t))||ord[5];
+ const fs=s.field.filter(x=>x!=='特にない');const myF=fs[0]||(s.ftxt||'');const wideF=deep?FMAP[deep].filter(x=>!fs.includes(x)):[];
+ const recs=[['好きなことを、気になる分野で',deep?(myF?`${myF}の分野で、`:'')+ACT[deep][0]:'企業の座談会や見学',deep?(myF?`興味がある「${V[deep]}」×関心がある分野「${myF}」`:(liked[0]?`経験があって興味もある「${V[deep]}」を、仕事の現場で試す`:`「${V[deep]}」が本当に好きか、やって確かめる`)):'まずは軽い活動から'],
+  ['好きなことを、別の分野で',deep?ACT[deep][1]:'新着の募集から',deep?`あなたがまだ選んでいない分野の募集から、「${V[deep]}」を使う役割のものを届けます`:'「好き」が見つかったら、ここが変わります'],
+  ['まだやったことがないこと',ACT[wide][1],want.includes(wide)?`やったことはないけど興味がある「${V[wide]}」。やってみると、新しい「好き」が見つかるかもしれません`:`まだやったことがない「${V[wide]}」。今の結果とは関係なく、試してみる経験です`],
+  ['なりたい自分に近づく',sk?SK2ACT[sk]:'企業と進める共同プロジェクト',sk?`「${sk}」になるための経験`:'伸ばしたい力が見つかったら、ここが変わります']];
+ const envTxt=s.env?POLES.map(([a,b],k)=>s.poles[k]===3?null:(s.poles[k]<3?a:b)).filter(Boolean).slice(0,4).map(x=>`<li>${x}</li>`).join('')||'<li>どちらでも力を出せそう</li>':'';
+ const P={head:`<div class="qn">RESULT · ${new Date().toLocaleDateString('ja-JP')}時点</div><h1>今のあなたが、ワクワクすること</h1><p class="why">これは<b>今のあなたの答え</b>です。性格も興味も、経験を重ねると変わっていきます。活動に参加したあと、もう一度チェックすると前回との違いが見られます<span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-left:4px">準備中</span></p>
+`,interest:` <div class="card lime"><div class="h"><b>ワクワクすること</b><small>興味（ホランドの6分類をもとに作成）</small></div><div class="bd"><div class="verbs">${top.map(t=>`<span>${V[t]}</span>`).join('')||'<span>まだこれから</span>'}</div><p class="note" style="margin:10px 0 0">ほかのことは「まだ試していないこと」です。「まだやったことがないこと」のおすすめで試せます。</p></div></div>
+`,must:` <div class="card peach"><div class="h"><b>大切にしたいこと・伸ばしたい力</b></div><div class="bd"><div class="who"><div><b>大切にしたい</b>${s.must.join('・')||'これから見つける'}</div><div><b>伸ばしたい</b>${s.skills.join('・')||'これから見つける'}</div></div></div></div>
+`,recs:` <div class="card pink"><div class="h"><b>あなたへのおすすめ</b><small>募集は例</small></div><div class="bd"><div class="rec">${(()=>{const R=[deep?[`「${V[deep]}」に興味がある`].concat(myF?[`「${esc(myF)}」の分野に関心がある`]:[]):[],deep?[`「${V[deep]}」に興味がある`,'まだ選んでいない分野も見てみる']:[],[`「${V[wide]}」は`+(want.includes(wide)?'やったことはないが興味がある':'まだやったことがない')],sk?[`伸ばしたい力：「${esc(sk)}」`]:[]];const L=recs.map((r,i)=>[...r,R[i]]);if(s.wish)L.splice(1,0,['やってみたい仕事から',`「${esc(s.wish)}」につながる経験`,'書いた内容に近い募集を届けます（準備中）',[`やってみたい仕事：「${esc(s.wish)}」`]]);return L.map(([k,b,sm,rs])=>`<div class="r"><span class="k">${k}</span><b>${b}</b><small>${sm}</small>${rs&&rs.length?`<div class="why2"><span>おすすめの理由</span>${rs.map(x=>`<i>${x}</i>`).join('')}</div>`:''}</div>`).join('')})()}</div><p class="note">どの募集にも、未経験でいいか・何をするか・何が身につくかを書きます。大切にしたいこと（${esc(s.must.join('・'))||'未回答'}）は、おすすめの順番には使わず、募集ごとに比べられる情報として出します（準備中）。</p></div></div>
+`,jobs:` ${top[0]?`<div class="card sky"><div class="h"><b>まだ知らない仕事も、のぞいてみよう</b><small>タップで仕事の説明へ</small></div><div class="bd">${s.wish?`<p style="margin:0 0 10px">「${esc(s.wish)}」以外にも、のぞいてみる価値のある仕事があります。</p>`:''}${(()=>{const pj=pickJobs();return `<p style="margin:0 0 4px">あなたの興味の傾向に近い、と働く人たちが答えた仕事</p><div class="chips" style="margin-bottom:8px">${pj.main.map(x=>`<a class="chip" href="https://shigoto.mhlw.go.jp/User/Occupation/Detail/${x.id}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${x.n} ↗</a>`).join('')}</div><details style="margin-bottom:12px"><summary style="cursor:pointer;font-size:13px">ほかの仕事も見る</summary><div class="chips" style="margin-top:8px">${pj.more.map(x=>`<a class="chip" href="https://shigoto.mhlw.go.jp/User/Occupation/Detail/${x.id}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${x.n} ↗</a>`).join('')}</div></details>`})()}<div style="border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:4px 0 12px"><small style="display:inline-block;font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-bottom:6px">PR</small><small style="margin-left:6px;font-size:11px">準備中・表示イメージ</small><b style="display:block">「${(pickJobs().main[0]||{n:'この仕事'}).n}」って、どんな仕事？</b><small>実際に働く人に、1日の流れと面白さを聞きました</small></div><p style="margin:0 0 8px;font-weight:700">気になったら、やってみて確かめよう。</p><p class="note" style="margin:0 0 6px">PRの記事は企業が提供しています。PRかどうかで、仕事の並びは変わりません。</p><p class="note" style="margin:0;font-size:11px">大学生向けに、働く人が答えた学歴で「大卒・院卒」が最も多い仕事から選んでいます。医療・法律・教員など、決まった学部や学校を出ないと資格が取れない仕事は除いています。<br>出典：JILPT「職業情報データベース 詳細版数値系ダウンロードデータ（職業興味・学歴）ver.7.01.00」（job tag、2026年12月19日取得）を加工して作成</p></div></div>`:''}
+`,env:` ${s.env?`<div class="card"><div class="h"><b>力を出しやすい環境</b><small>今の自己申告</small></div><div class="bd"><ul class="plain" style="margin:0">${envTxt}</ul><p class="note">インターンに参加すると、実際どうだったかで答え合わせできます。経験を重ねると変わっていきます。1年に1回くらい受け直すと、前回からの変化が見られます<span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-left:4px">準備中</span></p></div></div>`:''}
+`,club:` ${s.goal.includes('部・団体の協賛を探したい')?`<div class="lock"><span><b>部・団体の協賛</b><small>部・団体の登録をすると、協賛してくれる企業の募集が届きます</small></span><button class="b sm">準備中</button></div>`:''}
+`,unknown:` <h2>まだ分かっていないこと</h2>
+ ${s.env?'':`<div class="lock"><span><b>力を出しやすい環境</b><small>6問。答えると、合いそうな環境の募集が分かります。参加後に「実際どうだったか」と比べられます（準備中）</small></span><button class="b sm" data-go="env">答える</button></div>`}
+ ${s.per?`<div class="card"><div class="h"><b>性格・行動のくせ</b><small>あなただけに表示</small></div><div class="bd">${TRAITS.map(([t,a,b])=>{const p=trait(t);return `<div class="tr"><div class="ends"><span>${a}</span><span>${b}</span></div><div class="ln">${[0,1,2].map(j=>`<i class="${p===j?'on':''}"></i>`).join('')}</div>${p===1?'<div class="cap">どちらの面もある</div>':''}</div>`}).join('')}<p class="note">どちらの端も、良い悪いではありません。経験を重ねると変わっていきます。1年に1回くらい受け直すと、前回からの変化が見られます<span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-left:4px">準備中</span><br>試作版：Bäckström（2021）NB5I（CC BY 4.0）をHELMIOが翻訳・短縮</p></div></div>`:`<div class="lock"><span><b>性格・行動のくせ</b><small>20問。答えると、どんな場面で力を出しやすいかを振り返る材料になります（あなただけに表示）</small></span><button class="b sm" data-go="per">答える</button></div>`}
+`,log:` <h2>参加するほど、ここに記録が貯まる</h2>
+ <p class="note" style="margin-top:0">あなたの好みや価値観、得意に合う企業からスカウトが届きます<span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-left:4px">準備中</span></p>
+ <div class="card sun"><div class="h"><b>経験の記録</b><small>${s.logs.length}件</small></div><div class="bd">
+ ${s.logs.length?s.logs.map(t=>`<div style="margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid #eee"><span class="pst" style="font-weight:500">${(t&&t.src)==='h'?'HELMIO経由':'自分で追加'}</span><p style="margin:6px 0 0;white-space:pre-wrap;font-size:14px">${esc(typeof t==='string'?t:t.t)}</p></div>`).join(''):'<p class="note" style="margin:0 0 10px">HELMIOで参加した活動は「HELMIO経由」として自動で入ります。ほかのサービスで参加したインターンや活動は「自分で追加」として残せます。</p>'}
+ <button class="b" data-go="log" style="width:100%">＋ 経験を追加</button>
+ <button class="b" id="gakuchika" style="width:100%;margin-top:8px;background:#111;color:#fff" disabled>${s.drafting?"作成中…":"この記録から、ガクチカ・強みの下書きを作る"}</button>
+ <p class="note" style="margin-bottom:0">${s.logs.length?"記録に書いたことだけを使います。足りないところは空欄にして、AIが「その中で、あなたは何をした？」のように質問を返します。":"記録を1つ以上残すと作れます。"}</p>
+ <div id="gdraft" style="${s.draft?"":"display:none"};margin-top:12px;border-top:1.5px solid var(--ink);padding-top:12px;white-space:pre-wrap;font-size:14px;line-height:1.8"><div class="bd" style="padding:0">${esc(s.draft||"")}</div></div>
+ </div></div>
+`,pub:` <h2>企業に公開するもの</h2>
+ <p class="note" style="margin-top:0">企業に見えるのは、あなたが公開を選んだものだけです。あとからいつでも変えられます。</p>${[['basic','学年・学部・所属'],['interest','興味・関心'],['must','大切にしたいこと'],['wish','やってみたい仕事'],['skills','伸ばしたい力'],['env','力を出しやすい環境'],['logs','経験の記録']].map(([k,l])=>`<div class="pl2"><div style="flex:1"><b>${l}</b></div><button class="b sm" data-pub="${k}" aria-pressed="${!!s.pub[k]}" style="min-width:84px;${s.pub[k]?'background:#111;color:#fff':''}">${s.pub[k]?'公開中':'非公開'}</button></div>`).join('')}<div class="pl2"><div style="flex:1"><b>性格・行動のくせ</b></div><small style="color:var(--sub)">あなただけに表示</small></div><p class="note">最初はすべて非公開です。企業からスカウトが届く仕組みができたら、公開したものだけが見えるようになります（準備中）。</p>
+ <p class="note" style="text-align:center">回答と記録は、あなたのLINEアカウントにひもづけて保存されます。ほかの人や企業からは見えません（公開を選んだものを除く）。</p><p style="text-align:center"><button class="b sm" id="reset">すべてのデータを削除する</button></p>`};
+ const tab=s.tab||'find';const sub=s.sub||'rec';
+ const TABS=[['find','募集を探す'],['know','あなたに近い仕事'],['log','活動記録'],['self','自己理解']].concat(s.goal.includes('部・団体の協賛を探したい')?[['club','部・団体']]:[]);
+ const bar=`<nav class="tabbar">${TABS.map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav>`;
+ const top2=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div class="qn" style="margin:0">${(TABS.find(x=>x[0]===tab)||['','設定'])[1]}</div><button class="b sm" data-tab="settings">設定</button></div>`;
+ const done=(ok,lbl,go,n)=>`<div class="pf ${ok?'ok':''}"><span>${ok?'✓':'・'}</span><b>${lbl}</b>${ok?'<small>答えた</small>':go?`<button class="b sm" data-go="${go}">答える${n?'（'+n+'問）':''}</button>`:'<small>まだ</small>'}</div>`;
+ let body='';
+ if(tab==='find'){body=`<div class="subtabs">${[['rec','おすすめ'],['all','すべて'],['saved','保存済み']].map(([k,l])=>`<button data-sub="${k}" aria-pressed="${sub===k}">${l}</button>`).join('')}</div>`+
+  (sub==='rec'?P.recs
+  :sub==='all'?`<div class="lock"><span><b>募集の一覧</b><small>2月15日から、ここに募集が並びます</small></span><span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-left:4px">準備中</span></div>`
+  :`<div class="lock"><span><b>保存した募集</b><small>気になる募集を保存すると、ここに並びます</small></span><span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-left:4px">準備中</span></div>`)}
+ else if(tab==='know'){body=P.jobs||'<p class="note">興味のチェックに答えると、あなたの興味の傾向に近い仕事が表示されます。</p>'}
+ else if(tab==='log'){const ls=s.lsub||'plan';const today=new Date().toISOString().slice(0,10);
+ const plans=s.plans.slice().sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+ body=`<div class="subtabs">${[['plan','予定'],['rec','記録']].map(([k,l])=>`<button data-lsub="${k}" aria-pressed="${ls===k}">${l}${k==='plan'&&s.plans.length?' '+s.plans.length:''}</button>`).join('')}</div>`+(ls==='plan'?
+ `<div class="card"><div class="h"><b>インターン・選考の予定</b><small>${s.plans.length}件</small></div><div class="bd">${plans.length?plans.map(p=>`<div class="pl2"><div class="pdt">${p.date?esc(p.date.slice(5).replace('-','/')):'日付未定'}</div><div style="flex:1"><b>${esc(p.co)}</b><small>${esc(p.what)}</small></div><span class="pst">${esc(p.st)}</span>${p.date&&p.date<today?`<button class="b sm" data-done="${s.plans.indexOf(p)}">記録する</button>`:''}</div>`).join(''):'<p class="note" style="margin:0 0 10px">HELMIOで申し込んだインターンは、ここに自動で入ります。ほかのサービスで申し込んだものも追加できます。</p>'}
+ <button class="b" data-go="plan" style="width:100%;margin-top:6px">＋ 予定を追加</button></div></div><p class="note">参加日を過ぎた予定は「記録する」から、そのまま経験の記録に残せます。</p>`
+ :P.log)}
+ else if(tab==='self'){const G={'1':'1年生','2':'2年生','3':'3年生','4':'4年生・院生'},M={bun:'文系',ri:'理系',other:''};
+ const basic=[G[s.grade],s.fac?esc(s.fac):M[s.major]].filter(Boolean).join('・')+(s.ctxt?' / '+esc(s.ctxt):'');
+ const fs=s.field.filter(x=>x!=='特にない');
+ const row=(lbl,val,go,detail)=>`<details class="pr"><summary><span class="pl">${lbl}</span><span class="pv">${val}</span></summary><div class="pd">${detail||''}${go?`<button class="b sm" data-edit="${go}">見直す</button>`:''}</div></details>`;
+ const per=s.per?TRAITS.map(([t,a,b])=>{const p=trait(t);return p===1?null:(p===0?a:b)}).filter(Boolean):[];
+ body=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 14px"><b style="font-size:15px">${basic||'基本の情報'}</b><button class="b sm" data-edit="me">編集</button></div>
+ <div class="card lime"><div class="h"><b>今のあなた</b><small>${new Date().toLocaleDateString('ja-JP')}時点</small></div><div class="bd" style="padding-top:4px">
+ ${row('興味・関心',(top.map(t=>V[t]).join('・')||'まだこれから')+(fs.length?`<small>関心分野：${fs.slice(0,3).join('・')}</small>`:''),'int','<p class="note" style="margin-top:0">ホランドの6分類（モノを扱う／調べる／表現する／支える／人を動かす／整える）のうち、「興味がある」と答えたものです。ほかは「まだ試していないこと」です。</p>')}
+ ${row('大切にしたいこと',esc(s.must.join('・'))||'まだこれから','must')}
+ ${row('やってみたい仕事',esc(s.wish||'')||'まだなくて大丈夫','me')}
+ ${row('伸ばしたい力',esc(s.skills.join('・'))||'まだこれから','skill')}
+ ${s.env?row('力を出しやすい環境',POLES.map(([a,b],k)=>s.poles[k]===3?null:(s.poles[k]<3?a:b)).filter(Boolean).slice(0,2).join('／')||'どちらでも力を出せそう','env','<p class="note" style="margin-top:0">インターンに参加すると、実際どうだったかで答え合わせできます（準備中）。</p>'):''}
+ ${s.per?row('性格・行動のくせ<small>あなただけ</small>',per.slice(0,2).join('／')||'どの面もバランスよくある','per',P.unknown.match(/<div class="card"><div class="h"><b>性格・行動のくせ[\s\S]*?<\/p><\/div><\/div>/)?.[0]||''):''}
+ <p class="note" style="margin-bottom:0">今の回答をもとにした結果です。性格も興味も、経験を重ねると変わっていきます。いつでも見直せます。</p></div></div>
+ ${(()=>{const jb=pickJobs().main.slice(0,2);const it=(t,d)=>`<div style="padding:10px 0;border-bottom:1px solid #eee"><b style="display:block;font-size:14.5px">${t}</b><small style="color:var(--sub);font-size:12px">${d}</small></div>`;
+ const a=(s.wish?it(`「${esc(s.wish)}」につながる経験`,'書いた内容に近い募集を届けます（準備中）'):'')+(sk?it(esc(recs[3][1]),esc(recs[3][2])):'');
+ return `<h2>ここから、見てみよう</h2><div class="card"><div class="bd">
+ <p class="note" style="margin:0">やってみたいこと・伸ばしたい力から</p>${a||'<p style="margin:6px 0 10px;font-size:14px">やってみたいこと・伸ばしたい力を書くと、ここに届きます。</p>'}
+ <button class="b sm" data-tab="find" style="margin:10px 0 18px">おすすめの募集を見る</button>
+ <p class="note" style="margin:0">興味から見つかる仕事<br><small>働く人が答えた「合う興味」の傾向が、あなたに近い仕事</small></p>${jb.length?jb.map(j=>it(`<a href="https://shigoto.mhlw.go.jp/User/Occupation/Detail/${j.id}" target="_blank" rel="noopener" style="color:inherit">${esc(j.n)}</a>`,'')).join(''):'<p style="margin:6px 0 10px;font-size:14px">興味の質問に答えると、ここに出ます。</p>'}
+ <button class="b sm" data-tab="know" style="margin-top:10px">ほかの仕事も見る</button>
+ <p class="note" style="margin:14px 0 0">2つは並べて見るためのものです。どちらかが正しいわけではありません。</p></div></div>`})()}
+ ${(!s.env||!s.per)?`<h2>さらに自分を知る</h2>`:''}
+ ${s.env?'':`<div class="lock"><span><b>力を出しやすい環境</b><small>6問・任意。答えると、合いそうな環境の募集が分かります。参加後に「実際どうだったか」と比べられます（準備中）</small></span><button class="b sm" data-go="env">答える</button></div>`}
+ ${s.per?'':`<div class="lock"><span><b>性格・行動のくせ</b><small>20問・任意。どんな場面で力を出しやすいかを振り返る材料になります（あなただけに表示）</small></span><button class="b sm" data-go="per">答える</button></div>`}`}
+ else if(tab==='club'){const c=s.cp;body=s.cpSaved?`<div class="card"><div class="h"><b>${esc(c.name)}</b><small>${esc(c.univ)}</small></div><div class="bd"><p style="margin:0 0 8px"><b>${esc(c.kind)}</b>・${esc(c.size)}</p><p style="margin:0 0 10px;white-space:pre-wrap">${esc(c.act)}</p>${c.can.length?`<p class="note" style="margin:0 0 4px">協力できること</p><div class="chips" style="margin-bottom:10px">${c.can.map(x=>`<span class="chip" style="cursor:default">${esc(x)}</span>`).join('')}</div>`:''}${c.rec?`<p class="note" style="margin:0 0 4px">主な実績</p><p style="margin:0 0 10px;white-space:pre-wrap">${esc(c.rec)}</p>`:''}${c.sns?`<p class="note" style="margin:0">SNS：${esc(c.sns)}</p>`:''}<button class="b" data-go="club" style="width:100%;margin-top:12px">編集する</button></div></div><p class="note">企業には、この内容が部・団体のページとして見えます。部員一人ひとりの名前や連絡先は出ません。</p><div class="lock"><span><b>協賛の募集を見る</b><small>2月15日から並びます</small></span><button class="b sm">準備中</button></div>`
+ :`<div class="card"><div class="h"><b>部・団体の協賛</b></div><div class="bd"><p style="margin:0 0 12px">部・団体のページを作ると、企業の調査・座談会・体験などに部として協力して、謝礼を部費にできる募集が届きます。</p><button class="b main" data-go="club" style="width:100%">部・団体のページを作る</button></div></div><div class="lock"><span><b>協賛の募集を見る</b><small>2月15日から並びます</small></span><button class="b sm">準備中</button></div>`}
+ else {body=P.pub}
+ return top2+body+bar;}
+document.addEventListener('input',e=>{if(e.target.id==='wish')s.wish=e.target.value;if(e.target.id==='ftxt')s.ftxt=e.target.value;if(e.target.id==='ctxt')s.ctxt=e.target.value;if(e.target.id==='fac')s.fac=e.target.value;if(e.target.id&&e.target.id.startsWith('pl_'))s.pl[e.target.id.slice(3)]=e.target.value;if(e.target.id==='logtxt')s.logtxt=e.target.value;if(e.target.id&&e.target.id.startsWith('cp_'))s.cp[e.target.id.slice(3)]=e.target.value});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.ck){const k=t.dataset.ck,v=t.dataset.cv;if(t.dataset.cm==='1'){const a=s.cp[k];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}else s.cp[k]=v;render();return}if(t.dataset.edit){s.editing=true;s.ii=0;screen=t.dataset.edit;render();return}if(t.dataset.pub){s.pub=s.pub||{};s.pub[t.dataset.pub]=!s.pub[t.dataset.pub];render();return}if(t.dataset.lsub){s.lsub=t.dataset.lsub;render();return}if(t.dataset.plst){s.pl.st=t.dataset.plst;render();return}if(t.dataset.done!=null&&t.dataset.done!==undefined){const p=s.plans[+t.dataset.done];if(p){if(p.id)api('deletePlan',{id:p.id}).catch(()=>{});s.logtxt=`${p.co}の${p.what}（${p.date}）で、`;s.plans.splice(+t.dataset.done,1)}screen='log';render();return}if(t.dataset.tab){s.tab=t.dataset.tab;render();window.scrollTo(0,0);return}if(t.dataset.sub){s.sub=t.dataset.sub;render();return}if(t.id==='gakuchika'){return}if(t.id==='reset'){if(!confirm('回答・記録・予定をすべて削除します。元に戻せません。よろしいですか？'))return;api('deleteAll').then(()=>location.reload()).catch(()=>alert('削除できませんでした。'));return}if(t.id==='logadd'){const v=(s.logtxt||'').trim();if(v){s.logs.push(v);s.logtxt='';render()}return}
+ if(t.dataset.k){const k=t.dataset.k,v=t.dataset.v,m=+t.dataset.m;const solo=['まだ分からない','特に条件はない','いつでも調整できる','特にない'];let a=s[k];
+  if(a.includes(v))a=a.filter(x=>x!==v);else{if(solo.includes(v))a=[v];else{a=a.filter(x=>!solo.includes(x));if(a.length<m)a.push(v);else{a.shift();a.push(v)}}}s[k]=a;render()}
+ if(t.dataset.r){s[t.dataset.r]=t.dataset.v;render()}
+ if(t.dataset.a||t.dataset.e){const k=+(t.dataset.a||t.dataset.e);if(t.dataset.a)s.ans[k]=t.dataset.v;else s.exp[k]=t.dataset.v;render();if(k<11&&s.ans[k]!=null&&s.exp[k]!=null)setTimeout(()=>{s.ii=k+1;render()},220)}
+ if(t.dataset.p){s.poles[+t.dataset.p]=+t.dataset.v;render()}
+ if(t.dataset.go){screen=t.dataset.go;render()}
+ if(t.dataset.b){const k=+t.dataset.b;s.bfi[k]=+t.dataset.v;render();if(k<19)setTimeout(()=>{s.bi=k+1;render()},220)}
+ if(t.dataset.entry){const e=t.dataset.entry;if(e==='upgrade'){flow=UPG;screen='int'}else{flow=QUICK;screen='goal'}render()}});
+$('#next').onclick=()=>{if(screen==='plan'){const c=s.pl;if(c.co.trim()){const np={...c};s.plans.push(np);api('addPlan',{company:c.co,title:c.what,date:c.date,status:c.st}).then(r=>{np.id=r.id}).catch(()=>{alert('予定を保存できませんでした。もう一度お試しください。');s.plans.splice(s.plans.indexOf(np),1);render()});s.pl={co:'',what:'',date:'',st:'参加予定'}}s.tab='log';s.lsub='plan';screen='result';render();return}if(s.editing){s.editing=false;if(screen==='env')s.env=true;if(screen==='per')s.per=true;screen='result';render();return}if(screen==='club'){const c=s.cp;if(!c.name.trim()||!c.kind||!c.act.trim()){s.cpErr=true;render();window.scrollTo(0,0);return}s.cpErr=false;s.cpSaved=true;s.tab='club';screen='result'}else if(screen==='log'){const v=(s.logtxt||'').trim();if(v){const tmp={t:v,src:'u'};s.logs.push(tmp);s.logtxt='';api('addLog',{body:v}).then(r=>{tmp.id=r.id}).catch(()=>{alert('記録を保存できませんでした。もう一度お試しください。');s.logs.splice(s.logs.indexOf(tmp),1);render()})}screen='result'}else if(screen==='env'){s.env=true;screen='result'}else if(screen==='per'){s.per=true;screen='result'}else if(screen==='result'||screen==='done'){$('#next').textContent=screen==='done'?'募集一覧は準備中です':'保存しました（見本）';return}else if(screen==='must'&&SPONLY()){screen='result'}else if(flow===QUICK&&screen==='me'&&SPONLY()){screen='done'}else screen=flow[flow.indexOf(screen)+1];render()};
+$('#back').onclick=()=>{if(s.editing&&!(screen==='int'&&s.ii>0)){s.editing=false;screen='result';render();return}if(screen==='int'&&s.ii>0){s.ii--;render();return}if(screen==='per'){if(s.bi>0)s.bi--;else screen='result';render();return}if(screen==='result'&&SPONLY()){screen='must';render();return}screen=(screen==='env'||screen==='log'||screen==='club'||screen==='plan')?'result':flow[Math.max(0,flow.indexOf(screen)-1)];render()};
+
+async function makeDraft(){
+ const sample=await claude.use('sample');
+ if(!sample){s.draft='この画面では下書き機能を使えません。';render();return}
+ s.drafting=true;s.draft='';render();
+ const prompt=`あなたは大学生が就活で使う文章づくりを手伝う人です。以下は学生が自分で書いた活動の記録です。
+ルール：
+- 記録に書かれていない事実・数字・役割・成果は絶対に作らない。
+- 記録にない部分は「（ここに〇〇を書く）」と空欄にする。
+- 誇張しない。どんな経験にも価値がある前提で、落ち着いた言葉で書く。
+- Markdownの記号（#や*）は使わない。
+出力は次の3つの見出しだけ：
+【ガクチカの下書き】300字程度。きっかけ→自分が取った行動→結果・気づき の順。
+【強み】記録の中の行動から言える強みを1〜2個。それぞれ根拠になる記録の部分を「」で添える。
+【もっと良くするための質問】下書きを具体的にするために、学生に聞きたい質問を2〜3個。
+
+記録：
+${s.logs.map((t,i)=>(i+1)+'. '+(typeof t==='string'?t:t.t)).join('\n')}`;
+ try{
+  const r=await sample(prompt,{modelTier:'default',onText:({text})=>{const el=document.querySelector('#gdraft');if(el){el.style.display='';el.querySelector('.bd').textContent=text}}});
+  s.draft=r.text;
+ }catch(e){s.draft=e&&e.code==='rate_limited'?'今は混み合っています。少し時間をおいてもう一度押してください。':'下書きを作れませんでした。もう一度押してください。'}
+ s.drafting=false;render();
+}
+let lastScreen=null;
+const LIFF_ID='2013275584-PnYrj27e',API='https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api';
+let IDT=null,saveT=null,ready=false;
+async function api(action,extra){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-line-id-token':IDT},body:JSON.stringify({action,...(extra||{})})});if(r.status===401){liff.login({redirectUri:location.href});throw new Error('auth')}if(!r.ok)throw new Error('api '+r.status);return r.json()}
+function snapshot(){const c=JSON.parse(JSON.stringify(s));delete c.logs;delete c.plans;delete c.pub;delete c.drafting;delete c.editing;return {s:c,screen,f:flow===UPG?'U':'Q'}}
+function queueSave(){if(!ready)return;clearTimeout(saveT);saveT=setTimeout(()=>{api('save',{data:snapshot(),pub:s.pub||{}}).catch(e=>console.warn(e))},800)}
+async function boot(){
+ $('#stage').innerHTML='<p class="why" style="padding:40px 4px;text-align:center">読み込み中…</p>';
+ try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}
+  IDT=liff.getIDToken();const d=await api('load');
+  if(d.data&&d.data.s){const sv=d.data;Object.assign(s,sv.s);if(!s.exp||s.ans.some(x=>x&&isNaN(+x))){s.ans=Array(12).fill(null);s.exp=Array(12).fill(null)}s.drafting=false;s.editing=false;screen=sv.screen||'intro';flow=sv.f==='U'?UPG:QUICK}
+  s.pub=d.pub||{};s.logs=(d.logs||[]).map(l=>({id:l.id,t:l.body,src:l.src==='helmio'?'h':'u',ok:l.company_confirmed}));
+  s.plans=(d.plans||[]).map(p=>({id:p.id,co:p.company,what:p.title||'',date:p.date||'',st:p.status}));
+  ready=true;render();
+ }catch(e){console.error(e);$('#stage').innerHTML='<p class="why" style="padding:40px 4px">読み込めませんでした。LINEアプリから開き直してください。</p>'}
+}
+try{const sv=null;if(sv&&sv.s&&sv.screen&&sv.screen!=='intro'){Object.assign(s,sv.s);if(!s.exp||s.ans.some(x=>x&&isNaN(+x))){s.ans=Array(12).fill(null);s.exp=Array(12).fill(null)}s.drafting=false;screen=sv.screen;flow=sv.f==='U'?UPG:QUICK}}catch(e){}
+boot();
+</script>
+</body>
+</html>
