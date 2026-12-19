@@ -54,7 +54,7 @@ function drawP(){if(!ED)ED=blank();const s=ED.spec;m.innerHTML=tabs('po')+`<h1>�
 <label>形式</label>${sel('p_kind',KIND,s.kind)}
 <label>実際にやること</label><textarea id="p_what" rows="3" maxlength="1000" placeholder="例：社員と一緒に新商品のSNS投稿案を3つつくり、最終日にマーケ部長の前で発表">${esc(s.what||'')}</textarea><p class="note">学生がいちばん見る欄です。「業界研究」「会社説明」だけでなく、手を動かす中身を具体的に。</p>
 <label>主に使う興味 <span>（2つまで）</span></label>${chipSet('roles',Object.keys(V),2,x=>V[x])}
-<label>分野 <span>（複数可）</span></label>${chipSet('fields',FIELDS,20)}
+<label>主な分野 <span>（2つまで・学生の「まだ見ていない分野」の判定に使います）</span></label>${chipSet('fields',FIELDS,2)}
 <label>業界</label>${sel('p_ind',IND,s.ind)}
 <label>身につく・使う力 <span>（3つまで）</span></label>${chipSet('learn',SKILLS,3)}
 <label>この職場で得やすいこと <span>（3つまで・比べる情報として出し、おすすめの順番には使いません）</span></label>${chipSet('values',MUST,3)}
