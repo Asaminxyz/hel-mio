@@ -29,7 +29,7 @@ select{width:100%;border:1.5px solid #111;border-radius:14px;padding:12px 14px;f
 <script>
 const LIFF_ID='2013275584-PnYrj27e',API="https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api";let IDT;const m=document.getElementById('m');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function api(action,extra){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-line-id-token':IDT},body:JSON.stringify({action,...(extra||{})})});if(!r.ok)throw new Error(r.status);return r.json()}
+async function api(action,extra){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-line-id-token':IDT},body:JSON.stringify({action,...(extra||{})})});if(r.status===401){sessionStorage.removeItem('hm_idt');const last=+sessionStorage.getItem('hm_re')||0;if(Date.now()-last>60000){sessionStorage.setItem('hm_re',Date.now());location.replace('https://liff.line.me/'+LIFF_ID+'?go=admin')}throw new Error(401)}if(!r.ok)throw new Error(r.status);return r.json()}
 
 let EVS=[],POS=[],ED=null,AISRC='',AIMSG='',AIHP='';
 const V={R:'モノを扱う',I:'調べる',A:'表現する',S:'支える',E:'人を動かす',C:'整える'};
@@ -95,5 +95,5 @@ function draw(evs){EVS=evs;m.innerHTML=tabs('ev')+`<h1>HELMIO経由の活動</h1
 <table><tr><th>活動</th><th>参加/記録</th></tr>${evs.map(e=>{const u='https://liff.line.me/'+LIFF_ID+'?ev='+e.code;return `<tr><td><b>${esc(e.company)}</b><br><small>${esc(e.title||'')} ${esc(e.date||'')}</small><br><code>${u}</code><br><button class="sm" data-u="${u}">リンクをコピー</button></td><td>${e.joined}人 / ${e.recorded}件</td></tr>`}).join('')||'<tr><td colspan="2" class="note">まだありません</td></tr>'}</table>`;
 document.getElementById('mk').onclick=async()=>{const co=document.getElementById('co').value.trim();if(!co){alert('会社・団体名を入れてください');return}try{const r=await api('adminCreateEvent',{company:co,title:document.getElementById('ti').value,date:document.getElementById('dt').value});draw(r.events)}catch(e){alert('作れませんでした')}};
 bindTabs();m.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.u);b.textContent='コピーしました'}catch(e){prompt('コピーしてください',b.dataset.u)}})}
-(async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}IDT=liff.getIDToken();const r=await api('adminEvents');draw(r.events)}catch(e){m.innerHTML='<h1>このページは管理者だけが使えます</h1>'}})();
+(async()=>{try{IDT=sessionStorage.getItem('hm_idt');if(!IDT){await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){location.replace('https://liff.line.me/'+LIFF_ID+'?go=admin');return}IDT=liff.getIDToken()}const r=await api('adminEvents');draw(r.events)}catch(e){sessionStorage.removeItem('hm_idt');m.innerHTML='<h1>開き直してください</h1><p>ログインの期限が切れたか、管理者ではないアカウントです。</p><p><a href="https://liff.line.me/'+LIFF_ID+'?go=admin" style="color:#111">LINEで管理画面を開く</a></p>'}})();
 </script></body></html>
