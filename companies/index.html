@@ -138,6 +138,9 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 .steps{margin:30px 0 0;padding:0;list-style:none;counter-reset:a;display:grid;gap:12px}@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
 .steps li{counter-increment:a;border:2px solid var(--ink);border-radius:18px;padding:16px;background:#fff}
 .steps li:before{content:counter(a);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);align-items:center;justify-content:center;font-family:"Inter Tight";font-weight:800;margin-bottom:8px}
+.rows{margin-top:28px;border-bottom:1px solid #d9dcd5}.rows .row{display:grid;gap:6px 40px;padding:22px 0;border-top:1px solid #d9dcd5}.rows .row h3{margin:0;font-size:20px}.rows .row p{margin:0}@media(min-width:900px){.rows .row{grid-template-columns:300px 1fr}}
+.tiles .card{background:#f5f6f3;border:0}
+@media(min-width:900px){.steps{gap:30px}.steps li{position:relative}.steps li:not(:last-child):after{content:"";position:absolute;right:-24px;top:50%;width:18px;height:2px;background:var(--ink)}}
 .steps li b{display:block}.steps li span{color:var(--sub);font-size:14px}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#top">HELMIO</a>
@@ -167,10 +170,10 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 <section><div class="w">
 <p class="kick">Free</p>
 <h2>掲載もマッチングも無料</h2>
-<div class="g3">
-<div class="card"><span class="n">1</span><h3>学生とのマッチング</h3><p>「相手の本音を引き出せるようになりたい」「まだ業界は決めていない」。そんな学生に、御社の仕事を届けます。AIが学生の回答と仕事の中身をつなぎ、理由を添えて見せます。インターン・仕事体験・座談会・長期インターンなど、どれも掲載できます。</p></div>
-<div class="card"><span class="n">2</span><h3>原稿づくり</h3><p>募集ページを読み、当日やること・得られる経験・御社ならではの点を、学生が知りたい順に整えます。職業心理学の研究にもとづき、職種名より先に「やること」を見せるので、職種のイメージだけで候補から外されにくくなります。</p></div>
-<div class="card"><span class="n">3</span><h3>反応レポート</h3><p>掲載の約1か月後に、開かれた数・「興味あり」を押された数・応募ページへ進んだ数などをお届けします。</p></div>
+<div class="rows">
+<div class="row"><h3>学生とのマッチング</h3><p>「相手の本音を引き出せるようになりたい」「まだ業界は決めていない」。そんな学生と、御社の仕事をつなぎます。AIが学生の回答と仕事の中身をつなぎ、理由を添えて見せます。インターン・仕事体験・座談会・長期インターンなど、どれも掲載できます。</p></div>
+<div class="row"><h3>原稿づくり</h3><p>募集ページを読み、当日やること・得られる経験・御社ならではの点を、学生が知りたい順に整えます。職業心理学の研究にもとづき、職種名より先に「やること」を見せるので、職種のイメージだけで候補から外されにくくなります。</p></div>
+<div class="row"><h3>反応レポート</h3><p>掲載の約1か月後に、開かれた数・「興味あり」を押された数・応募ページへ進んだ数などをお届けします。</p></div>
 </div>
 </div></section>
 
@@ -183,10 +186,10 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 <section><div class="w">
 <p class="kick">Other ways</p>
 <h2>インターン以外にも、<span class="mk">学生と出会う</span>方法</h2>
-<div class="g3">
-<div class="card"><span class="n">A</span><h3>部活・学生団体への協賛</h3><p>協賛金、物品の提供、練習や活動の場所の貸し出しなど。団体の活動を通して、御社の名前と仕事を知ってもらえます。協賛のおつなぎにHELMIOの手数料はかかりません。</p></div>
-<div class="card"><span class="n">B</span><h3>座談会・調査への協力</h3><p>社員との座談会や、商品・サービスのモニター、アンケートに学生が参加します。謝礼は、御社から参加した学生や団体へお支払いいただく形です。</p></div>
-<div class="card"><span class="n">C</span><h3>学生との共同企画</h3><p>御社の課題に、学生チームが取り組む企画です。内容と進め方はご相談のうえで決めます。</p></div>
+<div class="g3 tiles">
+<div class="card"><h3>部活・学生団体への協賛</h3><p>協賛金、物品の提供、練習や活動の場所の貸し出しなど。団体の活動を通して、御社の名前と仕事を知ってもらえます。協賛のおつなぎにHELMIOの手数料はかかりません。</p></div>
+<div class="card"><h3>座談会・調査への協力</h3><p>社員との座談会や、商品・サービスのモニター、アンケートに学生が参加します。謝礼は、御社から参加した学生や団体へお支払いいただく形です。</p></div>
+<div class="card"><h3>学生との共同企画</h3><p>御社の課題に、学生チームが取り組む企画です。内容と進め方はご相談のうえで決めます。</p></div>
 </div>
 <p class="note">どれも、下の申込フォームの「ご相談内容」で選べます。インターンの掲載と一緒でも、協賛だけでも大丈夫です。</p>
 <a class="btn" href="#apply" data-k="sponsor" style="margin-top:14px">協賛・協力を相談する</a>
