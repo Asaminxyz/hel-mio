@@ -249,14 +249,14 @@ function render(){
   <div class="qcard"><p class="eg" style="margin:0">ふだんの自分に、どれくらい近いですか？</p><p class="q">${BFI[k][1]}</p><div class="five5">${L5.map((l,j)=>`<button aria-pressed="${s.bfi[k]===j+1}" data-b="${k}" data-v="${j+1}">${l}</button>`).join('')}</div></div>
   <p class="note" style="text-align:center">試作版：Bäckström（2021）NB5I（CC BY 4.0）をHELMIOが翻訳・短縮。学生の回答で検証中です</p>`}
  if(screen==='log'){label='記録する';const g=s.lg;ok=!!(g.co.trim()&&g.role.trim()&&g.act.trim()&&g.learn.trim()&&g.chg);const I='width:100%;margin-top:8px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit';const inp=(k,ph)=>`<input type="text" id="lg_${k}" value="${esc(g[k]||'')}" placeholder="${ph}" style="${I}">`;const ta=(k,ph)=>`<textarea id="lg_${k}" rows="3" placeholder="${ph}" style="${I};resize:vertical">${esc(g[k]||'')}</textarea>`;
-  h=`<div class="qn">経験の記録</div><h1>参加したことを、記録に残そう</h1><p class="why">終わった直後がいちばん思い出せます。ほかのサービスで参加したものでも大丈夫。ここに残したことが、あとでガクチカや強みの下書きの材料になります。</p>
+  h=`<div class="qn">経験の記録</div><h1>参加したことを、記録に残そう</h1><p class="why">終わった直後がいちばん思い出せます。ほかのサービスで参加したものでも大丈夫。ここに残したことが、あとでガクチカや強みの下書きの材料になります。</p><div style="background:#f2f2f2;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:12.5px;color:#555;line-height:1.7"><b style="color:#111">企業からお誘いを受け取りたい人へ</b><br>「経験の記録」を公開すると、企業はこの記録を読んでお誘いを送ります。うまく書こうとしなくて大丈夫です。数字と、自分がやったことを具体的に書くと、何ができる人か伝わります。</div>
   <p class="why" style="margin:16px 0 0">会社・団体名</p>${inp('co','例：〇〇株式会社')}
   <p class="why" style="margin:14px 0 0">内容<span style="font-weight:400">（任意）</span></p>${inp('what','例：3日間インターン（企画職）')}
   <p class="why" style="margin:14px 0 0">参加した日<span style="font-weight:400">（任意）</span></p><input type="date" id="lg_date" value="${esc(g.date||'')}" style="${I}">
   ${g.before?`<div class="map" style="margin:14px 0 0"><small>参加前に知りたかったこと</small><div style="font-size:14px">${esc(g.before)}</div></div>`:''}
-  <p class="why" style="margin:18px 0 0">担当したこと</p>${ta('role','例：学生向けアンケートの設問づくりと集計')}
-  <p class="why" style="margin:14px 0 0">工夫したこと・自分がとった行動</p>${ta('act','例：意見が割れたとき、それぞれの理由を書き出して比べた')}
-  <p class="why" style="margin:14px 0 0">気づいたこと</p>${ta('learn','例：企画は、アイデアより先に調べる時間が長い')}
+  <p class="why" style="margin:18px 0 0">担当したこと</p>${ta('role','例：学生向けアンケートの設問づくりと集計')}<p class="note" style="margin:6px 0 0;color:#777">企業に伝わるコツ：「手伝った」ではなく、何を・どれくらい担当したかを書く。例：30人分のアンケートを集計して、結果を3枚の資料にまとめた</p>
+  <p class="why" style="margin:14px 0 0">工夫したこと・自分がとった行動</p>${ta('act','例：意見が割れたとき、それぞれの理由を書き出して比べた')}<p class="note" style="margin:6px 0 0;color:#777">企業に伝わるコツ：なぜそうしたか、その結果どうなったかまで書く。例：締切に間に合わなそうだったので作業を3つに分けて担当を決めたら、1日早く終わった</p>
+  <p class="why" style="margin:14px 0 0">気づいたこと</p>${ta('learn','例：企画は、アイデアより先に調べる時間が長い')}<p class="note" style="margin:6px 0 0;color:#777">企業に伝わるコツ：次にどう生かしたいかを一言そえる。例：次は、案を出す前に、まず利用者に話を聞きたい</p>
   <p class="why" style="margin:14px 0 6px">この仕事や分野への興味は、どう変わった？</p><div class="chips">${CHG.map(o=>`<button class="chip" data-lgchg="${o}" aria-pressed="${g.chg===o}">${o}</button>`).join('')}</div><p class="note" style="margin:6px 0 0">どれも大事な発見です。</p>
   <p class="why" style="margin:18px 0 0">つくったもの<span style="font-weight:400">（任意）</span></p>${inp('out','例：企画書、アプリの画面、発表資料')}<p class="note" style="margin:6px 0 0">形に残るものがあると、あとで説明しやすくなります。</p>
   <p class="why" style="margin:14px 0 0">一緒に働いた人からのひとこと<span style="font-weight:400">（任意）</span></p>${ta('voice','例：「データの整理が早くて助かった」と社員の方に言われた')}<p class="note" style="margin:6px 0 0">もらった言葉をそのまま残しておくと、強みの下書きに使えます。企業から直接ひとことが届く仕組みは準備中です。</p>
