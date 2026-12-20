@@ -314,7 +314,15 @@ function loadAir(id){if(id in AIR)return fillAir(id);AIR[id]='';api('aiReason',{
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('pc')&&d.open&&d.dataset.pid){trk(+d.dataset.pid,'view');loadAir(+d.dataset.pid)}},true);
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-papply]');if(a)trk(+a.dataset.papply,'apply')},true);
 const NO_R=['内容がピンとこない','日程の都合','場所が遠い','業界のイメージ','条件（報酬・時間）','その他'];
-function swQueue(){s.react=s.react||{};return POSTS.filter(eligible).filter(p=>!s.react[p.id]).sort((a,b)=>(a.spec.deadline||'9')<(b.spec.deadline||'9')?-1:1)}
+function swAff(p){/* 興味あり・気になるにした募集と、やること・伸ばしたい力・職種がどれだけ似ているか。「内容がピンとこない」だけ、やることを少し下げる（業界のイメージでは下げない＝先入観を強めないため） */
+ const R=s.react||{},sp=p.spec||{};let a=0;POSTS.forEach(q=>{if(q.id===p.id)return;const r=R[q.id];if(!r)return;const qs=q.spec||{};const sh=(x,y)=>(x||[]).filter(v=>(y||[]).includes(v)).length;
+ if(r.l==='like'||r.l==='maybe'){const w=r.l==='like'?1:.5;a+=w*(sh(sp.roles,qs.roles)+sh(sp.learn,qs.learn)+(sp.job&&sp.job===qs.job?1:0))}
+ else if(r.l==='no'&&(r.r||[]).includes('内容がピンとこない'))a-=.5*sh(sp.roles,qs.roles)});return a}
+function swQueue(){s.react=s.react||{};const dl=(a,b)=>(a.spec.deadline||'9')<(b.spec.deadline||'9')?-1:1;
+ const P=POSTS.filter(eligible).filter(p=>!s.react[p.id]).map(p=>({p,v:swScore(p)*2+swAff(p)}));
+ const hit=P.filter(x=>x.v>0).sort((a,b)=>b.v-a.v||dl(a.p,b.p)).map(x=>x.p),rest=P.filter(x=>x.v<=0).map(x=>x.p).sort(dl),out=[];
+ /* 4枚に1枚は、カルテとまだ重ならない募集（思いがけない出会いを残す） */
+ while(hit.length||rest.length){if(rest.length&&(out.length%4===3||!hit.length))out.push(rest.shift());else out.push(hit.shift())}return out}
 function swLinks(p){const sp=p.spec||{},L=[];try{(sp.learn||[]).filter(x=>(s.skills||[]).includes(x)).forEach(x=>L.push(`伸ばしたいと答えた力「${esc(x)}」を、この募集で使います`));
  let deeps=myDeeps();
  deeps.filter(d=>(sp.roles||[]).includes(d)).forEach(d=>L.push((s.addR||[]).includes(d)&&!baseDeeps().includes(d)?`興味ありから足した「${V[d]}」ことを、この仕事で使います`:`夢中になれると答えた「${V[d]}」ことを、この仕事で使います`));
