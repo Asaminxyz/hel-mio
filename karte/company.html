@@ -132,7 +132,7 @@ async function drawFind(){if(!ST){m.innerHTML='<p class="note">読み込み中�
  const chip=(g,v,l,on)=>`<button class="chip" data-f="${g}" data-v="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`;
  const tags=a=>(a||[]).length?`<div class="chips" style="margin:4px 0 6px">${a.map(x=>`<span style="display:inline-block;border:1.5px solid #111;border-radius:99px;padding:1px 10px;font-size:12.5px">${esc(x)}</span>`).join('')}</div>`:'';
  m.innerHTML=`<p style="margin:0"><button class="sm" id="bk">← 募集の画面に戻る</button></p><h1>学生を探す</h1>
-<p class="note">「お誘いを受け取る」をオンにした学生が、自分で公開した項目だけが表示されます。名前と連絡先は表示されません。お誘いは「${esc(D.title)}」への案内として届きます。1・2年生へのお誘いはインターンのご案内まで（選考や採用の話は送らないでください）。</p>
+<p class="note">「お誘いを受け取る」をオンにした学生が、自分で公開した項目だけが表示されます。名前と連絡先は表示されません。お誘いは「${esc(D.title)}」への案内として届きます。1・2年生へのお誘いはインターンのご案内まで（選考や採用の話は送らないでください）。<br><b>流れ：</b>お誘いを送る → 学生が応募する（氏名・連絡先がメールで届きます）→ 面談で、お互いの相性を確かめてください。</p>
 <div class="card"><b>好きなこと（興味）</b><small>選んだものすべてが「好き」と答えた学生</small><div class="chips" style="margin-top:6px">${ITM.map((x,i)=>chip('likes',i,x,FL.likes.includes(i))).join('')}</div>
 ${fields.length?`<b style="display:block;margin-top:12px">関心のある分野</b><div class="chips" style="margin-top:6px">${fields.map(x=>chip('field',x,x,FL.field.includes(x))).join('')}</div>`:''}
 <b style="display:block;margin-top:12px">そのほか</b><div class="chips" style="margin-top:6px">${chip('logs',1,'経験の記録がある',FL.logs)}${gys.map(y=>chip('gy',y,y+'年卒',FL.gy===String(y))).join('')}</div></div>
