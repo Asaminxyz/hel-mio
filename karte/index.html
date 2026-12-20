@@ -316,12 +316,17 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-papply]')
 const NO_R=['内容がピンとこない','日程の都合','場所が遠い','業界のイメージ','条件（報酬・時間）','その他'];
 function swQueue(){s.react=s.react||{};return POSTS.filter(eligible).filter(p=>!s.react[p.id]).sort((a,b)=>(a.spec.deadline||'9')<(b.spec.deadline||'9')?-1:1)}
 function swLinks(p){const sp=p.spec||{},L=[];try{(sp.learn||[]).filter(x=>(s.skills||[]).includes(x)).forEach(x=>L.push(`伸ばしたいと答えた力「${esc(x)}」を、この募集で使います`));
- let deeps=[];try{const sc=scores();const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);deeps=[...new Set([...typesWith('L'),...ord.filter(hiT).slice(0,3)])].slice(0,2)}catch(e){}
- deeps.filter(d=>(sp.roles||[]).includes(d)).forEach(d=>L.push(`夢中になれると答えた「${V[d]}」ことを、この仕事で使います`));
+ let deeps=myDeeps();
+ deeps.filter(d=>(sp.roles||[]).includes(d)).forEach(d=>L.push((s.addR||[]).includes(d)&&!baseDeeps().includes(d)?`興味ありから足した「${V[d]}」ことを、この仕事で使います`:`夢中になれると答えた「${V[d]}」ことを、この仕事で使います`));
  swEnv(p).forEach(x=>L.push(`力を出しやすいと答えた「${esc(x.replace(/の?方が(集中できる|力が出る)$/,''))}」環境です`));
  const myInd=(s.ind||[]);if(sp.ind&&myInd.length&&!myInd.includes(sp.ind))L.push('まだ選んでいない業界の仕事です');if(sp.beginner)L.push('未経験でも参加できます')}catch(e){}return L.slice(0,5)}
 function swEnv(p){const e=(p.spec||{}).env||[],o=[];try{POLES.forEach(([a,b],k)=>{const v=(s.poles||[])[k];if(!v||v===3)return;if(v<3&&e[k]==='a')o.push(a);if(v>3&&e[k]==='b')o.push(b)})}catch(x){}return o}
-function swScore(p){const sp=p.spec||{};let n=0;try{n+=(sp.learn||[]).filter(x=>(s.skills||[]).includes(x)).length;let deeps=[];try{const sc=scores();const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);deeps=[...new Set([...typesWith('L'),...ord.filter(hiT).slice(0,3)])].slice(0,2)}catch(e){}n+=2*deeps.filter(d=>(sp.roles||[]).includes(d)).length;n+=swEnv(p).length}catch(e){}return Math.min(5,n)}
+function baseDeeps(){let d=[];try{const sc=scores();const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);d=[...new Set([...typesWith('L'),...ord.filter(hiT).slice(0,3)])].slice(0,2)}catch(e){}return d}
+function myDeeps(){return [...new Set([...baseDeeps(),...(s.addR||[])])]}
+function seenStat(){const R=s.react||{};const L=POSTS.filter(p=>{const l=(R[p.id]||{}).l;return l==='like'||l==='maybe'||(s.saved||[]).includes(p.id)});const rc={},fc={};L.forEach(p=>{const sp=p.spec||{};(sp.roles||[]).forEach(r=>rc[r]=(rc[r]||0)+1);(sp.fields||[]).forEach(x=>fc[x]=(fc[x]||0)+1)});return{n:L.length,rc,fc}}
+function suggestR(){const {rc}=seenStat(),d=myDeeps(),no=s.noR||{};return Object.keys(rc).filter(r=>V[r]&&rc[r]>=3&&!d.includes(r)&&rc[r]>=(no[r]||0)+3).sort((a,b)=>rc[b]-rc[a])[0]}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-addr],[data-nor],[data-rmr]');if(!b)return;const S=seenStat();if(b.dataset.addr){s.addR=s.addR||[];if(!s.addR.includes(b.dataset.addr))s.addR.push(b.dataset.addr)}else if(b.dataset.nor){s.noR=s.noR||{};s.noR[b.dataset.nor]=S.rc[b.dataset.nor]||0}else if(b.dataset.rmr){s.addR=(s.addR||[]).filter(x=>x!==b.dataset.rmr);s.noR=s.noR||{};s.noR[b.dataset.rmr]=S.rc[b.dataset.rmr]||0}queueSave();render()});
+function swScore(p){const sp=p.spec||{};let n=0;try{n+=(sp.learn||[]).filter(x=>(s.skills||[]).includes(x)).length;let deeps=myDeeps();n+=2*deeps.filter(d=>(sp.roles||[]).includes(d)).length;n+=swEnv(p).length}catch(e){}return Math.min(5,n)}
 function swipeView(){const Q=swQueue();const asking=s.swNo&&POSTS.find(x=>x.id===s.swNo);
  if(!POSTS.length)return `<div class="lock"><span><b>1件ずつ見る</b><small>2月15日から、募集が1件ずつ届きます</small></span></div>`;
  setTimeout(()=>{try{swAir()}catch(e){}},0);const p=asking||Q[0];if(!p)return `<div class="lock"><span><b>いまの募集はすべて見ました</b><small>新しい募集が届いたら、ここに出ます。「興味あり」は上のタブから見られます</small></span></div>`;
@@ -350,7 +355,7 @@ function result(){
  const mx=4;
  const bars=ord.map((t,k)=>`<div class="bar ${k<3&&sc[t]>0?'hi':''}"><span>${V[t]}</span><span class="t"><i style="width:${Math.max(4,sc[t]/mx*100)}%"></i></span></div>`).join('');
  /* 興味の分類：L=経験あり・興味高い／W=経験なし・興味高い／X=経験あり・今の関心は低い／N=経験なし・今の関心は低い。点数は興味のみ、経験は分類だけに使う */
- const sks=s.skills.filter(x=>SK2ACT[x]);const sk=sks[0];const liked=typesWith('L');const want=typesWith('W');const deeps=[...new Set([...liked,...top])].slice(0,2);const deep=deeps[0];const bad=typesWith('X');const wide=want.find(t=>!deeps.includes(t))||typesWith('N').find(t=>!deeps.includes(t))||ord.slice().reverse().find(t=>!deeps.includes(t)&&!bad.includes(t))||ord[5];
+ const sks=s.skills.filter(x=>SK2ACT[x]);const sk=sks[0];const liked=typesWith('L');const want=typesWith('W');const deeps=[...new Set([...[...new Set([...liked,...top])].slice(0,2),...(s.addR||[])])];const deep=deeps[0];const bad=typesWith('X');const wide=want.find(t=>!deeps.includes(t))||typesWith('N').find(t=>!deeps.includes(t))||ord.slice().reverse().find(t=>!deeps.includes(t)&&!bad.includes(t))||ord[5];
  const fs=s.field.filter(x=>x!=='特にない');const fAll=fs.concat(s.ftxt?[s.ftxt]:[]);const myF=fAll.slice(0,3).map(x=>`「${esc(x)}」`).join('')+(fAll.length>3?`ほか${fAll.length-3}つ`:'');const wideF=deep?[...new Set(deeps.flatMap(d=>FMAP[d]))].filter(x=>!fs.includes(x)):[];const dV=deeps.map(d=>`「${V[d]}」`).join('');
  const recs=[['好きなことを、気になる分野で',deep?(myF?`${myF}の分野で、`:'')+deeps.map(d=>ACT[d][0]).join('／'):'企業の座談会や見学',deep?(myF?`興味がある${dV}×関心がある分野${myF}`:(liked.includes(deep)?`経験があって興味もある${dV}を、仕事の現場で試す`:`${dV}が本当に好きか、やって確かめる`)):'まずは軽い活動から'],
   ['好きなことを、別の分野で',deep?deeps.map(d=>ACT[d][1]).join('／'):'新着の募集から',deep?`あなたがまだ選んでいない分野の募集から、${dV}を使う役割のものを届けます`:'「好き」が見つかったら、ここが変わります'],
@@ -404,7 +409,7 @@ function result(){
  const per=s.per?TRAITS.map(([t,a,b])=>{const p=trait(t);return p===1?null:(p===0?a:b)}).filter(Boolean):[];
  body=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 14px"><b style="font-size:15px">${basic||'基本の情報'}</b><button class="b sm" data-edit="me">編集</button></div>
  <div class="card lime"><div class="h"><b>今のあなた</b><small>${new Date().toLocaleDateString('ja-JP')}時点</small></div><div class="bd" style="padding-top:4px">
- ${row('興味・関心',(top.map(t=>V[t]).join('・')||'まだこれから')+(fs.length?`<small>関心分野：${fs.slice(0,3).join('・')}</small>`:''),'int','<p class="note" style="margin-top:0">ホランドの6分類（モノを扱う／調べる／表現する／支える／人を動かす／整える）のうち、「興味がある」と答えたものです。ほかは「まだ試していないこと」です。</p>')}
+ ${row('興味・関心',(top.map(t=>V[t]).join('・')||'まだこれから')+(fs.length?`<small>関心分野：${fs.slice(0,3).join('・')}</small>`:'')+((s.addR||[]).length?`<small>興味ありから足したもの：${s.addR.map(r=>V[r]).join('・')}</small>`:''),'int','<p class="note" style="margin-top:0">ホランドの6分類（モノを扱う／調べる／表現する／支える／人を動かす／整える）のうち、「興味がある」と答えたものです。ほかは「まだ試していないこと」です。</p>')}
  ${row('大切にしたいこと',esc(s.must.join('・'))||'まだこれから','must')}
  ${row('やってみたい仕事',esc(s.wish||'')||'まだなくて大丈夫','me')}
  ${row('伸ばしたい力',esc(s.skills.join('・'))||'まだこれから','skill')}
@@ -412,6 +417,14 @@ function result(){
  ${s.env?row('力を出しやすい環境',POLES.map(([a,b],k)=>s.poles[k]===3?null:(s.poles[k]<3?a:b)).filter(Boolean).slice(0,2).join('／')||'どちらでも力を出せそう','env','<p class="note" style="margin-top:0">インターンに参加すると、実際どうだったかで答え合わせできます（準備中）。</p>'):''}
  ${s.per?row('性格・行動のくせ<small>あなただけ</small>',per.slice(0,2).join('／')||'どの面もバランスよくある','per',P.unknown.match(/<div class="card"><div class="h"><b>性格・行動のくせ[\s\S]*?<\/p><\/div><\/div>/)?.[0]||''):''}
  <p class="note" style="margin-bottom:0">今の回答をもとにした結果です。性格も興味も、経験を重ねると変わっていきます。いつでも見直せます。</p></div></div>
+ ${(()=>{const S=seenStat();if(!S.n)return '';const tp=o=>Object.keys(o).filter(k=>o[k]>0).sort((a,b)=>o[b]-o[a]).slice(0,3);const rr=tp(S.rc).filter(r=>V[r]),ff=tp(S.fc),sr=suggestR(),ad=s.addR||[];
+ return `<div class="card"><div class="h"><b>最近の興味ありから見えること</b><small>${S.n}件から</small></div><div class="bd" style="padding-top:4px">
+ <p class="note" style="margin-top:0">あなたの回答とは別に、実際に惹かれた募集から数えています。回答はそのままです。</p>
+ ${rr.length?`<p style="margin:8px 0;font-size:14px"><b style="display:block;font-size:12.5px;color:var(--sub)">多かったやること</b>${rr.map(r=>`「${V[r]}」${S.rc[r]}件`).join('　')}</p>`:''}
+ ${ff.length?`<p style="margin:8px 0;font-size:14px"><b style="display:block;font-size:12.5px;color:var(--sub)">多かった分野</b>${ff.map(x=>`${esc(x)} ${S.fc[x]}件`).join('　')}</p>`:''}
+ ${sr?`<div style="background:var(--lime);border-radius:16px;padding:14px 16px;margin-top:12px"><b style="font-size:14.5px">「${V[sr]}」ことを使う募集に、${S.rc[sr]}回「興味あり」を押しています。</b><p style="margin:6px 0 10px;font-size:13.5px">夢中になれることに「${V[sr]}」も足しますか？足すと、マッチ度とおすすめに使います。あとから外せます。</p><button class="b sm" data-addr="${sr}" style="background:#111;color:#fff">足す</button> <button class="b sm" data-nor="${sr}" style="background:#fff">今はやめておく</button></div>`:''}
+ ${ad.length?`<p class="note" style="margin:12px 0 0">足したもの：${ad.map(r=>`「${V[r]}」<button data-rmr="${r}" style="border:0;background:none;text-decoration:underline;font:inherit;color:inherit;cursor:pointer;padding:0 6px">外す</button>`).join('')}</p>`:''}
+ </div></div>`})()}
  ${(()=>{const jb=pickJobs().main.slice(0,2);const it=(t,d)=>`<div style="padding:10px 0;border-bottom:1px solid #eee"><b style="display:block;font-size:14.5px">${t}</b><small style="color:var(--sub);font-size:12px">${d}</small></div>`;
  const a=(s.wish?it(`「${esc(s.wish)}」につながる経験`,'書いた内容に近い募集を届けます（準備中）'):'')+(sk?it(esc(recs[3][1]),esc(recs[3][2])):'');
  return `<h2>ここから、見てみよう</h2><div class="card"><div class="bd">
