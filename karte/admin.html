@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>管理 | HELMIO 自己理解カルテ</title>
+<title>管理 | HELMIO マイページ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#fff;color:#111;font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.8;font-size:15px}
@@ -107,7 +107,7 @@ function docMail(p){const a=p.apply||{};const sub='【HELMIO】サービス資�
 function coMail(p){const a=p.apply||{};const sub='【HELMIO】インターン掲載原稿のご確認のお願い（'+p.company+'）';const body=(a.name||'ご担当者')+'様\n\nこのたびは、HELMIOへのインターン掲載のお申し込みありがとうございます。\n学生向けの原稿をご用意しました。下記の御社専用リンクから内容をご確認ください。直したい点は、その画面から修正やご依頼ができます。最後に御社で「承認」を押していただいてから公開します。\nご承認いただくまで、学生に公開されることはありません。\n\n'+CO_URL+p.invite+'\n\n※このリンクは御社専用です。社外に転送しないでください。\n\n株式会社HELMIO\n新島麻生\ninfo@hel-mio.com';return 'mailto:'+encodeURIComponent(a.email||'')+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
 function keep(){const g=id=>{const e=document.getElementById(id);return e?e.value:''};ED.company=g('p_co').trim();ED.title=g('p_ti').trim();const s=ED.spec;s.kind=g('p_kind');s.case=g('p_case');s.what=g('p_what');s.fb=g('p_fb');s.skill=g('p_skill');s.gaku=g('p_gaku');s.job=g('p_job').trim();s.work=g('p_work');s.ask=g('p_ask');s.hp=g('p_hp').trim();s.msg=g('p_msg');s.ind=g('p_ind');s.period=g('p_period');s.loc=g('p_loc');s.online=g('p_online');s.paid=g('p_paid');s.deadline=g('p_dl');s.url=g('p_url');s.note=g('p_note');s.beginner=!!(document.getElementById('p_beg')||{}).checked;s.anymajor=!!(document.getElementById('p_maj')||{}).checked;s.cap=g('p_cap');s.sel=g('p_sel');const st=g('p_st');ED.status=Object.keys(STL).find(k=>STL[k]===st)||'draft'}
 function draw(evs){EVS=evs;m.innerHTML=tabs('ev')+`<h1>HELMIO経由の活動</h1>
-<p class="note">活動をつくると「参加リンク」ができます。参加が決まった学生にLINE（エルメ）でこのリンクを送ると、学生のカルテの予定に「HELMIO経由」で入り、参加後の記録も「HELMIO経由」になります。</p>
+<p class="note">活動をつくると「参加リンク」ができます。参加が決まった学生にLINE（エルメ）でこのリンクを送ると、学生のマイページの予定に「HELMIO経由」で入り、参加後の記録も「HELMIO経由」になります。</p>
 <div class="card"><label style="margin-top:0">会社・団体名</label><input id="co" maxlength="200"><label>内容 <span>（任意）</span></label><input id="ti" maxlength="300" placeholder="例：1day仕事体験（企画職）"><label>日付 <span>（任意）</span></label><input id="dt" type="date"><button id="mk">活動をつくる</button></div>
 <table><tr><th>活動</th><th>参加/記録</th></tr>${evs.map(e=>{const u='https://liff.line.me/'+LIFF_ID+'?ev='+e.code;return `<tr><td><b>${esc(e.company)}</b><br><small>${esc(e.title||'')} ${esc(e.date||'')}</small><br><code>${u}</code><br><button class="sm" data-u="${u}">リンクをコピー</button></td><td>${e.joined}人 / ${e.recorded}件</td></tr>`}).join('')||'<tr><td colspan="2" class="note">まだありません</td></tr>'}</table>`;
 document.getElementById('mk').onclick=async()=>{const co=document.getElementById('co').value.trim();if(!co){alert('会社・団体名を入れてください');return}try{const r=await api('adminCreateEvent',{company:co,title:document.getElementById('ti').value,date:document.getElementById('dt').value});draw(r.events)}catch(e){alert('作れませんでした')}};

@@ -5,8 +5,8 @@
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HELMIO 自己理解カルテ</title>
-<meta name="claude:search" content="HELMIOの学生向け自己理解カルテの画面見本。登録時の約15問（興味＝ホランド6分類を動詞で、伸ばしたい力、譲れないもの、参加しやすい条件）と結果画面、あとから追加できる合う職場6問、活動で増える記録。">
+<title>HELMIO マイページ</title>
+<meta name="claude:search" content="HELMIOの学生向けマイページの画面見本。登録時の約15問（興味＝ホランド6分類を動詞で、伸ばしたい力、譲れないもの、参加しやすい条件）と結果画面、あとから追加できる合う職場6問、活動で増える記録。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -143,7 +143,7 @@ ul.plain li{margin-bottom:6px}
 </head>
 <body>
 <div class="app">
-  <div class="top"><div class="r"><span class="logo">HELMIO</span><span class="tag">自己理解カルテ</span></div><div class="steps" id="steps"></div></div>
+  <div class="top"><div class="r"><span class="logo">HELMIO</span><span class="tag">マイページ</span></div><div class="steps" id="steps"></div></div>
   <main class="stage" id="stage"></main>
 </div>
 <div class="foot"><div class="in"><button class="b" id="back">戻る</button><button class="b main" id="next">はじめる</button></div></div>
@@ -239,10 +239,10 @@ function render(){
  if(screen==='cond'){label='結果を見る';
   const g=(t,list,key,m)=>`<p class="why" style="margin:18px 0 8px"><b style="background:none;padding:0">${t}</b></p>${chips(list,key,m)}`;
   h=`<div class="qn">登録 2/2 · 任意</div><h1>どんな条件なら、参加しやすい？</h1><p class="why"><b>答えると</b>HELMIOがLINEで募集をお知らせするとき、条件に合うものを選ぶ参考にします。</p>${g('参加できるタイミング（いくつでも）',WHEN,'when',4)}${g('参加の仕方',HOW,'how',2)}${g('長さ（いくつでも）',LEN,'len',3)}${g('報酬',PAY,'pay',1)}`}
- if(screen==='env'){ok=s.poles.every(x=>x!=null);label='カルテに追加';
+ if(screen==='env'){ok=s.poles.every(x=>x!=null);label='マイページに追加';
   h=`<div class="qn">追加 · 6問</div><h1>どんな環境だと、力を出しやすい？</h1><p class="why">どちらが良い悪いはありません。<b>今の自分に近いほう</b>を選んでください。答えると、インターン選びの目安になり、参加後に答え合わせできます<span style="font-size:11px;border:1.5px solid #111;border-radius:99px;padding:0 7px;margin-left:4px">準備中</span>。</p>`+
   POLES.map(([a,b],k)=>`<div class="pole"><div class="ends"><span>${a}<small>${EG[a]||''}</small></span><span>${b}<small>${EG[b]||''}</small></span></div><div class="five">${[1,2,3,4,5].map(v=>`<button aria-pressed="${s.poles[k]===v}" data-p="${k}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')}
- if(screen==='per'){const k=s.bi;const done=s.bfi.filter(x=>x!=null).length;ok=done===20;label=ok?'カルテに追加':(done?`あと${20-done}問`:'次へ');
+ if(screen==='per'){const k=s.bi;const done=s.bfi.filter(x=>x!=null).length;ok=done===20;label=ok?'マイページに追加':(done?`あと${20-done}問`:'次へ');
   h=`<div class="qn">追加 · ${k+1}/20 · 試作版</div>${k===0&&done===0?`<h1>性格・行動のくせ</h1><p class="why">20問。<b>答えると</b>、自分がどんな場面で力を出しやすいかを振り返る材料になります。結果はあなただけに表示され、企業には見せません。</p>`:''}<div class="steps" style="margin:8px 0 14px">${Array.from({length:20},(_,j)=>`<i class="${s.bfi[j]!=null?'on':''}"></i>`).join('')}</div>
   <div class="qcard"><p class="eg" style="margin:0">ふだんの自分に、どれくらい近いですか？</p><p class="q">${BFI[k][1]}</p><div class="five5">${L5.map((l,j)=>`<button aria-pressed="${s.bfi[k]===j+1}" data-b="${k}" data-v="${j+1}">${l}</button>`).join('')}</div></div>
   <p class="note" style="text-align:center">試作版：Bäckström（2021）NB5I（CC BY 4.0）をHELMIOが翻訳・短縮。学生の回答で検証中です</p>`}
@@ -291,7 +291,7 @@ function render(){
   <p class="why" style="margin:14px 0 0">日付</p><input type="date" id="pl_date" value="${esc(c.date)}" style="width:100%;margin-top:10px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit">
   <p class="why" style="margin:14px 0 0">参加して知りたいこと・試したいこと<span style="font-weight:400">（任意）</span></p><input type="text" id="pl_why" value="${esc(c.why||'')}" placeholder="例：企画の仕事が実際どう進むのか" style="width:100%;margin-top:10px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit"><p class="note" style="margin:6px 0 0">参加したあと、最初に思っていたことと比べられます。</p>
   <p class="why" style="margin:14px 0 6px">状況</p><div class="chips">${['応募中','参加予定','参加した'].map(o=>`<button class="chip" data-plst="${o}" aria-pressed="${c.st===o}">${o}</button>`).join('')}</div>`}
- if(screen==='result'){label='カルテを保存';h=result()}
+ if(screen==='result'){label='保存する';h=result()}
  $('#stage').innerHTML=h;$('#next').textContent=label;$('#next').disabled=!ok;$('#next').style.display=(screen==='intro'||screen==='result')?'none':'';$('#back').style.display=screen==='result'?'none':'';$('#back').style.visibility=screen==='intro'?'hidden':'visible';$('#stage').style.paddingBottom=screen==='result'?'90px':'';if(lastScreen!==screen){window.scrollTo(0,0);lastScreen=screen}if(['me','cond','int','field','skill','must','env','per','pref'].includes(screen)){const sn=document.createElement('p');sn.className='note';sn.style.textAlign='center';sn.textContent='答えた分は自動で保存されます。途中でやめても、続きから始められます。';$('#stage').appendChild(sn)}queueSave();}
 
 /* 募集（企業から聞いて管理画面で入れたもの）を、おすすめの4枠に当てる。
