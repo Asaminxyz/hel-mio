@@ -34,7 +34,7 @@ input[type=checkbox]{accent-color:#111}
 const API="https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api";const t=new URLSearchParams(location.search).get('t')||'';const m=document.getElementById('m');const LS='hm_co_'+t.slice(0,12);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const post=b=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
-const KIND=['職場見学・1日体験','数日の仕事体験','共同プロジェクト','長期インターン（有給）','座談会・説明会','アンケート・モニター'];
+const KIND=['職場見学・1日体験','数日の仕事体験','共同プロジェクト','長期インターン（有給）','座談会・アンケート・モニター（謝礼あり）'];
 const GR=['1年','2年','3年','4年','大学院'];const LOC=['北海道・東北','関東','中部','近畿','中国・四国','九州・沖縄','海外'];
 let D={company:'',title:'',spec:{}},AI=null,ASK=[],ANS={},left=0,SRC='',HP='',PV=false,MSG='',STAGE='new',COREQ='',CH=[],PREV=null;
 const SEL=['先着順','抽選','書類選考','面談・面接','その他','未定'];
