@@ -99,6 +99,7 @@ footer a{text-decoration:none}footer nav{gap:16px;font-weight:500;font-size:13px
 .post .btn{margin-top:auto}
 .three{display:grid;gap:12px;padding:0;margin:0;list-style:none}@media(min-width:820px){.three{grid-template-columns:repeat(2,1fr)}}
 .three li{border:2px solid var(--ink);border-radius:18px;padding:16px 18px;font-weight:700;background:#fff}.three li span{display:block;font-weight:400;color:var(--sub);font-size:14px}
+.post .ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin-bottom:12px;background:#f2f2f2}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#top">HELMIO</a>
 <nav><a class="lk" href="#list">募集</a><a class="lk" href="#video">YouTube</a><a class="lk" href="#company">企業の方へ</a><a class="btn sm" href="https://liff.line.me/2013275584-PnYrj27e">会員登録</a></nav></div></header>
@@ -150,7 +151,7 @@ let P=[],IS_SAMPLE=false,F='すべて';
 const FL=['すべて','職場見学・1日体験','数日の仕事体験','共同プロジェクト','長期インターン（有給）','座談会・説明会','オンライン'];
 function card(p){const s=p.spec||{};const place=s.online==='オンライン'?'オンライン':[s.loc,s.online==='両方'?'オンライン可':''].filter(Boolean).join('・');
  const cond=[s.grades&&s.grades.length?'対象：'+s.grades.join('・'):'',s.beginner?'事前の知識は不要':'',s.anymajor?'専攻は問わない':'',s.cap?'定員：'+s.cap:'',s.sel?'参加の決め方：'+s.sel:'',s.paid||'',s.deadline?'締切：'+s.deadline:''].filter(Boolean).map(esc).join('／');
- return `<div class="post"><span class="co">${esc(p.company)}</span><h3>${esc(p.title)}</h3><div>${[s.kind,s.period,place].filter(Boolean).map(x=>`<span class="tg">${esc(x)}</span>`).join('')}</div>${s.what?`<p class="do">${esc(s.what)}</p>`:''}
+ return `<div class="post">${s.img?`<img class="ph" src="${esc(s.img)}" alt="${esc(p.company)}の募集の写真" loading="lazy">`:''}<span class="co">${esc(p.company)}</span><h3>${esc(p.title)}</h3><div>${[s.kind,s.period,place].filter(Boolean).map(x=>`<span class="tg">${esc(x)}</span>`).join('')}</div>${s.what?`<p class="do">${esc(s.what)}</p>`:''}
  <details><summary>詳しく見る</summary>${s.gain?`<p><b>この経験で得られること</b>${esc(s.gain).replace(/\n/g,'<br>')}</p>`:''}${s.only?`<p><b>この会社ならでは</b>${esc(s.only)}</p>`:''}${cond?`<p><b>参加の条件</b>${cond}</p>`:''}</details>
  <a class="btn sm" href="${L}">申し込む</a></div>`}
 function draw(){const list=P.filter(p=>F==='すべて'||(F==='オンライン'?['オンライン','両方'].includes(p.spec.online):p.spec.kind===F));
