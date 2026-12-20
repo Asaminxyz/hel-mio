@@ -205,7 +205,7 @@ function draw(){const list=P.filter(p=>F==='すべて'||(F==='オンライン'?[
  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;draw()});
  document.getElementById('posts').innerHTML=list.map(card).join('')||'<p class="note">この条件の募集は、いまはありません。</p>';
  document.getElementById('pnote').textContent=IS_SAMPLE?'いま表示しているのは掲載イメージです（架空の会社）。':'「申し込む」を押すとLINEが開きます。会員登録のあと、企業の応募ページから申し込めます。'}
-(async()=>{try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'publicPostings'})});const d=await r.json();P=d.postings||[]}catch(e){P=[]}
+(async()=>{try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'publicPostings'})});const d=await r.json();P=(d.postings||[]).filter(x=>!(x.spec&&x.spec.kind==='座談会・アンケート・モニター（謝礼あり）'))}catch(e){P=[]}
  if(!P.length){P=SAMPLE;IS_SAMPLE=true}draw()})();
 
 // YouTube：動画IDを入れると公開。押されるまで読み込まない（youtube-nocookie）
