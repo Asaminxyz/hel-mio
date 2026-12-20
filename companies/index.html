@@ -107,6 +107,7 @@ footer a{text-decoration:none}footer nav{gap:16px;font-weight:500;font-size:13px
 .form .or{font-size:13px;color:var(--sub);margin:8px 0 0}
 .form .err{color:#b00020;font-weight:700;font-size:14px;margin:12px 0 0}
 .hero .w.two{display:grid;gap:40px}@media(min-width:900px){.hero .w.two{grid-template-columns:1.1fr .9fr;align-items:center}}
+.kd label{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0}.kd input{width:auto;margin-top:6px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done{border:2px solid var(--ink);border-radius:22px;padding:24px;background:var(--lime);max-width:720px;font-weight:700}
 .steps{margin:30px 0 0;padding:0;list-style:none;counter-reset:a;display:grid;gap:12px}@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
@@ -115,7 +116,7 @@ footer a{text-decoration:none}footer nav{gap:16px;font-weight:500;font-size:13px
 .steps li b{display:block}.steps li span{color:var(--sub);font-size:14px}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#top">HELMIO</a>
-<nav><a class="lk" href="/students/">学生の方へ</a><a class="lk" href="#faq">よくある質問</a><a class="btn sm" href="#apply">無料で申し込む</a></nav></div></header>
+<nav><a class="lk" href="/students/">学生の方へ</a><a class="lk" href="#faq">よくある質問</a><a class="btn sm" href="#apply">申し込む・相談する</a></nav></div></header>
 <main id="top">
 <section class="hero" style="padding:56px 0 64px;border-bottom:2px solid var(--ink)"><div class="w two">
 <div>
@@ -150,6 +151,18 @@ footer a{text-decoration:none}footer nav{gap:16px;font-weight:500;font-size:13px
 </div></section>
 
 <section><div class="w">
+<p class="kick">Other ways</p>
+<h2>インターン以外にも、<span class="mk">学生と出会う</span>方法</h2>
+<p class="lead">体育会の部活やエンジニア系の学生団体など、HELMIOがつながっている学生・団体とおつなぎします。</p>
+<div class="g3">
+<div class="card"><span class="n">A</span><h3>部活・学生団体への協賛</h3><p>協賛金、物品の提供、練習や活動の場所の貸し出しなど。団体の活動を通して、御社の名前と仕事を知ってもらえます。協賛のおつなぎにHELMIOの手数料はかかりません。</p></div>
+<div class="card"><span class="n">B</span><h3>座談会・調査への協力</h3><p>社員との座談会や、商品・サービスのモニター、アンケートに学生が参加します。謝礼は、御社から参加した学生や団体へお支払いいただく形です。</p></div>
+<div class="card"><span class="n">C</span><h3>学生との共同企画</h3><p>御社の課題に、学生チームが取り組む企画です。内容と進め方はご相談のうえで決めます。</p></div>
+</div>
+<p class="note">どれも、下の申込フォームの「ご相談内容」で選べます。インターンの掲載と一緒でも、協賛だけでも大丈夫です。</p>
+</div></section>
+
+<section><div class="w">
 <p class="kick">Flow</p>
 <h2>掲載までの流れ</h2>
 <ol class="steps">
@@ -163,30 +176,44 @@ footer a{text-decoration:none}footer nav{gap:16px;font-weight:500;font-size:13px
 <section id="faq"><div class="w">
 <p class="kick">FAQ</p>
 <h2>よくある質問</h2>
-<details><summary>費用はかかりますか？</summary><p>掲載、原稿づくり、反応レポートは無料です。</p></details>
+<details><summary>費用はかかりますか？</summary><p>すべて無料です。</p></details>
 <details><summary>学生の応募は、どこに届きますか？</summary><p>HELMIOを通さず、御社の応募ページや窓口に直接届きます。</p></details>
 <details><summary>学生の個人情報はもらえますか？</summary><p>HELMIOから御社に、個人を特定できる学生の情報をお渡しすることはありません。レポートは人数の集計です。</p></details>
 <details><summary>どんな募集を載せられますか？</summary><p>職場見学・1日体験、数日の仕事体験、共同プロジェクト、長期インターン（有給）、座談会・説明会などです。オンラインの募集も載せられます。</p></details>
 <details><summary>AIに送った内容は、学習に使われますか？</summary><p>原稿の下書きには OpenAI のAPIを、送った内容を学習に使わない設定で利用しています。</p></details>
+<details><summary>協賛や場所の提供だけでも相談できますか？</summary><p>はい。申込フォームの「ご相談内容」で協賛・協力を選び、できることを書いてください。HELMIOから、合いそうな学生団体をご相談します。</p></details>
 <details><summary>掲載をやめたいときは？</summary><p>御社専用のリンクにある「募集を終了する」を押すと、すぐに学生に表示されなくなります。</p></details>
 </div></section>
 
 <section id="apply" class="soft"><div class="w">
 <p class="kick">Apply</p>
-<h2>無料で掲載を申し込む</h2>
-<p class="lead" style="margin-bottom:26px">分からない項目は空欄で大丈夫です。HELMIOから、御社専用の確認リンクをメールでお送りします。</p>
+<h2>申し込む・相談する</h2>
+<p class="lead" style="margin-bottom:26px">分からない項目は空欄で大丈夫です。インターンの掲載は、HELMIOから御社専用の確認リンクをメールでお送りします。</p>
 <div id="fbox">
 <form class="form" id="f" novalidate>
 <label for="a_co">会社・団体名</label><input id="a_co" maxlength="200" autocomplete="organization" required>
 <label for="a_nm">ご担当者名</label><input id="a_nm" maxlength="100" autocomplete="name" required>
 <label for="a_em">メールアドレス</label><input id="a_em" type="email" maxlength="200" autocomplete="email" required>
+<label>ご相談内容 <span>（いくつでも）</span></label>
+<div class="kd">
+<label><input type="checkbox" name="k" value="intern" checked> インターン・仕事体験の掲載（無料）</label>
+<label><input type="checkbox" name="k" value="sponsor"> 部活・学生団体への協賛（協賛金・物品・場所の貸し出し）</label>
+<label><input type="checkbox" name="k" value="talk"> 座談会・モニター・アンケートへの協力</label>
+<label><input type="checkbox" name="k" value="project"> 学生との共同企画</label>
+</div>
+<div id="intern_box">
 <label for="a_url">募集ページのURL</label><input id="a_url" type="url" maxlength="500" placeholder="https://">
 <p class="or">URLがない場合は、下に募集の文章を貼ってください。</p>
 <label for="a_tx">募集の文章 <span>（任意・社外に出してよい内容だけ）</span></label><textarea id="a_tx" rows="5" maxlength="8000"></textarea>
+</div>
+<div id="other_box" hidden>
+<label for="a_note">提供できること・ご希望 <span>（任意）</span></label><textarea id="a_note" rows="3" maxlength="1000" placeholder="例：土日に会議室（30名）を貸し出せます／自社製品を大会の景品に提供できます"></textarea>
+</div>
+<label for="a_want">つながりたい学生・団体 <span>（任意）</span></label><input id="a_want" maxlength="500" placeholder="例：体育会の部活、エンジニア系の学生団体、理系の学生、関西の大学">
 <div class="hp" aria-hidden="true"><label for="a_web">website</label><input id="a_web" tabindex="-1" autocomplete="off"></div>
 <p class="note">いただいた情報は、掲載のご連絡と原稿づくりにだけ使います。募集の文章は、原稿の下書きのためにAI（OpenAI）が読みます。</p>
 <p class="err" id="err" hidden></p>
-<button class="btn" type="submit" id="go" style="margin-top:14px;width:100%">無料で申し込む</button>
+<button class="btn" type="submit" id="go" style="margin-top:14px;width:100%">送信する</button>
 </form></div>
 <p class="note">ご質問は <a href="mailto:asami.nijima@hel-mio.com">asami.nijima@hel-mio.com</a> まで。</p>
 </div></section>
@@ -195,14 +222,16 @@ footer a{text-decoration:none}footer nav{gap:16px;font-weight:500;font-size:13px
 <script>
 const API='https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api';
 const $=id=>document.getElementById(id);
+const ks=()=>[...document.querySelectorAll('input[name=k]:checked')].map(x=>x.value);
+document.querySelectorAll('input[name=k]').forEach(x=>x.onchange=()=>{const k=ks();$('intern_box').hidden=!k.includes('intern');$('other_box').hidden=!k.some(v=>v!=='intern')});
 $('f').onsubmit=async e=>{e.preventDefault();const er=$('err');er.hidden=true;
- const b={action:'companyApply',company:$('a_co').value.trim(),name:$('a_nm').value.trim(),email:$('a_em').value.trim(),url:$('a_url').value.trim(),text:$('a_tx').value.trim(),website:$('a_web').value};
- const msg=!b.company?'会社・団体名を入れてください':!b.name?'ご担当者名を入れてください':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)?'メールアドレスをご確認ください':b.url&&!/^https?:\/\/\S+$/.test(b.url)?'URLは https:// から入れてください':!b.url&&b.text.length<30?'募集ページのURLか、募集の文章（30字以上）を入れてください':'';
+ const b={action:'companyApply',company:$('a_co').value.trim(),name:$('a_nm').value.trim(),email:$('a_em').value.trim(),url:$('a_url').value.trim(),text:$('a_tx').value.trim(),kinds:ks(),want:$('a_want').value.trim(),note:$('a_note').value.trim(),website:$('a_web').value};
+ const msg=!b.company?'会社・団体名を入れてください':!b.name?'ご担当者名を入れてください':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)?'メールアドレスをご確認ください':!b.kinds.length?'ご相談内容を1つ以上選んでください':b.kinds.includes('intern')&&b.url&&!/^https?:\/\/\S+$/.test(b.url)?'URLは https:// から入れてください':b.kinds.includes('intern')&&!b.url&&b.text.length<30?'募集ページのURLか、募集の文章（30字以上）を入れてください':'';
  if(msg){er.textContent=msg;er.hidden=false;return}
  const go=$('go');go.disabled=true;go.textContent='送信中…';
  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
   if(r.status===429)throw 429;if(!r.ok)throw r.status;
-  $('fbox').innerHTML='<div class="done">お申し込みありがとうございます。<br>HELMIOが原稿をつくり、御社専用の確認リンクを '+b.email.replace(/[<>&"]/g,'')+' あてにお送りします。ご承認いただくまで、学生に公開されることはありません。</div>'}
- catch(x){go.disabled=false;go.textContent='無料で申し込む';er.textContent=x===429?'送信が集中しています。時間をおいてお試しいただくか、メールでご連絡ください。':'送信できませんでした。時間をおいてお試しいただくか、メールでご連絡ください。';er.hidden=false}};
+  $('fbox').innerHTML='<div class="done">お申し込みありがとうございます。<br>'+(b.kinds.includes('intern')?'HELMIOが原稿をつくり、御社専用の確認リンクを '+b.email.replace(/[<>&"]/g,'')+' あてにお送りします。ご承認いただくまで、学生に公開されることはありません。':'内容を確認し、HELMIOから '+b.email.replace(/[<>&"]/g,'')+' あてにご連絡します。')+'</div>'}
+ catch(x){go.disabled=false;go.textContent='送信する';er.textContent=x===429?'送信が集中しています。時間をおいてお試しいただくか、メールでご連絡ください。':'送信できませんでした。時間をおいてお試しいただくか、メールでご連絡ください。';er.hidden=false}};
 </script>
 </body></html>
