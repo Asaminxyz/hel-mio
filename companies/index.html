@@ -50,6 +50,17 @@ h2 .mk{background:linear-gradient(transparent 62%,var(--lime) 62%)}
 .pc .nw{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:0 9px;font-size:11px;font-weight:700;margin-bottom:6px}.pc .nw+small{display:block}
 .phone .pc p{font-size:13px;line-height:1.7}
 .hit{background:var(--lime);border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;margin-top:10px;line-height:1.6}.hit i{display:block;font-style:normal;font-size:13px}
+.viz{max-width:420px;margin:0 auto;position:relative}
+.viz .st{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:8px 8px 0 var(--ink)}
+.viz .st b{width:100%;font-size:13px}.viz .st span{border:1.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:13.5px;font-weight:700}
+.viz .ai{width:76px;height:76px;margin:26px auto;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:24px;position:relative}
+.viz .ai:before,.viz .ai:after{content:"";position:absolute;left:50%;border-left:2px solid var(--ink);height:26px}.viz .ai:before{bottom:100%}.viz .ai:after{top:100%}
+.viz .jobs{display:grid;gap:10px}
+.viz .jb{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.5}
+.viz .jb small{display:block;font-size:11.5px;color:var(--sub);font-weight:700}
+.viz .jb:nth-child(1){margin-right:40px}.viz .jb:nth-child(2){margin:0 20px}.viz .jb:nth-child(3){margin-left:40px}
+.viz .cap{text-align:center;margin:16px 0 0}.viz .cap span{background:var(--lime);padding:2px 8px;font-weight:800;font-size:16px}
+.viz .ex{display:block;text-align:center;font-size:11.5px;color:var(--sub);margin-top:10px}
 /* grids */
 .g3{display:grid;gap:16px;margin-top:34px}@media(min-width:820px){.g3{grid-template-columns:repeat(3,1fr)}}
 .g2{display:grid;gap:16px;margin-top:34px}@media(min-width:820px){.g2{grid-template-columns:repeat(2,1fr)}}
@@ -137,14 +148,16 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 <a class="btn" href="#apply" style="margin:0 6px 8px 0">無料で掲載を申し込む</a><a class="btn ghost" style="margin:0 0 8px" href="#apply" data-k="doc">資料を請求する</a>
 <ul class="chips"><li>掲載無料</li><li>原稿づくり無料</li><li>ご承認まで公開されません</li></ul>
 </div>
-<div class="phone"><div class="bar"><span>HELMIO</span><span>学生のLINE画面</span></div>
-<div class="ans"><b>学生の回答（一部）</b>
-<dl><dt>興味のある分野</dt><dd>教育・人の成長</dd><dt>伸ばしたい力</dt><dd>相手が本当に言いたいことを、引き出せる人</dd><dt>考えている業界</dt><dd>まだ決めていない</dd></dl><p class="more">ほかに、夢中になれること・大切にしたいこと・力を出しやすい環境・経験の記録など</p></div>
-<div class="link"><span>AIが、回答と仕事の中身をつなぐ</span></div>
-<div class="pc"><span class="nw">まだ選んでいない分野から</span><small>サンプル精機（架空）</small><h3>機械メーカーの営業として、食品工場の人手不足に提案する2日間</h3>
-<div class="hit">伸ばしたいと答えた力を、この募集で使います<i>相手が本当に言いたいことを、引き出せる人</i></div>
-<p><b>あなたがやること</b>工場長役の社員に質問し、時間がかかっている作業を探して、予算内で機械の入れ方を提案します。</p></div>
-<span class="ex">画面の例です（架空の会社）</span></div>
+<div class="viz" aria-label="学生の興味から、まだ選んでいない業界の仕事とも出会うイメージ図">
+<div class="st"><b>学生</b><span>人の話を聞くのが好き</span><span>教育に興味がある</span><span>業界はまだ決めていない</span></div>
+<div class="ai">AI</div>
+<div class="jobs">
+<div class="jb"><small>機械メーカー</small>工場の課題を聞き出す営業</div>
+<div class="jb"><small>IT企業</small>使う人の声からアプリを直す仕事</div>
+<div class="jb"><small>食品メーカー</small>大学生に聞いてお菓子を企画</div>
+</div>
+<p class="cap"><span>まだ選んでいない業界の仕事とも、出会う</span></p>
+<span class="ex">イメージ図</span></div>
 </div></section>
 
 <section><div class="w">
