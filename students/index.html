@@ -214,6 +214,6 @@ const yt=document.getElementById('yt');
 if(YT_CH)document.getElementById('ytch').href=YT_CH;else document.getElementById('ytch').style.display='none';
 if(YT_ID){yt.innerHTML=`<img src="https://i.ytimg.com/vi/${YT_ID}/hqdefault.jpg" alt="" loading="lazy"><button aria-label="動画を再生"><span class="pl"></span></button>`;
  yt.querySelector('button').onclick=()=>{yt.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1&rel=0" title="HELMIO 番組" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}}
-else yt.innerHTML='<button disabled aria-label="2月15日公開"><span class="pl"></span><span class="soon">2027年2月15日 公開</span></button>';
+else yt.innerHTML='<button disabled aria-label="Coming soon"><span class="pl"></span><span class="soon">Coming soon</span></button>';
 </script>
 </body></html>
