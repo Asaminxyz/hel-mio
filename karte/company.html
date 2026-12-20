@@ -84,7 +84,7 @@ ${ASK.length?`<div class="card"><b>もう少し教えていただけると、仕
 <label>参加の決め方 <span>（任意）</span></label>${sel('c_sel',SEL,s.sel,'選んでください')}
 <label>報酬・交通費 <span>（任意）</span></label>${inp('paid','例：報酬：なし／交通費：実費（上限5,000円）')}<p class="note">報酬の有無と交通費の両方を書いてください。</p>
 <label>掲載の最終日（応募締切）</label>${inp('deadline','','date')}<p class="note">この日を過ぎると、自動で学生に表示されなくなります。途中でやめたいときは、公開後にこのリンクから「募集を終了する」を押してください。</p>
-<label>応募方法・URL <span>（任意・公開前に確認します）</span></label>${inp('url','https://…（自社の応募ページなど）')}
+<label>応募方法・URL <span>（学生が応募する先。公開前に確認します）</span></label>${inp('url','https://…（自社の応募ページなど）')}
 <p class="note">学生の応募は、HELMIOを通さず御社に直接届きます。個人を特定できる学生の情報を、HELMIOから御社にお渡しすることはありません。</p></div>
 <button id="pv" class="ghost">${PV?'学生からの見え方を閉じる':'学生からの見え方を確認する'}</button>${PV?preview():''}
 <p class="note">いただいた情報は、この募集の掲載と反応レポートにだけ使います。AI（OpenAI）は、送った内容を学習に使わない設定で利用しています。このリンクは御社専用です。社外に転送しないでください。</p>
@@ -99,7 +99,7 @@ async function runAi(qa){keep();if(SRC.trim().length<30&&!HP){alert('募集の�
   MSG=(qa?'答えをもとに、<b>緑の枠の欄</b>を書き直しました。変更箇所をご確認ください。日程・報酬など入力済みの条件は変えていません。':'AIが<b>緑の枠の欄</b>に下書きを入れました。<b>AIの読み取りなので、必ず中身を確認・修正してください。</b>')+(d.unclear&&d.unclear.length?'<br>文章から分からなかった項目：'+d.unclear.map(esc).join('、'):'');draw();try{localStorage.setItem(LS,JSON.stringify({D,SRC,HP}))}catch(e){}}
  catch(x){if(x===429)left=0;MSG=x===429?'AIの回数の上限に達しました。欄に直接入力するか、HELMIOに任せてください。':'AIの下書きができませんでした。欄に直接入力するか、HELMIOに任せてください。';draw()}}
 async function send(e,leave){keep();const s=D.spec;if(!D.company){alert('会社名を入れてください');return}
- if(leave){if(SRC.trim().length<10&&!HP){alert('募集ページのURLか、募集の文章を入れてください');return}}else if(!s.what.trim()&&SRC.trim().length<10&&!HP){alert('「学生は当日、何をしますか？」を入れるか、上で募集の情報を共有してください');return}else if(!s.deadline){alert('「掲載の最終日（応募締切）」を入れてください。この日を過ぎると自動で非表示になります。');return}
+ if(leave){if(SRC.trim().length<10&&!HP){alert('募集ページのURLか、募集の文章を入れてください');return}}else if(!s.what.trim()&&SRC.trim().length<10&&!HP){alert('「学生は当日、何をしますか？」を入れるか、上で募集の情報を共有してください');return}else if(!s.url&&!HP){alert('「応募方法・URL」を入れてください（自社の応募ページやメールアドレスなど）');return}else if(!s.deadline){alert('「掲載の最終日（応募締切）」を入れてください。この日を過ぎると自動で非表示になります。');return}
  s.raw=SRC;if(HP&&!s.url&&!s.hp)s.url=HP;e.target.disabled=true;e.target.textContent='送信中…';
  const r=await post({action:'companySave',t,company:D.company,title:D.title&&!/^（.*）$/.test(D.title)?D.title:'',spec:s,ai:AI?{roles:AI.roles,fields:AI.fields,learn:AI.learn,values:AI.values,env:AI.env,ask:AI.ask}:undefined});
  if(r.ok){try{localStorage.removeItem(LS)}catch(x){}m.innerHTML='<h1>受け付けました</h1><p>ありがとうございます。HELMIOが内容を確認し、学生向けの原稿に整えます。最終の原稿ができたら、このリンクでご確認・ご承認いただけるようご連絡します。<b>ご承認いただくまで公開されません。</b></p><p>それまでは、このリンクから何度でも直せます。</p><button class="ghost" onclick="location.reload()">内容を見直す</button>'}
