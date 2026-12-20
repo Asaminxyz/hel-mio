@@ -117,14 +117,14 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 .steps li b{display:block}.steps li span{color:var(--sub);font-size:14px}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#top">HELMIO</a>
-<nav><a class="lk" href="/students/">学生の方へ</a><a class="lk" href="#faq">よくある質問</a><a class="btn sm" href="#apply">申し込む・相談する</a></nav></div></header>
+<nav><a class="lk" href="/students/">学生の方へ</a><a class="lk" href="#faq">よくある質問</a><a class="lk" href="#apply" data-k="doc">資料請求</a><a class="btn sm" href="#apply">申し込む・相談する</a></nav></div></header>
 <main id="top">
 <section class="hero" style="padding:56px 0 64px;border-bottom:2px solid var(--ink)"><div class="w two">
 <div>
 <p class="kick" style="text-transform:none;letter-spacing:.04em">企業・団体の方へ｜インターン・仕事体験の掲載は無料</p>
 <h1>AIで、社名ではなく<br><span class="mk">可能性</span>から出会う<br>インターンマッチング</h1>
 <p>必要なのは、会社名と募集ページのURLだけ。<br>学生向けの原稿は、HELMIOがつくります。</p>
-<a class="btn" href="#apply">無料で掲載を申し込む</a>
+<a class="btn" href="#apply">無料で掲載を申し込む</a> <a class="btn ghost" href="#apply" data-k="doc">資料を請求する</a>
 <ul class="chips"><li>掲載無料</li><li>原稿づくり無料</li><li>ご承認まで公開されません</li></ul>
 </div>
 <div class="phone"><div class="bar"><span>HELMIO</span><span>学生の画面</span></div>
@@ -188,6 +188,12 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 <details><summary>掲載をやめたいときは？</summary><p>御社専用のリンクにある「募集を終了する」を押すと、すぐに学生に表示されなくなります。</p></details>
 </div></section>
 
+<section id="news" hidden><div class="w">
+<p class="kick">News</p>
+<h2>ニュースリリース</h2>
+<ul class="pv" id="news_list" style="padding:0;margin:24px 0 0"></ul>
+</div></section>
+
 <section id="apply" class="soft"><div class="w">
 <p class="kick">Apply</p>
 <h2>申し込む・相談する</h2>
@@ -203,6 +209,7 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 <label><input type="checkbox" name="k" value="sponsor"> 部活・学生団体への協賛（協賛金・物品・場所の貸し出し）</label>
 <label><input type="checkbox" name="k" value="talk"> 座談会・モニター・アンケートへの協力</label>
 <label><input type="checkbox" name="k" value="project"> 学生との共同企画</label>
+<label><input type="checkbox" name="k" value="doc"> サービス資料がほしい（HELMIOからメールでお送りします）</label>
 </div>
 <div id="intern_box">
 <label for="a_url">募集ページのURL</label><input id="a_url" type="url" maxlength="500" placeholder="https://">
@@ -229,9 +236,12 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 <footer><div class="w"><span>運営：株式会社HELMIO</span><nav><a href="/students/">学生の方へ</a><a href="/karte/privacy.html">プライバシーポリシー</a><a href="mailto:info@hel-mio.com">お問い合わせ</a></nav></div></footer>
 <script>
 const API='https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api';
+// ニュースリリース：1本目を出したらここに足す（空のあいだは欄ごと隠す）。例 {d:'2027.01.13',t:'タイトル',u:'https://...'}
+const NEWS=[];
+if(NEWS.length){const L=document.getElementById('news_list');L.innerHTML=NEWS.map(n=>'<li><span>'+n.d+'</span><b>'+(n.u?'<a href="'+n.u+'" target="_blank" rel="noopener">'+n.t+'</a>':n.t)+'</b></li>').join('');document.getElementById('news').hidden=false}
 const $=id=>document.getElementById(id);
 const ks=()=>[...document.querySelectorAll('input[name=k]:checked')].map(x=>x.value);
-document.querySelectorAll('input[name=k]').forEach(x=>x.onchange=()=>{const k=ks();$('intern_box').hidden=!k.includes('intern');$('other_box').hidden=!k.some(v=>v!=='intern');$('ai_note').hidden=!k.includes('intern')});
+document.querySelectorAll('input[name=k]').forEach(x=>x.onchange=()=>{const k=ks();$('intern_box').hidden=!k.includes('intern');$('other_box').hidden=!k.some(v=>v!=='intern'&&v!=='doc');$('ai_note').hidden=!k.includes('intern')});
 document.querySelectorAll('a[data-k]').forEach(a=>a.onclick=()=>{document.querySelectorAll('input[name=k]').forEach(x=>{x.checked=x.value===a.dataset.k;x.onchange()})});
 $('f').onsubmit=async e=>{e.preventDefault();const er=$('err');er.hidden=true;
  const b={action:'companyApply',company:$('a_co').value.trim(),name:$('a_nm').value.trim(),email:$('a_em').value.trim(),url:$('a_url').value.trim(),text:$('a_tx').value.trim(),kinds:ks(),want:$('a_want').value.trim(),note:$('a_note').value.trim(),website:$('a_web').value};
@@ -240,7 +250,7 @@ $('f').onsubmit=async e=>{e.preventDefault();const er=$('err');er.hidden=true;
  const go=$('go');go.disabled=true;go.textContent='送信中…';
  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
   if(r.status===429)throw 429;if(!r.ok)throw r.status;
-  $('fbox').innerHTML='<div class="done">お申し込みありがとうございます。<br>'+(b.kinds.includes('intern')?'HELMIOが原稿をつくり、御社専用の確認リンクを '+b.email.replace(/[<>&"]/g,'')+' あてにお送りします。ご承認いただくまで、学生に公開されることはありません。':'内容を確認し、3営業日以内にHELMIOから '+b.email.replace(/[<>&"]/g,'')+' あてにご連絡します。')+'</div>'}
+  $('fbox').innerHTML='<div class="done">'+(b.kinds.length===1&&b.kinds[0]==='doc'?'':'お申し込みありがとうございます。<br>')+(b.kinds.length===1&&b.kinds[0]==='doc'?'資料のご請求ありがとうございます。<br>内容を確認し、3営業日以内に '+b.email.replace(/[<>&"]/g,'')+' あてにサービス資料をお送りします。':b.kinds.includes('intern')?'HELMIOが原稿をつくり、御社専用の確認リンクを '+b.email.replace(/[<>&"]/g,'')+' あてにお送りします。ご承認いただくまで、学生に公開されることはありません。':'内容を確認し、3営業日以内にHELMIOから '+b.email.replace(/[<>&"]/g,'')+' あてにご連絡します。')+'</div>'}
  catch(x){go.disabled=false;go.textContent='送信する';er.textContent=x===429?'送信が集中しています。時間をおいてお試しいただくか、メールでご連絡ください。':'送信できませんでした。時間をおいてお試しいただくか、メールでご連絡ください。';er.hidden=false}};
 </script>
 </body></html>
