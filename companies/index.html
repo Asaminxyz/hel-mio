@@ -53,13 +53,15 @@ h2 .mk{background:linear-gradient(transparent 62%,var(--lime) 62%)}
 .viz{max-width:440px;margin:0 auto;position:relative;background:#f5f6f3;border-radius:28px;padding:24px 22px 18px}
 .viz .st{background:#fff;border:1px solid #d9dcd5;border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .viz .st b{width:100%;font-size:13px}.viz .st span{border:1px solid #d9dcd5;background:#fafbf8;border-radius:99px;padding:3px 12px;font-size:13.5px;font-weight:700}
+.viz .chs{display:flex;flex-wrap:wrap;gap:8px;max-height:160px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.viz .more2{display:block;width:100%;font-style:normal;font-size:11.5px;color:#62665e;margin-top:2px}
 .viz .ai{width:68px;height:68px;margin:22px auto;border-radius:50%;background:var(--lime);border:0;display:flex;align-items:center;justify-content:center;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:24px;position:relative}
 .viz .ai:before,.viz .ai:after{content:"";position:absolute;left:50%;border-left:1.5px solid #b9bdb3;height:22px}.viz .ai:before{bottom:100%}.viz .ai:after{top:100%}
 .viz .jobs{display:grid;gap:10px}
 .viz .jb{background:#fff;border:1px solid #d9dcd5;border-radius:14px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.5}
 .viz .jb{position:relative;padding-right:112px;font-size:14.5px}.viz .lk2{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;background:var(--lime);border:0;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
 .viz .jb small{display:block;font-size:11.5px;color:#62665e;font-weight:700}
-.viz .jb:nth-child(1){margin-right:30px}.viz .jb:nth-child(2){margin:0 20px 0 10px}.viz .jb:nth-child(3){margin:0 10px 0 20px}.viz .jb:nth-child(4){margin-left:30px}
+.viz .jb:nth-child(1){margin-right:30px}.viz .jb:nth-child(2){margin:0 15px}.viz .jb:nth-child(3){margin-left:30px}
 .viz .cap{text-align:center;margin:16px 0 0}.viz .cap span{background:var(--lime);padding:2px 8px;font-weight:800;font-size:16px}
 .viz .ex{display:block;text-align:center;font-size:11.5px;color:var(--sub);margin-top:10px}
 /* grids */
@@ -151,12 +153,11 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 <ul class="chips"><li>掲載無料</li><li>原稿づくり無料</li><li>ご承認まで公開されません</li></ul>
 </div>
 <div class="viz" aria-label="学生の興味から、まだ選んでいない業界の仕事とも出会うイメージ図">
-<div class="st"><b>学生</b><span>段取りを組むのが得意</span><span>人の話を聞くのが好き</span><span>教育に興味がある</span><span>考えている業界：広告</span></div>
+<div class="st"><b>学生</b><div class="chs"><span>段取りを組むのが得意</span><span>人の話を聞くのが好き</span><span>教育に興味がある</span><span>考えている業界：広告</span><span>成長を大事にしたい</span><span>チームで進める方が力が出る</span><span>経験：文化祭の実行委員</span><span>伸ばしたい力：相手の本音を引き出す</span><span>オンラインでも参加したい</span><span>まだ試していない：データ分析</span></div><em class="more2">ほか、回答と経験の記録が続きます</em></div>
 <div class="ai">AI</div>
 <div class="jobs">
 <div class="jb"><small>機械メーカー</small>工場の課題を聞き出す営業<em class="lk2">♥ 興味あり 128</em></div>
 <div class="jb"><small>IT企業</small>アプリの使いにくい所を直す<em class="lk2">♥ 興味あり 215</em></div>
-<div class="jb"><small>食品メーカー</small>大学生に聞いてお菓子を企画<em class="lk2">♥ 興味あり 164</em></div>
 <div class="jb"><small>教育サービス</small>生徒に合う学習プランをつくる<em class="lk2">♥ 興味あり 102</em></div>
 </div>
 <p class="cap"><span>まだ選んでいない業界の仕事とも、出会う</span></p>
