@@ -125,7 +125,7 @@ ul.plain li{margin-bottom:6px}
 .who b{display:block;font-size:12px;color:var(--sub)}
 .mock{font-size:11px;color:var(--sub);text-align:center;margin-top:18px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1.5px solid #111;z-index:50;max-width:520px;margin:0 auto}
-.tabbar button{flex:1;border:0;background:none;padding:12px 2px 16px;font:inherit;font-size:12px;font-weight:700;color:#999}
+.tabbar button{flex:1;border:0;background:none;padding:12px 2px 16px;font:inherit;font-size:11.5px;white-space:nowrap;letter-spacing:-.03em;min-width:0;font-weight:700;color:#999}
 .tabbar button[aria-pressed=true]{color:#111;box-shadow:inset 0 3px 0 #C7F83D}
 .swp{position:relative;touch-action:pan-y;padding-bottom:6px}.swc{position:relative;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:16px;user-select:none;transition:transform .25s,opacity .25s;will-change:transform;box-shadow:6px 6px 0 var(--ink);cursor:grab}
 .swc .msc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px}.swc .msc b{font-size:13px}.swc .msc span{font-size:16px;letter-spacing:2px;color:#111}.swc .msc em{font-style:normal;color:#d9d9d4}.swc .msc small{width:100%;font-size:11px;color:var(--sub)}
@@ -404,7 +404,7 @@ function hsh(x){let h=5381;const str=String(x);for(let i=0;i<str.length;i++)h=((
 function ctxFor(p,extra){const sp=p.spec||{};let m=0,sc=0,why=[];try{m=swScore(p);sc=Math.round((m*2+swAff(p))*100)/100;why=swLinks(p)}catch(e){}
  return Object.assign({v:hsh((p.title||'')+'|'+JSON.stringify(sp)),up:p.updated_at||null,m,sc,why:why.slice(0,5),off:sc<=0,exp:s.exp||null,at:new Date().toISOString()},extra||{})}
 function logSeen(p,extra){if(!p||SEEN_LOG[p.id])return;SEEN_LOG[p.id]=1;SEEN_N++;const c=ctxFor(p,Object.assign({pos:SEEN_N},extra||{}));LAST_CTX[p.id]=c;try{api('seen',{postingId:p.id,ctx:c}).catch(()=>{})}catch(e){}}
-function ctxOf(id,mode){if(LAST_CTX[id])return Object.assign({},LAST_CTX[id],{at:new Date().toISOString()});const p=ALLP().find(x=>x.id===id);return p?ctxFor(p,{mode:mode||'list'}):{}}
+const SHOWN_AT={},MORE_OPEN={};document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.swd')||!d.open)return;const c=d.closest('[data-sw]');const id=c&&+c.dataset.sw;if(id&&!MORE_OPEN[id]){MORE_OPEN[id]=1;trk(id,'more')}},true);function ctxOf(id,mode){if(LAST_CTX[id])return Object.assign({},LAST_CTX[id],{at:new Date().toISOString(),dt:SHOWN_AT[id]?Date.now()-SHOWN_AT[id]:null,more:!!MORE_OPEN[id]});const p=ALLP().find(x=>x.id===id);return p?ctxFor(p,{mode:mode||'list'}):{}}
 function swAff(p){/* 興味あり・気になるにした募集と、やること・伸ばしたい力・職種がどれだけ似ているか。「内容がピンとこない」だけ、やることを少し下げる（業界のイメージでは下げない＝先入観を強めないため） */
  const R=s.react||{},sp=p.spec||{};let a=0;POSTS.forEach(q=>{if(q.id===p.id)return;const r=R[q.id];if(!r)return;const qs=q.spec||{};const sh=(x,y)=>(x||[]).filter(v=>(y||[]).includes(v)).length;
  if(r.l==='like'||r.l==='maybe'){const w=r.l==='like'?1:.5;a+=w*(sh(sp.roles,qs.roles)+sh(sp.learn,qs.learn)+(sp.job&&sp.job===qs.job?1:0))}
@@ -414,7 +414,10 @@ function swQueue(){s.react=s.react||{};const dl=(a,b)=>(a.spec.deadline||'9')<(b
  /* 4枚に1枚は「まだ選んでいない業界 × 夢中になれる動き」（共通点を残して新しい分野を見せる：Belot, Kircher & Muller 2019）。回答と重ならない募集は最後に */
  let dp=[];try{dp=myDeeps()}catch(e){}const fs=s.field||[];const isEx=x=>(x.p.spec.roles||[]).some(r=>dp.includes(r))&&!(x.p.spec.fields||[]).some(f=>fs.includes(f));
  const srt=(a,b)=>b.v-a.v||dl(a.p,b.p);const ex=P.filter(x=>x.v>0&&isEx(x)).sort(srt).map(x=>x.p),hit=P.filter(x=>x.v>0&&!isEx(x)).sort(srt).map(x=>x.p),rest=P.filter(x=>x.v<=0).map(x=>x.p).sort(dl),out=[];
- while(hit.length||ex.length){if(ex.length&&(out.length%4===3||!hit.length))out.push(ex.shift());else out.push(hit.shift())}return out.concat(rest)}
+ /* 探索枠の位置は4枚ごとにランダム（位置の影響と分けるため）。すでに反応した枚数から数えるので、めくるたびに先頭が通常枠に戻らない */
+ if(!s.seed){s.seed=Math.floor(Math.random()*1e9);queueSave()}const base=Object.keys(s.react).length;EXSET=new Set(ex.map(p=>p.id));
+ while(hit.length||ex.length){const idx=base+out.length,ep=parseInt(hsh(s.seed+':'+Math.floor(idx/4)),36)%4;if(ex.length&&(idx%4===ep||!hit.length))out.push(ex.shift());else out.push(hit.shift())}return out.concat(rest)}
+let EXSET=new Set();
 function swLinks(p){const sp=p.spec||{},L=[];try{(sp.learn||[]).filter(x=>(s.skills||[]).includes(x)).forEach(x=>L.push(`伸ばしたいと答えた力「${esc(x)}」を、この募集で使います`));
  let deeps=myDeeps();
  deeps.filter(d=>(sp.roles||[]).includes(d)).forEach(d=>L.push((s.addR||[]).includes(d)&&!baseDeeps().includes(d)?`興味ありから足した「${V[d]}」ことを、この仕事で使います`:`夢中になれると答えた「${V[d]}」ことを、この仕事で使います`));
@@ -437,7 +440,7 @@ function swAskView(p,l){const q=l==='like'?'pull':'need',O=l==='like'?PULL:NEED,
  return `<div class="swp"><div class="swc"><div class="co">${esc(p.company)}</div><h3>${esc(p.title)}</h3><div class="swr" style="border-top:0;padding-top:0"><p>${l==='like'?'いちばん惹かれたのは？':'もう少し知りたいことは？'}（1つ・答えなくてもOK）</p>${[...shuf(O,p.id+(l==='like'?7:3)),'その他',l==='like'?'なんとなく':'特にない'].map(x=>`<button data-swa="${x}" data-swq="${q}" aria-pressed="${cur===x}">${x}</button>`).join('')}<div class="swb" style="margin-bottom:0"><button data-swskip="1">${cur?'次へ':'答えずに次へ'}</button></div></div></div></div>`}
 function swipeView0(){const Q=swQueue();const asking=s.swNo&&POSTS.find(x=>x.id===s.swNo);const ask2=s.swAsk&&POSTS.find(x=>x.id===s.swAsk.id);if(ask2&&!asking)return swAskView(ask2,s.swAsk.l);
  if(!POSTS.length)return demoSwipe();if(!asking&&!ask2&&swBreak())return swBreakView();
- const p=asking||Q[0];setTimeout(()=>{try{swAir();if(p&&!asking){logSeen(p,{mode:'swipe',left:Q.length});markSeenP(p.id);swCardHint()}}catch(e){}},0);if(!p)return `<div class="lock"><span><b>いまの募集はすべて見ました</b><small>新しい募集が届いたら、ここに出ます。「興味あり」は上のタブから見られます</small></span></div>`;
+ const p=asking||Q[0];setTimeout(()=>{try{swAir();if(p&&!asking){logSeen(p,{mode:'swipe',left:Q.length,slot:EXSET.has(p.id)?'ex':'hit'});SHOWN_AT[p.id]=Date.now();markSeenP(p.id);swCardHint()}}catch(e){}},0);if(!p)return `<div class="lock"><span><b>いまの募集はすべて見ました</b><small>新しい募集が届いたら、ここに出ます。「興味あり」は上のタブから見られます</small></span></div>`;
  const sp=p.spec||{};const mt=[sp.kind,sp.period,sp.online==='オンライン'?'オンライン':sp.loc].filter(Boolean).map(esc).join('・');
  return swHead(Q.length)+`<div class="swp deckw"><div class="dk dk2"></div><div class="dk dk1"></div>${coachHtml()}<div class="swc" id="swc" data-sw="${p.id}">${(()=>{const T=Q.length+POSTS.filter(x=>(s.react||{})[x.id]&&Q.indexOf(x)<0).length;return T?`<span class="dcount">${T-Q.length+1}<small>/${T}</small></span>`:''})()}<span class="swst l">興味あり</span><span class="swst n">今回はなし</span>${NEW_IDS.includes(p.id)?'<b style="display:inline-block;background:#C7F83D;border:1.5px solid #111;border-radius:99px;padding:0 8px;font-size:11px;margin-bottom:6px">新着</b>':''}${cBody(p,swLinks(p),`<div class="ai2" data-air="${p.id}" hidden></div>`)}
  ${asking?`<div class="swr"><p>理由を選んでください（1つ以上・いくつでも）</p>${NO_R.map(r=>`<button data-swr="${r}" aria-pressed="${((s.react[p.id]||{}).r||[]).includes(r)}">${r}</button>`).join('')}${((s.react[p.id]||{}).r||[]).includes('内容がピンとこない')?`<p style="margin-top:6px">「ピンとこない」に近いのは？（1つ・任意）</p>${NO_SUB.map(x=>`<button data-swa="${x}" data-swq="miss" aria-pressed="${(((s.react[p.id]||{}).a||{}).miss)===x}">${x}</button>`).join('')}`:''}<div class="swb" style="margin-bottom:0"><button data-swdone="1" ${((s.react[p.id]||{}).r||[]).length?'':'disabled style="opacity:.4"'}>次へ</button></div></div>`:''}</div></div>
@@ -668,7 +671,11 @@ st.addEventListener('touchend',end,{passive:true});st.addEventListener('touchcan
 const LIFF_ID='2013275584-PnYrj27e',API='https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api';
 let IDT=null,saveT=null,ready=false;
 async function api(action,extra){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-line-id-token':IDT},body:JSON.stringify({action,...(extra||{})})});if(r.status===401){liff.login({redirectUri:location.href});throw new Error('auth')}if(!r.ok)throw new Error('api '+r.status);return r.json()}
-function snapshot(){const c=JSON.parse(JSON.stringify(s));delete c.logs;delete c.plans;delete c.pub;delete c.drafting;delete c.editing;delete c.joinMsg;delete c.isAdmin;delete c.vr;return {s:c,screen,f:flow===UPG?'U':'Q'}}
+/* 回答の履歴（上書きで消さない）。最初の回答（募集を見る前）は first に一度だけ残す＝あとから取り直せないため */
+const HK=['ans','exp','field','skills','wish','wishWhy','addR','noR','ind','loc','goal','per','grad','major','fac'];
+function histTrack(){try{if(screen==='result'&&!s.first){s.first={t:new Date().toISOString(),seen:Object.keys(s.react||{}).length};HK.forEach(k=>{if(s[k]!=null)s.first[k]=JSON.parse(JSON.stringify(s[k]))})}
+ const snap=s._snap||{};let ch=0;s.hist=s.hist||[];HK.forEach(k=>{const v=JSON.stringify(s[k]==null?null:s[k]);if(snap[k]!==undefined&&snap[k]!==v){s.hist.push({t:new Date().toISOString(),k,from:JSON.parse(snap[k]),to:JSON.parse(v),via:(s.tab||'')+'/'+screen});ch=1}snap[k]=v});s._snap=snap;if(s.hist.length>400)s.hist=s.hist.slice(-400)}catch(e){}}
+function snapshot(){histTrack();const c=JSON.parse(JSON.stringify(s));delete c.logs;delete c.plans;delete c.pub;delete c.drafting;delete c.editing;delete c.joinMsg;delete c.isAdmin;delete c.vr;return {s:c,screen,f:flow===UPG?'U':'Q'}}
 function queueSave(){if(!ready)return;clearTimeout(saveT);saveT=setTimeout(()=>{api('save',{data:snapshot(),pub:s.pub||{}}).catch(e=>console.warn(e))},800)}
 async function boot(){
  $('#stage').innerHTML='<p class="why" style="padding:40px 4px;text-align:center">読み込み中…</p>';
