@@ -29,14 +29,14 @@ select{width:100%;box-sizing:border-box;border:1.5px solid #111;border-radius:14
 .chg{box-shadow:0 0 0 4px #C7F83D}
 .pv{border:2px solid #111;border-radius:14px;padding:12px 14px;margin:10px 0}.pv p{margin:0 0 8px;font-size:14px}.pv b{display:block}
 input[type=checkbox]{accent-color:#111}
-</style></head><body><header><b>HELMIO</b></header><main id="m"><p class="note">読み込み中…</p></main>
+@keyframes blink{50%{opacity:0}}</style></head><body><header><b>HELMIO</b></header><main id="m"><p class="note">読み込み中…</p></main>
 <script>
 const API="https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api";const t=new URLSearchParams(location.search).get('t')||'';const m=document.getElementById('m');const LS='hm_co_'+t.slice(0,12);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const post=b=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
 const KIND=['職場見学・1日体験','数日の仕事体験','共同プロジェクト','長期インターン（有給）','座談会・アンケート・モニター（謝礼あり）'];
 const GR=['1年','2年','3年','4年','大学院'];const LOC=['北海道・東北','関東','中部','近畿','中国・四国','九州・沖縄','海外'];
-let D={company:'',title:'',spec:{}},AI=null,ASK=[],ANS={},left=0,SRC='',HP='',PV=false,MSG='',STAGE='new',COREQ='',CH=[],PREV=null;
+let TYPE=false,D={company:'',title:'',spec:{}},AI=null,ASK=[],ANS={},left=0,SRC='',HP='',PV=false,MSG='',STAGE='new',COREQ='',CH=[],PREV=null;
 const SEL=['先着順','抽選','書類選考','面談・面接','その他','未定'];
 const g=id=>{const e=document.getElementById(id);return e?e.value:''};const ck=id=>{const e=document.getElementById(id);return e?e.checked:false};
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>1.3e6&&q>.4){q-=.12;d=c.toDataURL('image/jpeg',q)}res(d)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
@@ -89,15 +89,17 @@ ${has?C1.replace('<div class="card"><b>募集ページのURLと職種</b>','<div
 <p class="note">学生の応募は、HELMIOを通さず御社に直接届きます。個人を特定できる学生の情報を、HELMIOから御社にお渡しすることはありません。</p></div>
 <p class="note">いただいた情報は、この募集の掲載と反応レポートにだけ使います。AI（OpenAI）は、送った内容を学習に使わない設定で利用しています。このリンクは御社専用です。社外に転送しないでください。</p>
 <button id="send">この内容でHELMIOに送る（まだ公開されません）</button>`;bind()}
+/* AIの原稿が、項目ごとに文字が流れて出てくる演出 */
+function typeIn(){const pv=document.querySelector('.pv');if(!pv)return;pv.scrollIntoView({behavior:'smooth',block:'start'});const W=document.createTreeWalker(pv,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()?1:2});const N=[];while(W.nextNode())N.push([W.currentNode,W.currentNode.nodeValue]);N.forEach(([n])=>n.nodeValue='');let i=0,j=0;const cur=document.createElement('span');cur.textContent='▍';cur.style.cssText='color:#111;animation:blink .6s steps(1) infinite';const tick=()=>{if(i>=N.length){cur.remove();return}const [n,v]=N[i];j=Math.min(v.length,j+2);n.nodeValue=v.slice(0,j);n.parentNode.insertBefore(cur,n.nextSibling);if(j>=v.length){i++;j=0;setTimeout(tick,120)}else setTimeout(tick,18)};tick()}
 async function runAi(qa){keep();if(SRC.trim().length<30&&!HP){alert('募集ページのURLを入れてください（URLがない場合は文章を貼ってください）');return}if(!qa&&!(D.spec.job||'').trim()){alert('職種を入れてください（例：営業）');return}
  if(!qa&&(D.spec.what||D.spec.case||D.spec.fb||D.spec.skill)&&!confirm('いま入っている「当日やること」などの文章を、AIの下書きで置き換えます。日程・報酬など入力済みの条件は変えません。よろしいですか？'))return;
- const b=document.getElementById(qa?'qa_go':'ai');b.disabled=true;b.textContent='AIが読んでいます…（30秒ほど）';
+ const b=document.getElementById(qa?'qa_go':'ai');b.disabled=true;const LM=['募集ページを読んでいます…','仕事の中身を探しています…','学生が知りたい順に並べています…','「届いた相談」をまとめています…','「あなたがやること」を書いています…','身につく力を書き出しています…','仕上げています…'];let li=0;b.textContent=LM[0];const lt=setInterval(()=>{li=Math.min(LM.length-1,li+1);if(document.body.contains(b))b.textContent=LM[li]},4500);TYPE=true;
  try{const r=await post({action:'companyAi',t,text:'職種：'+(D.spec.job||'')+'\n'+(SRC.trim().length>=30?SRC:'募集の文章はありません。URLのページの文章だけを参考に、分かる範囲で下書きしてください。'),hp:HP,qa});if(!r.ok)throw r.status;const d=(await r.json()).draft;left=Math.max(0,left-1);AI=d;PREV=JSON.parse(JSON.stringify(D));CH=[];const s=D.spec;
   // 文章の欄だけ書き直す。日程・報酬・URLなど企業が入れた条件は、空欄のときだけ埋める
   if(!D.company&&d.company)D.company=d.company;if((!D.title||/^（.*）$/.test(D.title))&&d.title)D.title=d.title;['case','what','fb','skill','gaku','work'].forEach(k=>{if(d[k]&&d[k]!==s[k]){s[k]=d[k];CH.push(k)}});['kind','job','period','loc','online','paid','deadline','url'].forEach(k=>{if(d[k]&&!s[k]){s[k]=d[k];CH.push(k)}});if(d.grades&&d.grades.length&&!(s.grades||[]).length)s.grades=d.grades;if(d.beginner!=null&&!s.beginner)s.beginner=d.beginner;if(!s.hp&&HP&&!/\/(recruit|saiyo|intern|entry|job)/i.test(HP))s.hp=HP;
   if(qa){ASK=[];ANS={}}else{ASK=d.ask||[];ANS={}}
-  MSG=(qa?'答えをもとに、<b>緑の枠の欄</b>を書き直しました。変更箇所をご確認ください。日程・報酬など入力済みの条件は変えていません。':'AIが<b>緑の枠の欄</b>に下書きを入れました。<b>AIの読み取りなので、必ず中身を確認・修正してください。</b>')+(d.unclear&&d.unclear.length?'<br>文章から分からなかった項目：'+d.unclear.map(esc).join('、'):'');draw();try{localStorage.setItem(LS,JSON.stringify({D,SRC,HP}))}catch(e){}}
- catch(x){if(x===429)left=0;MSG=x===429?'AIの回数の上限に達しました。欄に直接入力するか、HELMIOに任せてください。':'AIの下書きができませんでした。欄に直接入力するか、HELMIOに任せてください。';draw()}}
+  clearInterval(lt);MSG=(qa?'答えをもとに、<b>緑の枠の欄</b>を書き直しました。変更箇所をご確認ください。日程・報酬など入力済みの条件は変えていません。':'AIが<b>緑の枠の欄</b>に下書きを入れました。<b>AIの読み取りなので、必ず中身を確認・修正してください。</b>')+(d.unclear&&d.unclear.length?'<br>文章から分からなかった項目：'+d.unclear.map(esc).join('、'):'');draw();if(TYPE){TYPE=false;setTimeout(typeIn,50)}try{localStorage.setItem(LS,JSON.stringify({D,SRC,HP}))}catch(e){}}
+ catch(x){clearInterval(lt);TYPE=false;if(x===429)left=0;MSG=x===429?'AIの回数の上限に達しました。欄に直接入力するか、HELMIOに任せてください。':'AIの下書きができませんでした。欄に直接入力するか、HELMIOに任せてください。';draw()}}
 async function send(e,leave){keep();const s=D.spec;if(!D.company){alert('会社名を入れてください');return}
  if(leave){if(SRC.trim().length<10&&!HP){alert('募集ページのURLか、募集の文章を入れてください');return}}else if(!s.what.trim()&&SRC.trim().length<10&&!HP){alert('先に、募集ページのURLと職種を入れて「AIで原稿をつくる」を押してください');return}else{const miss=[!(s.job||'').trim()&&'職種',!(s.grades||[]).length&&'対象',!(s.period||'').trim()&&'日程・期間',!s.loc&&!s.online&&'場所',!(s.paid||'').trim()&&'報酬・交通費',!s.deadline&&'掲載の最終日（応募締切）',!s.url&&'応募先'].filter(Boolean);if(miss.length){alert('次の項目を入れてください：'+miss.join('、'));return}}
  s.raw=SRC;if(HP&&!s.url&&!s.hp)s.url=HP;e.target.disabled=true;e.target.textContent='送信中…';
