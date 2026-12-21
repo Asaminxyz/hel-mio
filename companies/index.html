@@ -15,7 +15,7 @@ header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid 
 header .w{display:flex;align-items:center;justify-content:space-between;height:62px}
 .logo{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
 nav{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:700}nav a{text-decoration:none}
-nav .lk{display:none}@media(min-width:860px){nav .lk{display:inline}}
+nav .lk{display:none}@media(min-width:860px){nav .lk{display:inline}}nav .lk.mp{display:inline;font-size:13px;font-weight:700;white-space:nowrap;margin-right:10px}nav .pc{display:none}@media(min-width:860px){nav .pc{display:inline}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:14px 26px;font-weight:700;text-decoration:none;font-size:16px}
 .btn.sm{padding:8px 16px;font-size:14px}.btn.lime{background:var(--lime);color:var(--ink)}.btn.ghost{background:#fff;color:var(--ink)}
 section{padding:72px 0;border-bottom:2px solid var(--ink)}
@@ -160,14 +160,14 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 .ba4{display:flex;flex-wrap:wrap;gap:6px 24px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;font-weight:700}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#top">HELMIO</a>
-<nav><a class="lk" href="/students/">学生の方へ</a><a class="lk" href="#faq">よくある質問</a><a class="lk" href="#apply" data-k="doc">資料請求</a><a class="btn sm" href="#apply">申し込む・相談する</a></nav></div></header>
+<nav><a class="lk" href="/students/">学生の方へ</a><a class="lk" href="#faq">よくある質問</a><a class="lk" href="#apply" data-k="doc">資料請求</a><a class="lk mp" href="#login">企業マイページ</a><a class="btn sm" href="#apply">申し込む<span class="pc">・相談する</span></a></nav></div></header>
 <main id="top">
 <section class="hero" style="padding:56px 0 64px;border-bottom:2px solid var(--ink)"><div class="w two">
 <div>
 <p class="kick" style="text-transform:none;letter-spacing:.04em"><span style="display:inline-block">企業・団体の方へ｜</span><span style="display:inline-block">インターン・仕事体験の掲載は無料</span></p>
 <h1><span style="display:inline-block">AIで、学生の可能性と</span><br><span style="display:inline-block"><span class="mk">出会うべき仕事</span>を</span><span style="display:inline-block">つなぐ</span></h1>
 <p style="font-weight:700;color:var(--ink)"><span style="display:inline-block">入社後の活躍や定着とも関係する</span><span style="display:inline-block">『仕事との相性』を、</span><br><span style="display:inline-block">職業心理学と行動データから</span><span style="display:inline-block">AIで照らし合わせる</span></p>
-<p style="font-size:14px">必要なのは、会社名と募集ページのURLだけ。学生向けの原稿は、HELMIOがつくります。</p>
+<p style="font-size:14px">必要なのは、会社名と募集ページのURL、職種だけ。学生向けの原稿は、AIがその場でつくります。</p>
 <a class="btn" href="#apply" style="margin:0 6px 8px 0">無料で掲載を申し込む</a><a class="btn ghost" style="margin:0 0 8px" href="#apply" data-k="doc">資料を請求する</a>
 </div>
 <div class="viz" aria-label="学生の興味から、まだ選んでいない業界の仕事とも出会うイメージ図">
@@ -300,6 +300,12 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 <table class="co"><tr><th>会社名</th><td>株式会社HELMIO</td></tr><tr><th>所在地</th><td>〒107-0062 東京都港区南青山3丁目1番36号 青山丸竹ビル6F</td></tr><tr><th>代表取締役</th><td>新島 麻生</td></tr><tr><th>設立</th><td>2026年11月</td></tr><tr><th>取引銀行</th><td>みずほ銀行</td></tr><tr><th>事業内容</th><td>新卒採用のマーケティング支援、学生と企業のマッチングサービスの運営</td></tr><tr><th>お問い合わせ</th><td><a href="mailto:info@hel-mio.com">info@hel-mio.com</a></td></tr></table>
 </div></section>
 </main>
+<section id="login" style="padding:48px 0;border-top:2px solid var(--ink)"><div class="w" style="max-width:560px">
+<h2 style="font-size:22px;margin:0 0 8px">企業マイページ</h2>
+<p style="font-size:14px;margin:0 0 14px">お申し込みのときのメールアドレスを入れてください。原稿の確認・修正、学生へのお誘いができるページの入口を、メールでお送りします。パスワードはありません。</p>
+<form id="lf" style="display:flex;gap:8px;flex-wrap:wrap"><input id="l_em" type="email" maxlength="200" autocomplete="email" placeholder="you@example.co.jp" required style="flex:1 1 240px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;font:inherit"><button class="btn" id="l_go" type="submit">入口のリンクを受け取る</button></form>
+<p id="l_msg" style="font-size:13px;margin:10px 0 0" hidden></p>
+</div></section>
 <footer><div class="w"><span>運営：株式会社HELMIO</span><nav><a href="/students/">学生の方へ</a><a href="/karte/privacy.html">プライバシーポリシー</a><a href="mailto:info@hel-mio.com">お問い合わせ</a></nav></div></footer>
 <script>
 const API='https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api';
@@ -316,8 +322,9 @@ $('f').onsubmit=async e=>{e.preventDefault();const er=$('err');er.hidden=true;
  if(msg){er.textContent=msg;er.hidden=false;return}
  const go=$('go');go.disabled=true;go.textContent='送信中…';
  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
-  if(r.status===429)throw 429;if(!r.ok)throw r.status;
-  $('fbox').innerHTML='<div class="done">'+(b.kinds.length===1&&b.kinds[0]==='doc'?'':'お申し込みありがとうございます。<br>')+(b.kinds.length===1&&b.kinds[0]==='doc'?'資料のご請求ありがとうございます。<br>内容を確認し、3営業日以内に '+b.email.replace(/[<>&"]/g,'')+' あてにサービス資料をお送りします。':b.kinds.includes('intern')?'HELMIOが原稿をつくり、御社専用の確認リンクを '+b.email.replace(/[<>&"]/g,'')+' あてにお送りします。ご承認いただくまで、学生に公開されることはありません。':'内容を確認し、3営業日以内にHELMIOから '+b.email.replace(/[<>&"]/g,'')+' あてにご連絡します。')+'</div>'}
+  if(r.status===429)throw 429;if(!r.ok)throw r.status;let TK='';try{TK=(await r.json()).t||''}catch(e){}
+  $('fbox').innerHTML='<div class="done">'+(b.kinds.length===1&&b.kinds[0]==='doc'?'':'お申し込みありがとうございます。<br>')+(b.kinds.length===1&&b.kinds[0]==='doc'?'資料のご請求ありがとうございます。<br>内容を確認し、3営業日以内に '+b.email.replace(/[<>&"]/g,'')+' あてにサービス資料をお送りします。':b.kinds.includes('intern')?(TK?'続けて、企業マイページでAIが原稿をつくります。<br><a class="btn" style="margin-top:14px;display:inline-block" href="/karte/company.html?t='+encodeURIComponent(TK)+'&auto=1">企業マイページで原稿をつくる</a><br><small style="display:block;margin-top:10px">同じリンクを '+b.email.replace(/[<>&"]/g,'')+' あてにもお送りしました。ご承認いただくまで、学生に公開されることはありません。</small>':'HELMIOが原稿をつくり、御社専用の確認リンクを '+b.email.replace(/[<>&"]/g,'')+' あてにお送りします。ご承認いただくまで、学生に公開されることはありません。'):'内容を確認し、3営業日以内にHELMIOから '+b.email.replace(/[<>&"]/g,'')+' あてにご連絡します。')+'</div>'}
  catch(x){go.disabled=false;go.textContent='送信する';er.textContent=x===429?'送信が集中しています。時間をおいてお試しいただくか、メールでご連絡ください。':'送信できませんでした。時間をおいてお試しいただくか、メールでご連絡ください。';er.hidden=false}};
+$('lf').onsubmit=async e=>{e.preventDefault();const em=$('l_em').value.trim(),M=$('l_msg'),g=$('l_go');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){M.textContent='メールアドレスをご確認ください';M.hidden=false;return}g.disabled=true;try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'companyLinks',email:em})});if(!r.ok)throw 0;M.textContent='お申し込みのあるメールアドレスでしたら、入口のリンクをお送りしました。数分たっても届かない場合は、迷惑メールフォルダをご確認いただくか、info@hel-mio.com までご連絡ください。'}catch(x){M.textContent='送信できませんでした。時間をおいてお試しください。';g.disabled=false}M.hidden=false};
 </script>
 </body></html>

@@ -158,5 +158,8 @@ ${s.sent?'<p class="note" style="margin-top:10px"><b>お誘い済み</b></p>':OF
  if(['review','approved','open','closed'].includes(STAGE)){drawStatus();return}
  let loc=null;try{loc=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
  if(loc&&loc.D){D=loc.D;SRC=loc.SRC||'';HP=loc.HP||'';MSG='前回の入力途中の内容を戻しました。'}else if(STAGE==='submitted')MSG='いまの原稿です。直して送り直せます。';
- draw()}catch(e){m.innerHTML='<h1>リンクが見つかりません</h1><p>リンクが正しいか、HELMIOにご確認ください。</p>'}})();
+ draw();
+ /* 申込の直後（企業ページから開いたとき）は、URLと職種がもう届いているので、そのままAIが原稿を書き始める */
+ if(new URLSearchParams(location.search).get('auto')==='1'){try{history.replaceState(null,'',location.pathname+'?t='+encodeURIComponent(t))}catch(e){}const s=D.spec;if(STAGE==='new'&&!(s.what||s.case||s.skill)&&(s.url||SRC.trim().length>=30)&&left>0){HP=HP||s.url||'';const jm=/^職種：(.+)$/m.exec(SRC);if(jm&&!s.job)s.job=jm[1].trim();if(/^職種：.+\n?/.test(SRC)&&SRC.replace(/^職種：.+\n?/,'').trim().length<30)SRC='';draw();if(s.job)runAi()}}
+}catch(e){m.innerHTML='<h1>リンクが見つかりません</h1><p>リンクが正しいか、HELMIOにご確認ください。</p>'}})();
 </script></body></html>
