@@ -279,6 +279,7 @@ table.co{border-collapse:collapse;max-width:720px;width:100%}table.co th,table.c
 </div>
 <div id="intern_box">
 <label for="a_url">募集ページのURL</label><input id="a_url" type="url" maxlength="500" placeholder="https://">
+<label for="a_job">職種</label><input id="a_job" maxlength="40" placeholder="例：営業、商品企画、エンジニア">
 <p class="or">URLがない場合は、下に募集の文章を貼ってください。</p>
 <label for="a_tx">募集の文章 <span>（任意・社外に出してよい内容だけ）</span></label><textarea id="a_tx" rows="5" maxlength="8000"></textarea>
 </div>
@@ -310,8 +311,8 @@ const ks=()=>[...document.querySelectorAll('input[name=k]:checked')].map(x=>x.va
 document.querySelectorAll('input[name=k]').forEach(x=>x.onchange=()=>{const k=ks();$('intern_box').hidden=!k.includes('intern');$('other_box').hidden=!k.some(v=>v!=='intern'&&v!=='doc');$('ai_note').hidden=!k.includes('intern')});
 document.querySelectorAll('a[data-k]').forEach(a=>a.onclick=()=>{document.querySelectorAll('input[name=k]').forEach(x=>{x.checked=x.value===a.dataset.k;x.onchange()})});
 $('f').onsubmit=async e=>{e.preventDefault();const er=$('err');er.hidden=true;
- const b={action:'companyApply',company:$('a_co').value.trim(),name:$('a_nm').value.trim(),email:$('a_em').value.trim(),url:$('a_url').value.trim(),text:$('a_tx').value.trim(),kinds:ks(),want:$('a_want').value.trim(),note:$('a_note').value.trim(),website:$('a_web').value};
- const msg=!b.company?'会社・団体名を入れてください':!b.name?'ご担当者名を入れてください':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)?'メールアドレスをご確認ください':!b.kinds.length?'ご相談内容を1つ以上選んでください':b.kinds.includes('intern')&&b.url&&!/^https?:\/\/\S+$/.test(b.url)?'URLは https:// から入れてください':b.kinds.includes('intern')&&!b.url&&b.text.length<30?'募集ページのURLか、募集の文章（30字以上）を入れてください':'';
+ const b={action:'companyApply',company:$('a_co').value.trim(),name:$('a_nm').value.trim(),email:$('a_em').value.trim(),url:$('a_url').value.trim(),job:$('a_job').value.trim(),text:($('a_job').value.trim()?'職種：'+$('a_job').value.trim()+'\n':'')+$('a_tx').value.trim(),kinds:ks(),want:$('a_want').value.trim(),note:$('a_note').value.trim(),website:$('a_web').value};
+ const msg=b.kinds.includes('intern')&&!b.job?'職種を入れてください（例：営業）':!b.company?'会社・団体名を入れてください':!b.name?'ご担当者名を入れてください':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)?'メールアドレスをご確認ください':!b.kinds.length?'ご相談内容を1つ以上選んでください':b.kinds.includes('intern')&&b.url&&!/^https?:\/\/\S+$/.test(b.url)?'URLは https:// から入れてください':b.kinds.includes('intern')&&!b.url&&b.text.length<30?'募集ページのURLか、募集の文章（30字以上）を入れてください':'';
  if(msg){er.textContent=msg;er.hidden=false;return}
  const go=$('go');go.disabled=true;go.textContent='送信中…';
  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
