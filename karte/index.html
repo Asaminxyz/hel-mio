@@ -814,7 +814,11 @@ const tokenOld=()=>{try{const d=liff.getDecodedIDToken();return !d||d.exp*1000<D
 async function api(action,extra){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-line-id-token':IDT},body:JSON.stringify({action,...(extra||{})})});if(r.status===401){relogin();throw new Error('auth')}if(!r.ok)throw new Error('api '+r.status);return r.json()}
 /* 回答の履歴（上書きで消さない）。最初の回答（募集を見る前）は first に一度だけ残す＝あとから取り直せないため */
 const HK=['ans','exp','field','skills','wish','wishWhy','addR','noR','ind','loc','goal','per','grad','major','fac'];
-function histTrack(){try{if(screen==='result'&&!s.first){s.first={t:new Date().toISOString(),seen:Object.keys(s.react||{}).length};HK.forEach(k=>{if(s[k]!=null)s.first[k]=JSON.parse(JSON.stringify(s[k]))})}
+/* 興味の移り変わりは裏で残すだけ（学生には見せない、あさ 12/22）。k＝反応した時の仕事の分野（掲載が終わっても分かるように）、
+   s.rlog＝反応が変わるたびに [時刻, 募集ID, 反応]。取り消し・興味ありを外した時は反応が '' */
+function reactTrack(){const R=s.react||{},m=s._rl=s._rl||{},L=s.rlog=s.rlog||[];Object.keys(R).forEach(id=>{const o=R[id];if(!o||!o.l)return;if(!o.k){const p=POSTS.find(x=>x.id===+id),r=p&&(p.spec||{}).roles;if(r&&r.length)o.k=r.slice()}if(m[id]!==o.l){L.push([new Date().toISOString(),+id,o.l]);m[id]=o.l}});
+ Object.keys(m).forEach(id=>{if(!R[id]){L.push([new Date().toISOString(),+id,'']);delete m[id]}});if(L.length>500)s.rlog=L.slice(-500)}
+function histTrack(){try{reactTrack()}catch(e){}try{if(screen==='result'&&!s.first){s.first={t:new Date().toISOString(),seen:Object.keys(s.react||{}).length};HK.forEach(k=>{if(s[k]!=null)s.first[k]=JSON.parse(JSON.stringify(s[k]))})}
  const snap=s._snap||{};let ch=0;s.hist=s.hist||[];HK.forEach(k=>{const v=JSON.stringify(s[k]==null?null:s[k]);if(snap[k]!==undefined&&snap[k]!==v){s.hist.push({t:new Date().toISOString(),k,from:JSON.parse(snap[k]),to:JSON.parse(v),via:(s.tab||'')+'/'+screen});ch=1}snap[k]=v});s._snap=snap;if(s.hist.length>400)s.hist=s.hist.slice(-400)}catch(e){}}
 function snapshot(){histTrack();const c=JSON.parse(JSON.stringify(s));delete c.logs;delete c.plans;delete c.pub;delete c.drafting;delete c.editing;delete c.joinMsg;delete c.isAdmin;delete c.vr;return {s:c,screen,f:flow===UPG?'U':'Q'}}
 function queueSave(){if(!ready)return;RK_DIRTY=true;clearTimeout(saveT);saveT=setTimeout(()=>{api('save',{data:snapshot(),pub:s.pub||{}}).then(()=>loadRank()).catch(e=>console.warn(e))},800)}
