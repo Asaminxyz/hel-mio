@@ -164,12 +164,11 @@ ul.plain li{margin-bottom:6px}
 @keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.1) rotate(var(--r));opacity:0}}
 @keyframes tx{0%{opacity:0;transform:translateY(6px)}25%,70%{opacity:1;transform:none}100%{opacity:0}}
 .swb.big{position:sticky;bottom:var(--tbh,58px);z-index:20;margin:0 -16px;padding:18px 16px 8px;background:linear-gradient(rgba(255,255,255,0),#fff 40%)}
-.swdir{display:flex;gap:8px;margin:0 0 10px}.swdir span{flex:1;border:2px solid #111;border-radius:14px;padding:7px 10px;font-size:11.5px;font-weight:700;line-height:1.35;background:#fff}.swdir span b{display:block;font-size:15px;font-weight:900}.swdir .r{background:var(--lime);text-align:right}
 .coach{position:fixed;inset:0;z-index:70;display:flex;cursor:pointer;max-width:520px;margin:0 auto}.coach .tt{position:absolute;left:50%;top:12%;transform:translateX(-50%);white-space:nowrap;background:#111;color:#fff;border:2px solid #fff;border-radius:99px;padding:8px 16px;font-weight:900;font-size:14px;z-index:1}
 .coach>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:900;text-align:center}
 .coach .cl{background:rgba(17,17,17,.88);color:#fff}.coach .cr{background:rgba(199,248,61,.95);color:#111}
 .coach .ic{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;border:2.5px solid currentColor}
-.coach .lb{font-size:19px}.coach .ar{font-size:13px;font-weight:700}
+.coach .lb{font-size:19px}.coach .ar{font-size:26px;font-weight:900;line-height:1}
 .coach .fg{position:absolute;left:50%;top:62%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;border:3px solid #111;box-shadow:0 0 0 7px rgba(255,255,255,.45);animation:fg 1.8s ease-in-out infinite}
 @keyframes fg{0%,100%{transform:translateX(0)}25%{transform:translateX(-70px)}75%{transform:translateX(70px)}}
 .coach .ok{position:absolute;left:50%;bottom:calc(14% + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#111;border:2px solid #111;border-radius:99px;padding:9px 22px;font:inherit;font-weight:900;font-size:14px;box-shadow:0 3px 0 #111;white-space:nowrap}
@@ -427,7 +426,7 @@ function rkN(id){const r=RANK&&RANK[id];return r?r.n:null}
 function rkKey(){return JSON.stringify([s.wish,s.wishWhy,s.skills,s.field,s.ftxt,s.ans,s.addR])}
 /* 呼ぶのは結果画面だけ（質問の途中では呼ばない）。サーバー側でも1人1日5回まで */
 function loadRank(){if(RK_BUSY||!POSTS.length||screen!=='result'||s.editing)return;const k=rkKey(),n=Object.keys(s.react||{}).length;if(RK_AT>=0&&k===RK_KEY&&n-RK_AT<8)return;const ch=RK_AT>=0&&k!==RK_KEY;RK_BUSY=true;RK_KEY=k;RK_AT=n;
- api('aiRank').then(r=>{if(r&&r.rank){RANK=r.rank;if(ch)PIN=null}}).catch(()=>{}).finally(()=>{RK_BUSY=false;const w=RK_WAIT;RK_WAIT=false;if(w||ch)rkShow()})}
+ api('aiRank').then(r=>{if(r&&r.rank){RANK=r.rank;/* 興味・分野だけが根拠のものは最上位にしない（やることの具体的な一致を優先） */Object.values(RANK).forEach(x=>{if(x.n===3&&(x.b==='like'||x.b==='field'))x.n=2});if(ch)PIN=null}}).catch(()=>{}).finally(()=>{RK_BUSY=false;const w=RK_WAIT;RK_WAIT=false;if(w||ch)rkShow()})}
 function rkStart(){RK_WAIT=true;setTimeout(()=>{if(RK_WAIT){RK_WAIT=false;if(RK_AT<0)RK_AT=0;rkShow()}},8000);if(!RK_DIRTY)return loadRank();clearTimeout(saveT);api('save',{data:snapshot(),pub:s.pub||{}}).catch(()=>{}).finally(loadRank)}
 function rkShow(){if(screen==='result'&&!s.editing&&(s.tab||'find')==='find'&&(s.sub||'swipe')==='swipe'&&!s.swNo&&!s.swAsk)render()}
 let EXSET=new Set();
@@ -465,7 +464,7 @@ function swAir(){const c=document.getElementById('swc');if(c)loadAir(+c.dataset.
 const DEMO_R=(()=>{try{return JSON.parse(localStorage.getItem('hm_demor')||'{}')}catch(e){return {}}})();function demoSave(){try{localStorage.setItem('hm_demor',JSON.stringify(DEMO_R))}catch(e){}}
 function demoList(f){if(POSTS.length)return '';const K=Object.keys(DEMO_R).filter(k=>f(DEMO_R[k])&&SAMPLE[k]);if(!K.length)return '';return `<p class="note" style="margin-top:0">掲載イメージ（架空の会社）で選んだものです。</p>`+K.map(k=>`<div class="swc" style="margin-bottom:14px;cursor:auto">${DEMO_R[k]==='maybe'?'<b style="display:inline-block;border:1.5px solid #111;border-radius:99px;padding:0 8px;font-size:11px;margin-bottom:6px">気になる</b>':''}${cBody(SAMPLE[k],sWhy(SAMPLE[k]),'',true)}</div>`).join('')}
 let DEMO_I=0,NEW_IDS=[];const SEENP=(()=>{try{return JSON.parse(localStorage.getItem('hm_seenp')||'[]')}catch(e){return []}})();function markSeenP(id){if(!SEENP.includes(id)){SEENP.push(id);try{localStorage.setItem('hm_seenp',JSON.stringify(SEENP.slice(-500)))}catch(e){}}}function demoSwipe(){if(swBreak())return swBreakView();const p=SAMPLE[DEMO_I%SAMPLE.length];setTimeout(()=>{try{swCardHint()}catch(e){}},0);return swHead(SAMPLE.length-DEMO_I%SAMPLE.length,true)+`<div class="swp deckw"><div class="dk dk2"></div><div class="dk dk1"></div>${coachHtml()}<div class="swc" id="swc" data-sw="demo"><span class="dcount">${DEMO_I%SAMPLE.length+1}<small>/${SAMPLE.length}</small></span><span class="swst l">興味あり</span><span class="swst n">今回はなし</span>${cBody(p,sWhy(p),'',true)}</div></div><div class="swb big"><button data-swl="no" aria-label="今回はなし">✕<small>今回はなし</small></button><button class="mb" data-swl="maybe" aria-label="気になる">？<small>気になる</small></button><button class="lk" data-swl="like" aria-label="興味あり">♥<small>興味あり</small></button></div>${swUndoBtn()}`}
-function swHead(left,demo){return `<p class="note" style="margin:0 0 8px;font-size:11.5px">${!demo&&RANK?'AIが、あなたの回答と募集の中身を照らし合わせて選んでいます':'あなたの回答をもとに並べています'}</p>${swDirOn()?'<div class="swdir"><span>← 左にスワイプ<b>✕ 今回はなし</b></span><span class="r">右にスワイプ →<b>興味あり ♥</b></span></div>':''}`}
+function swHead(left,demo){return `<p class="note" style="margin:0 0 8px;font-size:11.5px">${!demo&&RANK?'AIが、あなたの回答と募集の中身を照らし合わせて選んでいます':'あなたの回答をもとに並べています'}</p>`}
 /* 8枚で一区切り（Pronk & Denissen 2020：見る枚数が増えるほど受け入れが下がる）。上限は付けない */
 let SW_T={like:0,maybe:0,no:0,n:0},SW_GO=0,SW_LAST=null;
 function swBreak(){return SW_T.n>0&&SW_T.n%8===0&&SW_GO!==SW_T.n}
@@ -488,8 +487,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-swl],[data
  if(b.dataset.swdone){if(!((s.react[id]||{}).r||[]).length)return;s.swNo=null;queueSave();render()}});
 
 /* はじめての人に左右の意味を見せる（マッチングアプリの最初の説明と同じ形）。一度閉じたら出さない */
-function swDirOn(){try{return +(localStorage.getItem('hm_swn')||0)<2}catch(e){return false}}
-function coachHtml(){try{if(localStorage.getItem('hm_coach'))return ''}catch(e){return ''}return `<div class="coach" id="coach" role="button" aria-label="説明を閉じる"><div class="cl"><span class="ic">✕</span><span class="lb">今回はなし</span><span class="ar">← 左にスワイプ</span></div><div class="cr"><span class="ic">♥</span><span class="lb">興味あり</span><span class="ar">右にスワイプ →</span></div><span class="tt">カードを左右にめくって選びます</span><span class="fg"></span><button class="ok" type="button">わかった、めくってみる</button></div>`}
+function coachHtml(){try{if(localStorage.getItem('hm_coach'))return ''}catch(e){return ''}return `<div class="coach" id="coach" role="button" aria-label="説明を閉じる"><div class="cl"><span class="ic">✕</span><span class="lb">今回はなし</span><span class="ar">←</span></div><div class="cr"><span class="ic">♥</span><span class="lb">興味あり</span><span class="ar">→</span></div><span class="fg"></span><button class="ok" type="button">わかった、めくってみる</button></div>`}
 function coachOff(){try{localStorage.setItem('hm_coach','1')}catch(e){}const c=document.getElementById('coach');if(c){c.style.transition='opacity .25s';c.style.opacity=0;setTimeout(()=>{c.remove();try{swCardHint()}catch(e){}},260)}}
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#coach')){e.preventDefault();e.stopPropagation();coachOff()}},true);
 function swCardHint(){if(document.getElementById('coach'))return;const n=+(localStorage.getItem('hm_swc')||0);if(n>=2)return;const c=document.getElementById('swc');if(!c||c.dataset.h)return;c.dataset.h=1;localStorage.setItem('hm_swc',n+1);const L=c.querySelector('.swst.l'),N=c.querySelector('.swst.n');const st=(x,r,ol,on)=>{c.style.transform=`translateX(${x}px) rotate(${r}deg)`;L.style.opacity=ol;N.style.opacity=on};c.style.transition='transform .45s cubic-bezier(.3,.7,.4,1)';setTimeout(()=>st(60,4,.8,0),500);setTimeout(()=>st(-60,-4,0,.8),1100);setTimeout(()=>{st(0,0,0,0);setTimeout(()=>{c.style.transition=''},460)},1700)}
