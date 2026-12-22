@@ -402,7 +402,7 @@ function ansSend(id,l,q,v){const R=(s.react||{})[id];if(R){R.a=R.a||{};R.a[q]=v}
 const SEEN_LOG={},LAST_CTX={};let SEEN_N=0;
 function hsh(x){let h=5381;const str=String(x);for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function ctxFor(p,extra){const sp=p.spec||{};let m=0,sc=0,why=[];try{m=swScore(p);sc=Math.round((m*2+swAff(p))*100)/100;why=swLinks(p)}catch(e){}
- return Object.assign({v:hsh((p.title||'')+'|'+JSON.stringify(sp)),up:p.updated_at||null,m,sc,why:why.slice(0,5),off:sc<=0,exp:s.exp||null,at:new Date().toISOString()},extra||{})}
+ return Object.assign({v:hsh((p.title||'')+'|'+JSON.stringify(sp)),up:p.updated_at||null,rk:RANK?(RANK[p.id]||'new'):'rule',m,sc,why:why.slice(0,5),off:sc<=0,exp:s.exp||null,at:new Date().toISOString()},extra||{})}
 function logSeen(p,extra){if(!p||SEEN_LOG[p.id])return;SEEN_LOG[p.id]=1;SEEN_N++;const c=ctxFor(p,Object.assign({pos:SEEN_N},extra||{}));LAST_CTX[p.id]=c;try{api('seen',{postingId:p.id,ctx:c}).catch(()=>{})}catch(e){}}
 const SHOWN_AT={},MORE_OPEN={};document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.swd')||!d.open)return;const c=d.closest('[data-sw]');const id=c&&+c.dataset.sw;if(id&&!MORE_OPEN[id]){MORE_OPEN[id]=1;trk(id,'more')}},true);function ctxOf(id,mode){if(LAST_CTX[id])return Object.assign({},LAST_CTX[id],{at:new Date().toISOString(),dt:SHOWN_AT[id]?Date.now()-SHOWN_AT[id]:null,more:!!MORE_OPEN[id]});const p=ALLP().find(x=>x.id===id);return p?ctxFor(p,{mode:mode||'list'}):{}}
 function swAff(p){/* 興味あり・気になるにした募集と、やること・伸ばしたい力・職種がどれだけ似ているか。「内容がピンとこない」だけ、やることを少し下げる（業界のイメージでは下げない＝先入観を強めないため） */
@@ -410,19 +410,32 @@ function swAff(p){/* 興味あり・気になるにした募集と、やるこ�
  if(r.l==='like'||r.l==='maybe'){const w=r.l==='like'?1:.5;a+=w*(sh(sp.roles,qs.roles)+sh(sp.learn,qs.learn)+(sp.job&&sp.job===qs.job?1:0))}
  else if(r.l==='no'&&(r.r||[]).includes('内容がピンとこない'))a-=.5*sh(sp.roles,qs.roles)});return a}
 function swQueue(){s.react=s.react||{};const dl=(a,b)=>(a.spec.deadline||'9')<(b.spec.deadline||'9')?-1:1;
- const P=POSTS.filter(eligible).filter(p=>!s.react[p.id]).map(p=>({p,v:swScore(p)*2+swAff(p)}));
+ /* 選ぶのはAI（RANK：サーバーの aiRank が募集ごとに 0〜3 を付ける）。同じ近さの中と、AIの結果がまだない募集は、計算式の点数で並べる */
+ const P=POSTS.filter(eligible).filter(p=>!s.react[p.id]).map(p=>{const v=swScore(p)*2+swAff(p),n=rkN(p.id);return{p,n,v:n==null?(RANK?(v>0?(v>=6?200:100)+v:v):v):(n>0?n*100+v:Math.min(0,v-50))}});
  /* 4枚に1枚は「まだ選んでいない業界 × 夢中になれる動き」（共通点を残して新しい分野を見せる：Belot, Kircher & Muller 2019）。回答と重ならない募集は最後に */
- let dp=[];try{dp=myDeeps()}catch(e){}const fs=s.field||[];const isEx=x=>(x.p.spec.roles||[]).some(r=>dp.includes(r))&&!(x.p.spec.fields||[]).some(f=>fs.includes(f));
+ let dp=[];try{dp=myDeeps()}catch(e){}const fs=s.field||[];const isEx=x=>x.n!==3&&(x.p.spec.roles||[]).some(r=>dp.includes(r))&&!(x.p.spec.fields||[]).some(f=>fs.includes(f));
  const srt=(a,b)=>b.v-a.v||dl(a.p,b.p);const ex=P.filter(x=>x.v>0&&isEx(x)).sort(srt).map(x=>x.p),hit=P.filter(x=>x.v>0&&!isEx(x)).sort(srt).map(x=>x.p),rest=P.filter(x=>x.v<=0).map(x=>x.p).sort(dl),out=[];
  /* 探索枠の位置は4枚ごとにランダム（位置の影響と分けるため）。すでに反応した枚数から数えるので、めくるたびに先頭が通常枠に戻らない */
  if(!s.seed){s.seed=Math.floor(Math.random()*1e9);queueSave()}const base=Object.keys(s.react).length;EXSET=new Set(ex.map(p=>p.id));
- while(hit.length||ex.length){const idx=base+out.length,ep=parseInt(hsh(s.seed+':'+Math.floor(idx/4)),36)%4;if(ex.length&&(idx%4===ep||!hit.length))out.push(ex.shift());else out.push(hit.shift())}return out.concat(rest)}
+ while(hit.length||ex.length){const idx=base+out.length,ep=parseInt(hsh(s.seed+':'+Math.floor(idx/4)),36)%4;if(ex.length&&(idx%4===ep||!hit.length))out.push(ex.shift());else out.push(hit.shift())}const all=out.concat(rest);
+ /* いま見ているカードは、AIの結果が後から届いても入れ替えない */
+ const pi=all.findIndex(p=>p.id===PIN);if(pi>0)all.unshift(all.splice(pi,1)[0]);return all}
+/* AIの選定結果。届くまでは最大8秒待ち、届かなければ計算式の並びで見せる */
+let RANK=null,RK_WAIT=false,RK_BUSY=false,RK_DIRTY=false,RK_AT=-1,RK_KEY='',PIN=null;
+const RK_BY={wish:'やってみたい仕事に書いたことから、AIが選びました',skill:'伸ばしたいと答えた力から、AIが選びました',field:'関心のある分野から、AIが選びました',like:'興味があると答えたことから、AIが選びました',react:'興味ありにした募集とやることが近いため、AIが選びました'};
+function rkN(id){const r=RANK&&RANK[id];return r?r.n:null}
+function rkKey(){return JSON.stringify([s.wish,s.wishWhy,s.skills,s.field,s.ftxt,s.ans,s.addR])}
+/* 呼ぶのは結果画面だけ（質問の途中では呼ばない）。サーバー側でも1人1日5回まで */
+function loadRank(){if(RK_BUSY||!POSTS.length||screen!=='result'||s.editing)return;const k=rkKey(),n=Object.keys(s.react||{}).length;if(RK_AT>=0&&k===RK_KEY&&n-RK_AT<8)return;const ch=RK_AT>=0&&k!==RK_KEY;RK_BUSY=true;RK_KEY=k;RK_AT=n;
+ api('aiRank').then(r=>{if(r&&r.rank){RANK=r.rank;if(ch)PIN=null}}).catch(()=>{}).finally(()=>{RK_BUSY=false;const w=RK_WAIT;RK_WAIT=false;if(w||ch)rkShow()})}
+function rkStart(){RK_WAIT=true;setTimeout(()=>{if(RK_WAIT){RK_WAIT=false;if(RK_AT<0)RK_AT=0;rkShow()}},8000);if(!RK_DIRTY)return loadRank();clearTimeout(saveT);api('save',{data:snapshot(),pub:s.pub||{}}).catch(()=>{}).finally(loadRank)}
+function rkShow(){if(screen==='result'&&!s.editing&&(s.tab||'find')==='find'&&(s.sub||'swipe')==='swipe'&&!s.swNo&&!s.swAsk)render()}
 let EXSET=new Set();
 function swLinks(p){const sp=p.spec||{},L=[];try{(sp.learn||[]).filter(x=>(s.skills||[]).includes(x)).forEach(x=>L.push(`伸ばしたいと答えた力「${esc(x)}」を、この募集で使います`));
  let deeps=myDeeps();
  deeps.filter(d=>(sp.roles||[]).includes(d)).forEach(d=>L.push((s.addR||[]).includes(d)&&!baseDeeps().includes(d)?`興味ありから足した「${V[d]}」ことを、この仕事で使います`:`夢中になれると答えた「${V[d]}」ことを、この仕事で使います`));
  swEnv(p).forEach(x=>L.push(`力を出しやすいと答えた「${esc(x.replace(/の?方が(集中できる|力が出る)$/,''))}」環境です`));
- const myInd=(s.ind||[]);if(sp.ind&&myInd.length&&!myInd.includes(sp.ind))L.push('まだ選んでいない業界の仕事です');if(sp.beginner)L.push('未経験でも参加できます')}catch(e){}return L.slice(0,5)}
+ if(!L.length&&rkN(p.id)>=1&&RK_BY[RANK[p.id].b])L.push(RK_BY[RANK[p.id].b]);const myInd=(s.ind||[]);if(sp.ind&&myInd.length&&!myInd.includes(sp.ind))L.push('まだ選んでいない業界の仕事です');if(sp.beginner)L.push('未経験でも参加できます')}catch(e){}return L.slice(0,5)}
 function swEnv(p){const e=(p.spec||{}).env||[],o=[];try{POLES.forEach(([a,b],k)=>{const v=(s.poles||[])[k];if(!v||v===3)return;if(v<3&&e[k]==='a')o.push(a);if(v>3&&e[k]==='b')o.push(b)})}catch(x){}return o}
 function baseDeeps(){let d=[];try{const sc=scores();const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);d=[...new Set([...typesWith('L'),...ord.filter(hiT).slice(0,3)])].slice(0,2)}catch(e){}return d}
 function myDeeps(){return [...new Set([...baseDeeps(),...(s.addR||[])])]}
@@ -440,7 +453,9 @@ function swAskView(p,l){const q=l==='like'?'pull':'need',O=l==='like'?PULL:NEED,
  return `<div class="swp"><div class="swc"><div class="co">${esc(p.company)}</div><h3>${esc(p.title)}</h3><div class="swr" style="border-top:0;padding-top:0"><p>${l==='like'?'いちばん惹かれたのは？':'もう少し知りたいことは？'}（1つ・答えなくてもOK）</p>${[...shuf(O,p.id+(l==='like'?7:3)),'その他',l==='like'?'なんとなく':'特にない'].map(x=>`<button data-swa="${x}" data-swq="${q}" aria-pressed="${cur===x}">${x}</button>`).join('')}<div class="swb" style="margin-bottom:0"><button data-swskip="1">${cur?'次へ':'答えずに次へ'}</button></div></div></div></div>`}
 function swipeView0(){const Q=swQueue();const asking=s.swNo&&POSTS.find(x=>x.id===s.swNo);const ask2=s.swAsk&&POSTS.find(x=>x.id===s.swAsk.id);if(ask2&&!asking)return swAskView(ask2,s.swAsk.l);
  if(!POSTS.length)return demoSwipe();if(!asking&&!ask2&&swBreak())return swBreakView();
- const p=asking||Q[0];setTimeout(()=>{try{swAir();if(p&&!asking){logSeen(p,{mode:'swipe',left:Q.length,slot:EXSET.has(p.id)?'ex':'hit'});SHOWN_AT[p.id]=Date.now();markSeenP(p.id);swCardHint()}}catch(e){}},0);if(!p)return `<div class="lock"><span><b>いまの募集はすべて見ました</b><small>新しい募集が届いたら、ここに出ます。「興味あり」は上のタブから見られます</small></span></div>`;
+ if(ready&&RK_AT<0&&!RK_WAIT&&!asking&&!ask2)rkStart();
+ if(RK_WAIT&&!asking)return `<div class="lock"><span><b>AIが、あなたに合う募集を選んでいます…</b><small>あなたの回答と、募集の中身を照らし合わせています</small></span></div>`;
+ const p=asking||Q[0];if(p&&!asking)PIN=p.id;setTimeout(()=>{try{swAir();if(p&&!asking){logSeen(p,{mode:'swipe',left:Q.length,slot:EXSET.has(p.id)?'ex':'hit'});SHOWN_AT[p.id]=Date.now();markSeenP(p.id);swCardHint()}}catch(e){}},0);if(!p)return `<div class="lock"><span><b>いまの募集はすべて見ました</b><small>新しい募集が届いたら、ここに出ます。「興味あり」は上のタブから見られます</small></span></div>`;
  const sp=p.spec||{};const mt=[sp.kind,sp.period,sp.online==='オンライン'?'オンライン':sp.loc].filter(Boolean).map(esc).join('・');
  return swHead(Q.length)+`<div class="swp deckw"><div class="dk dk2"></div><div class="dk dk1"></div>${coachHtml()}<div class="swc" id="swc" data-sw="${p.id}">${(()=>{const T=Q.length+POSTS.filter(x=>(s.react||{})[x.id]&&Q.indexOf(x)<0).length;return T?`<span class="dcount">${T-Q.length+1}<small>/${T}</small></span>`:''})()}<span class="swst l">興味あり</span><span class="swst n">今回はなし</span>${NEW_IDS.includes(p.id)?'<b style="display:inline-block;background:#C7F83D;border:1.5px solid #111;border-radius:99px;padding:0 8px;font-size:11px;margin-bottom:6px">新着</b>':''}${cBody(p,swLinks(p),`<div class="ai2" data-air="${p.id}" hidden></div>`)}
  ${asking?`<div class="swr"><p>理由を選んでください（1つ以上・いくつでも）</p>${NO_R.map(r=>`<button data-swr="${r}" aria-pressed="${((s.react[p.id]||{}).r||[]).includes(r)}">${r}</button>`).join('')}${((s.react[p.id]||{}).r||[]).includes('内容がピンとこない')?`<p style="margin-top:6px">「ピンとこない」に近いのは？（1つ・任意）</p>${NO_SUB.map(x=>`<button data-swa="${x}" data-swq="miss" aria-pressed="${(((s.react[p.id]||{}).a||{}).miss)===x}">${x}</button>`).join('')}`:''}<div class="swb" style="margin-bottom:0"><button data-swdone="1" ${((s.react[p.id]||{}).r||[]).length?'':'disabled style="opacity:.4"'}>次へ</button></div></div>`:''}</div></div>
@@ -450,7 +465,7 @@ function swAir(){const c=document.getElementById('swc');if(c)loadAir(+c.dataset.
 const DEMO_R=(()=>{try{return JSON.parse(localStorage.getItem('hm_demor')||'{}')}catch(e){return {}}})();function demoSave(){try{localStorage.setItem('hm_demor',JSON.stringify(DEMO_R))}catch(e){}}
 function demoList(f){if(POSTS.length)return '';const K=Object.keys(DEMO_R).filter(k=>f(DEMO_R[k])&&SAMPLE[k]);if(!K.length)return '';return `<p class="note" style="margin-top:0">掲載イメージ（架空の会社）で選んだものです。</p>`+K.map(k=>`<div class="swc" style="margin-bottom:14px;cursor:auto">${DEMO_R[k]==='maybe'?'<b style="display:inline-block;border:1.5px solid #111;border-radius:99px;padding:0 8px;font-size:11px;margin-bottom:6px">気になる</b>':''}${cBody(SAMPLE[k],sWhy(SAMPLE[k]),'',true)}</div>`).join('')}
 let DEMO_I=0,NEW_IDS=[];const SEENP=(()=>{try{return JSON.parse(localStorage.getItem('hm_seenp')||'[]')}catch(e){return []}})();function markSeenP(id){if(!SEENP.includes(id)){SEENP.push(id);try{localStorage.setItem('hm_seenp',JSON.stringify(SEENP.slice(-500)))}catch(e){}}}function demoSwipe(){if(swBreak())return swBreakView();const p=SAMPLE[DEMO_I%SAMPLE.length];setTimeout(()=>{try{swCardHint()}catch(e){}},0);return swHead(SAMPLE.length-DEMO_I%SAMPLE.length,true)+`<div class="swp deckw"><div class="dk dk2"></div><div class="dk dk1"></div>${coachHtml()}<div class="swc" id="swc" data-sw="demo"><span class="dcount">${DEMO_I%SAMPLE.length+1}<small>/${SAMPLE.length}</small></span><span class="swst l">興味あり</span><span class="swst n">今回はなし</span>${cBody(p,sWhy(p),'',true)}</div></div><div class="swb big"><button data-swl="no" aria-label="今回はなし">✕<small>今回はなし</small></button><button class="mb" data-swl="maybe" aria-label="気になる">？<small>気になる</small></button><button class="lk" data-swl="like" aria-label="興味あり">♥<small>興味あり</small></button></div>${swUndoBtn()}`}
-function swHead(left,demo){return `<p class="note" style="margin:0 0 8px;font-size:11.5px">あなたの回答をもとに並べています</p>${swDirOn()?'<div class="swdir"><span>← 左にスワイプ<b>✕ 今回はなし</b></span><span class="r">右にスワイプ →<b>興味あり ♥</b></span></div>':''}`}
+function swHead(left,demo){return `<p class="note" style="margin:0 0 8px;font-size:11.5px">${!demo&&RANK?'AIが、あなたの回答と募集の中身を照らし合わせて選んでいます':'あなたの回答をもとに並べています'}</p>${swDirOn()?'<div class="swdir"><span>← 左にスワイプ<b>✕ 今回はなし</b></span><span class="r">右にスワイプ →<b>興味あり ♥</b></span></div>':''}`}
 /* 8枚で一区切り（Pronk & Denissen 2020：見る枚数が増えるほど受け入れが下がる）。上限は付けない */
 let SW_T={like:0,maybe:0,no:0,n:0},SW_GO=0,SW_LAST=null;
 function swBreak(){return SW_T.n>0&&SW_T.n%8===0&&SW_GO!==SW_T.n}
@@ -465,7 +480,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-swa],[data
  if(b.dataset.swskip){s.swAsk=null;queueSave();render();return}
  const q=b.dataset.swq,v=b.dataset.swa;if(q==='miss'){const c=document.getElementById('swc');if(!c)return;const id=+c.dataset.sw;ansSend(id,'no','miss',v);queueSave();render();return}
  const A=s.swAsk;if(!A)return;ansSend(A.id,A.l,q,v);queueSave();render()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-swcmp],[data-swmore],[data-swundo]');if(!b)return;if(b.dataset.swcmp){SW_GO=SW_T.n;s.sub='saved';render();return}if(b.dataset.swmore){SW_GO=SW_T.n;render();return}if(b.dataset.swundo&&SW_LAST){const L=SW_LAST;SW_LAST=null;SW_T.n=Math.max(0,SW_T.n-1);if(L.demo){DEMO_I=Math.max(0,DEMO_I-1);if(L.prev)DEMO_R[L.k]=L.prev;else delete DEMO_R[L.k];demoSave()}else{if(L.prev)s.react[L.id]=L.prev;else delete s.react[L.id];s.saved=s.saved||[];const i=s.saved.indexOf(L.id);if(L.saved&&i<0)s.saved.push(L.id);if(!L.saved&&i>=0)s.saved.splice(i,1);s.swNo=null;s.swAsk=null;queueSave()}SW_GO=SW_T.n;render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-swcmp],[data-swmore],[data-swundo]');if(!b)return;if(b.dataset.swcmp){SW_GO=SW_T.n;s.sub='saved';render();return}if(b.dataset.swmore){SW_GO=SW_T.n;render();return}if(b.dataset.swundo&&SW_LAST){const L=SW_LAST;SW_LAST=null;SW_T.n=Math.max(0,SW_T.n-1);if(L.demo){DEMO_I=Math.max(0,DEMO_I-1);if(L.prev)DEMO_R[L.k]=L.prev;else delete DEMO_R[L.k];demoSave()}else{if(L.prev)s.react[L.id]=L.prev;else delete s.react[L.id];s.saved=s.saved||[];const i=s.saved.indexOf(L.id);if(L.saved&&i<0)s.saved.push(L.id);if(!L.saved&&i>=0)s.saved.splice(i,1);s.swNo=null;s.swAsk=null;PIN=L.id;queueSave()}SW_GO=SW_T.n;render()}});
 document.addEventListener('click',e=>{const u=e.target.closest('[data-unpass]');if(!u)return;const id=+u.dataset.unpass;s.react=s.react||{};burst('like');s.react[id]={l:'like',r:[],t:new Date().toISOString().slice(0,10)};s.saved=s.saved||[];if(!s.saved.includes(id)){s.saved.push(id);try{trk(id,'save')}catch(x){}}try{api('react',{postingId:id,level:'like',reasons:[],ctx:Object.assign(ctxOf(id,'passed'),{from:'no'})}).catch(()=>{})}catch(x){}queueSave();render()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-swl],[data-swr],[data-swdone]');if(!b)return;const c=document.getElementById('swc');if(!c)return;const id=+c.dataset.sw;
  if(b.dataset.swl){const l=b.dataset.swl;c.style.transform=l==='like'?'translateX(120%) rotate(12deg)':l==='no'?'translateX(-120%) rotate(-12deg)':'translateY(-30px)';c.style.opacity=l==='maybe'?'.4':'0';setTimeout(()=>swSet(id,l),l==='no'?0:200);return}
@@ -676,7 +691,7 @@ const HK=['ans','exp','field','skills','wish','wishWhy','addR','noR','ind','loc'
 function histTrack(){try{if(screen==='result'&&!s.first){s.first={t:new Date().toISOString(),seen:Object.keys(s.react||{}).length};HK.forEach(k=>{if(s[k]!=null)s.first[k]=JSON.parse(JSON.stringify(s[k]))})}
  const snap=s._snap||{};let ch=0;s.hist=s.hist||[];HK.forEach(k=>{const v=JSON.stringify(s[k]==null?null:s[k]);if(snap[k]!==undefined&&snap[k]!==v){s.hist.push({t:new Date().toISOString(),k,from:JSON.parse(snap[k]),to:JSON.parse(v),via:(s.tab||'')+'/'+screen});ch=1}snap[k]=v});s._snap=snap;if(s.hist.length>400)s.hist=s.hist.slice(-400)}catch(e){}}
 function snapshot(){histTrack();const c=JSON.parse(JSON.stringify(s));delete c.logs;delete c.plans;delete c.pub;delete c.drafting;delete c.editing;delete c.joinMsg;delete c.isAdmin;delete c.vr;return {s:c,screen,f:flow===UPG?'U':'Q'}}
-function queueSave(){if(!ready)return;clearTimeout(saveT);saveT=setTimeout(()=>{api('save',{data:snapshot(),pub:s.pub||{}}).catch(e=>console.warn(e))},800)}
+function queueSave(){if(!ready)return;RK_DIRTY=true;clearTimeout(saveT);saveT=setTimeout(()=>{api('save',{data:snapshot(),pub:s.pub||{}}).then(()=>loadRank()).catch(e=>console.warn(e))},800)}
 async function boot(){
  $('#stage').innerHTML='<p class="why" style="padding:40px 4px;text-align:center">読み込み中…</p>';
  try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}
