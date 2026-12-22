@@ -756,7 +756,14 @@ const end=()=>{if(x0==null)return;x0=null;tags(0,0);const d1=document.querySelec
 st.addEventListener('touchend',end,{passive:true});st.addEventListener('touchcancel',end,{passive:true})})();
 const LIFF_ID='2013275584-PnYrj27e',API='https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api';
 let IDT=null,saveT=null,ready=false;
-async function api(action,extra){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-line-id-token':IDT},body:JSON.stringify({action,...(extra||{})})});if(r.status===401){liff.login({redirectUri:location.href});throw new Error('auth')}if(!r.ok)throw new Error('api '+r.status);return r.json()}
+/* IDトークンは約1時間で切れるが、LIFFは「ログイン中」のままなら新しいトークンに替えない。
+   先に logout してからログインし直す（しないと、ログイン画面から戻るたびに同じ期限切れで弾かれる） */
+let RELOG=false;
+function relogin(){if(RELOG)return true;let last=0;try{last=+sessionStorage.getItem('hm_rl')||0}catch(e){}if(Date.now()-last<20000)return false;RELOG=true;try{sessionStorage.setItem('hm_rl',Date.now())}catch(e){}
+ const q=new URLSearchParams(location.search),k=new URLSearchParams();for(const x of ['go','ev'])if(q.get(x))k.set(x,q.get(x));if(!k.get('go')&&GO0)k.set('go',GO0);const t=k.toString()?'?'+k:'';
+ const inApp=liff.isInClient();liff.logout();if(inApp)location.replace('https://liff.line.me/'+LIFF_ID+t);else liff.login({redirectUri:location.origin+location.pathname+t});return true}
+const tokenOld=()=>{try{const d=liff.getDecodedIDToken();return !d||d.exp*1000<Date.now()+60000}catch(e){return true}};
+async function api(action,extra){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-line-id-token':IDT},body:JSON.stringify({action,...(extra||{})})});if(r.status===401){relogin();throw new Error('auth')}if(!r.ok)throw new Error('api '+r.status);return r.json()}
 /* 回答の履歴（上書きで消さない）。最初の回答（募集を見る前）は first に一度だけ残す＝あとから取り直せないため */
 const HK=['ans','exp','field','skills','wish','wishWhy','addR','noR','ind','loc','goal','per','grad','major','fac'];
 function histTrack(){try{if(screen==='result'&&!s.first){s.first={t:new Date().toISOString(),seen:Object.keys(s.react||{}).length};HK.forEach(k=>{if(s[k]!=null)s.first[k]=JSON.parse(JSON.stringify(s[k]))})}
@@ -766,6 +773,7 @@ function queueSave(){if(!ready)return;RK_DIRTY=true;clearTimeout(saveT);saveT=se
 async function boot(){
  $('#stage').innerHTML='<p class="why" style="padding:40px 4px;text-align:center">読み込み中…</p>';
  try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}
+  if(tokenOld()&&relogin())return;
   IDT=liff.getIDToken();if(new URLSearchParams(location.search).get('go')==='admin'){sessionStorage.setItem('hm_idt',IDT);location.replace('admin.html');return}const d=await api('load');
   if(d.data&&d.data.s){const sv=d.data;Object.assign(s,sv.s);try{const SKM={"行き詰まった時に、「こうしたら？」と新しい案を出せる人": "うまくいかない時に、別のやり方を考えて出せる人", "みんなが流している時に、「ここおかしくない？」と気づける人": "おかしいと思ったことを、そのままにせず口に出せる人", "バラバラなチームを、ひとつにまとめられる人": "意見が分かれたチームを、ひとつにまとめられる人", "ゴールから逆算して、段取りを組める人": "締切から逆算して、やる順番を決められる人", "相手が本当に言いたいことを、引き出せる人": "質問しながら、相手の本音を引き出せる人", "チームの中で、今自分がやるべきことが分かる人": "チームの中で、自分の役割を見つけて動ける人", "プレッシャーの中でも、自分を保てる人": "緊張する場面でも、いつも通りに動ける人"};s.skills=(s.skills||[]).map(x=>SKM[x]||x)}catch(e){}if(!s.exp||s.ans.some(x=>x&&isNaN(+x))){s.ans=Array(12).fill(null);s.exp=Array(12).fill(null)}s.drafting=false;s.editing=false;screen=sv.screen||'intro';flow=sv.f==='U'?UPG:QUICK}
   s.pub=d.pub||{};s.logs=(d.logs||[]).map(l=>({id:l.id,t:l.body,src:l.src==='helmio'?'h':'u',ok:l.company_confirmed,d:l.detail||undefined,voices:(l.voices||[]).filter(v=>v.submitted_at)}));s.isAdmin=!!d.admin;REV=d.reviews||{};{const A=(d.postings||[]).map(p=>({id:p.id,company:p.company,title:p.title,spec:p.spec||{}}));POSTS=A.filter(p=>p.spec.kind!==SV_KIND);SURVEYS=A.filter(p=>p.spec.kind===SV_KIND)}try{const SKM2={"行き詰まった時に、「こうしたら？」と新しい案を出せる人": "うまくいかない時に、別のやり方を考えて出せる人", "みんなが流している時に、「ここおかしくない？」と気づける人": "おかしいと思ったことを、そのままにせず口に出せる人", "バラバラなチームを、ひとつにまとめられる人": "意見が分かれたチームを、ひとつにまとめられる人", "ゴールから逆算して、段取りを組める人": "締切から逆算して、やる順番を決められる人", "相手が本当に言いたいことを、引き出せる人": "質問しながら、相手の本音を引き出せる人", "チームの中で、今自分がやるべきことが分かる人": "チームの中で、自分の役割を見つけて動ける人", "プレッシャーの中でも、自分を保てる人": "緊張する場面でも、いつも通りに動ける人"};POSTS.forEach(p=>{if(Array.isArray(p.spec.learn))p.spec.learn=p.spec.learn.map(x=>SKM2[x]||x)})}catch(e){};
@@ -773,7 +781,7 @@ async function boot(){
   api('myOffers').then(r=>{OFFERS=(r&&r.offers)||[];if(OFFERS.length)render()}).catch(()=>{});const ev=new URLSearchParams(location.search).get('ev');if(ev){try{const j=await api('joinEvent',{code:ev});history.replaceState(null,'',location.pathname);if(j&&j.joined){if(!j.already){const d2=await api('load');s.plans=(d2.plans||[]).map(p=>({id:p.id,co:p.company,what:p.title||'',date:p.date||'',st:p.status,why:p.purpose||'',src:p.src||'self',post:p.posting_id||null}))}s.tab='log';s.lsub='plan';screen='result';s.joinMsg=j.already?'この活動はもう予定に入っています。':'「'+j.company+'」の活動を、HELMIO経由の予定に追加しました。'}}catch(e){alert('参加リンクが見つかりませんでした。')}}
   try{NEW_IDS=newIds(POSTS);const go=new URLSearchParams(location.search).get('go')||GO0;if(!go&&screen==='result'&&!s.editing){s.tab='find';s.sub='swipe'}if(['rec','log','club','survey','saved'].includes(go)){if(['result','club','plan','log','pref','vreq'].includes(screen)){screen='result';s.editing=false;s.tab=(go==='rec'||go==='survey'||go==='saved')?'find':go;if(go==='rec')s.sub='swipe';if(go==='survey')s.sub='survey';if(go==='saved')s.sub='saved'}history.replaceState(null,'',location.pathname)}}catch(e){}
   ready=true;render();
- }catch(e){console.error(e);$('#stage').innerHTML='<p class="why" style="padding:40px 4px">読み込めませんでした。LINEアプリから開き直してください。</p>'}
+ }catch(e){console.error(e);if(RELOG)return;$('#stage').innerHTML='<p class="why" style="padding:40px 4px">読み込めませんでした。LINEアプリから開き直してください。</p>'}
 }
 try{const sv=null;if(sv&&sv.s&&sv.screen&&sv.screen!=='intro'){Object.assign(s,sv.s);if(!s.exp||s.ans.some(x=>x&&isNaN(+x))){s.ans=Array(12).fill(null);s.exp=Array(12).fill(null)}s.drafting=false;screen=sv.screen;flow=sv.f==='U'?UPG:QUICK}}catch(e){}
 /* リッチメニューから開いたときの行き先（LIFFでは ?liff.state= に包まれて届くことがある） */
