@@ -230,8 +230,6 @@
 
   /* 外国語対応MCのうち局アナ出身の3名：言語タグの横に金のタグ */
   const KYOKUANA = ['mika-nakatani', 'eri-tanaka', 'riho-takeshita', 'kyo-takatsuki'];
-  /* 現役の局アナ：金のタグ「局アナ」 */
-  const KYOKUANA_NOW = [['minori-fujiwara', '局アナ']];
   /* ミス・ミセス系の受賞歴：同じ金のタグ */
   const PAGEANT = [['mitsuki-tomimoto', 'Mrs. Japan グランプリ'], ['mai-goudo', 'ミス・ユニバース静岡代表'], ['marina-araki', 'ミス慶應SFCコンテスト2015 グランプリ']];
   /* 日本語は当然なので言語タグから外す */
@@ -247,7 +245,7 @@
       st.textContent = '.talent-langs span.talent-langs__badge{background:#b18a43;color:#fff}.talent-card{display:flex;flex-direction:column;justify-content:flex-start}.talent-card>*{width:100%}';
       document.head.appendChild(st);
     }
-    const BADGES = KYOKUANA.map(id => [id, '局アナ出身']).concat(PAGEANT, KYOKUANA_NOW);
+    const BADGES = KYOKUANA.map(id => [id, '局アナ出身']).concat(PAGEANT);
     BADGES.forEach(([id, label]) => {
       let langs = document.querySelector(`#talentCards [data-talent-id="${id}"] .talent-langs`);
       if (!langs) {
