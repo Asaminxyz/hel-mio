@@ -1589,6 +1589,61 @@
  "youtube": [],
  "langs": [],
  "catch": "元福島テレビ アナウンサー。著名人が登壇する式典・展示会の司会"
+},
+{
+ "id": "minori-fujiwara",
+ "name": "藤原 美祈",
+ "kana": "ふじわら みのり",
+ "englishName": "MINORI FUJIWARA",
+ "pdf": "",
+ "cardImage": "talents/fujiwara-bust.jpg",
+ "photos": [
+  "talents/fujiwara-bust.jpg",
+  "talents/fujiwara-2.jpg",
+  "talents/fujiwara-1.jpg",
+  "talents/fujiwara-3.jpg"
+ ],
+ "summary": "NHK奈良放送局のリポーター。2026年4月から、平日夕方の「ならナビ」とNHK奈良FMのラジオに出演しています。番組のコーナー「うまいもの探し隊」では農家などを訪ね、作り手の方を取材。生まれも育ちも兵庫県で、初対面の方にも明るく自然に話しかける取材が持ち味です。",
+ "profile": {
+  "height": "160.7cm",
+  "birthplace": "兵庫県",
+  "bloodType": "",
+  "education": "",
+  "hobbies": "スポーツ観戦、運動、旅行",
+  "skills": "人見知りの方でも話しやすい雰囲気作り、体力",
+  "qualifications": "防災士、ニュース時事能力検定2級、普通自動車第一種運転免許"
+ },
+ "tags": [
+  "NHK奈良 リポーター",
+  "取材・リポート",
+  "地域イベント",
+  "テレビ・ラジオ"
+ ],
+ "careers": [
+  {
+   "category": "ゆかりの地",
+   "text": "奈良（NHK）／兵庫（出身）"
+  },
+  {
+   "category": "テレビ",
+   "text": "NHK奈良「ならナビ」リポーター（平日18:30〜、2026年4月〜）"
+  },
+  {
+   "category": "テレビ",
+   "text": "「うまいもの探し隊」宇陀市の菊芋農家を取材（前編・後編）"
+  },
+  {
+   "category": "テレビ",
+   "text": "地域で活動するスポーツチームの紹介"
+  },
+  {
+   "category": "ラジオ",
+   "text": "NHK奈良FM 出演（平日18:55〜）"
+  }
+ ],
+ "youtube": [],
+ "langs": [],
+ "catch": "NHK奈良「ならナビ」リポーター。兵庫出身の明るい取材"
 }
 ];
   /* プロMC・ナレーター枠 */

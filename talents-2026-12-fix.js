@@ -48,7 +48,7 @@
   /* 個別の修正 */
   const PATCH = {
     'asami-niijima': t => {
-      t.photos = ['niijima-suit.jpg', 'talents/niijima-mx.jpg', 'S__27672581_0.jpg', 'S__27672582_0.jpg'];
+      t.photos = ['S__27566083.jpg', 'talents/niijima-mx.jpg', 'S__27672581_0.jpg', 'S__27672582_0.jpg'];
       t.careers = (t.careers || []).map(c => c.text.startsWith('NHK地方局アナウンサー')
         ? { category: c.category, text: '元NHKキャスター（熊本・山梨）／朝のニュースキャスター・スポーツキャスター・報道フィールドキャスター' } : c);
       if (!t.careers.some(c => /TOKYO ?MX|東京MX/.test(c.text))) t.careers.push({ category: 'テレビ', text: '東京MX 阪急交通社リポーター' });
@@ -247,8 +247,15 @@
     }
     const BADGES = KYOKUANA.map(id => [id, '局アナ出身']).concat(PAGEANT);
     BADGES.forEach(([id, label]) => {
-      const langs = document.querySelector(`#talentCards [data-talent-id="${id}"] .talent-langs`);
-      if (!langs || langs.querySelector('.talent-langs__badge')) return;
+      let langs = document.querySelector(`#talentCards [data-talent-id="${id}"] .talent-langs`);
+      if (!langs) {
+        const name = document.querySelector(`#talentCards [data-talent-id="${id}"] .talent-name`);
+        if (!name) return;
+        langs = document.createElement('div');
+        langs.className = 'talent-langs';
+        name.insertAdjacentElement('afterend', langs);
+      }
+      if (langs.querySelector('.talent-langs__badge')) return;
       const span = document.createElement('span');
       span.className = 'talent-langs__badge';
       span.textContent = label;
@@ -256,7 +263,19 @@
     });
   };
 
-  const apply = () => { fixData(); fixCards(); addModels(); dropJapanese(); addBadges(); };
+  /* 放送局枠の並び：藤原を先頭、女性をまとめ、新島は女性の最後、男性はその後 */
+  const BROADCAST_ORDER = ['minori-fujiwara', 'fumi-murakami', 'yurie-imai', 'maiko-tojo', 'asuka-nakashima', 'airi-yamakita', 'aoi-tanaka', 'riho-matsuyama', 'asami-niijima', 'atsushi-ueda', 'mikitoshi-yamada', 'yutaro-yazaki'];
+  const orderBroadcast = () => {
+    const grid = document.querySelector('#broadcast-professionals-title')?.closest('.talent-group')?.querySelector('.talent-cards--group');
+    if (!grid) return;
+    const cards = BROADCAST_ORDER.map(id => grid.querySelector(`[data-talent-id="${id}"]`)).filter(Boolean);
+    const now = [...grid.querySelectorAll('.talent-card')].filter(c => BROADCAST_ORDER.includes(c.dataset.talentId));
+    if (now.every((c, i) => c === cards[i])) return;
+    cards.forEach(c => grid.appendChild(c));
+    [...grid.querySelectorAll('.talent-card')].filter(c => !BROADCAST_ORDER.includes(c.dataset.talentId)).forEach(c => grid.appendChild(c));
+  };
+
+  const apply = () => { fixData(); fixCards(); addModels(); dropJapanese(); addBadges(); orderBroadcast(); };
   const run = () => { apply(); [300, 700, 1200, 2000, 3000, 4000].forEach(ms => setTimeout(apply, ms)); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
   else run();
