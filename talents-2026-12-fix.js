@@ -265,7 +265,19 @@
     });
   };
 
-  const apply = () => { fixData(); fixCards(); addModels(); dropJapanese(); addBadges(); };
+  /* 放送局枠の並び：藤原を先頭、女性をまとめ、新島は女性の最後、男性はその後 */
+  const BROADCAST_ORDER = ['minori-fujiwara', 'fumi-murakami', 'yurie-imai', 'maiko-tojo', 'asuka-nakashima', 'airi-yamakita', 'aoi-tanaka', 'riho-matsuyama', 'asami-niijima', 'atsushi-ueda', 'mikitoshi-yamada', 'yutaro-yazaki'];
+  const orderBroadcast = () => {
+    const grid = document.querySelector('#broadcast-professionals-title')?.closest('.talent-group')?.querySelector('.talent-cards--group');
+    if (!grid) return;
+    const cards = BROADCAST_ORDER.map(id => grid.querySelector(`[data-talent-id="${id}"]`)).filter(Boolean);
+    const now = [...grid.querySelectorAll('.talent-card')].filter(c => BROADCAST_ORDER.includes(c.dataset.talentId));
+    if (now.every((c, i) => c === cards[i])) return;
+    cards.forEach(c => grid.appendChild(c));
+    [...grid.querySelectorAll('.talent-card')].filter(c => !BROADCAST_ORDER.includes(c.dataset.talentId)).forEach(c => grid.appendChild(c));
+  };
+
+  const apply = () => { fixData(); fixCards(); addModels(); dropJapanese(); addBadges(); orderBroadcast(); };
   const run = () => { apply(); [300, 700, 1200, 2000, 3000, 4000].forEach(ms => setTimeout(apply, ms)); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
   else run();
