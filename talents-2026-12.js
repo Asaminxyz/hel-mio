@@ -1622,7 +1622,7 @@
  "careers": [
   {
    "category": "ゆかりの地",
-   "text": "兵庫（出身）／奈良（NHK）"
+   "text": "奈良（NHK）／兵庫（出身）"
   },
   {
    "category": "テレビ",
