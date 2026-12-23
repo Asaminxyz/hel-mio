@@ -1344,7 +1344,7 @@
             'asami-niijima',
             '新島 麻生',
             'ASAMI NIIJIMA',
-            'niijima-suit.jpg',
+            'S__27566083.jpg',
             'スポーツとビジネスに強いアナウンサー'
           )}
 
