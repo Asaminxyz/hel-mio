@@ -3118,7 +3118,7 @@
 
       const response =
         await fetch(
-          'company.html',
+          'works.html',
           {
             cache: 'no-store'
           }
@@ -4966,7 +4966,7 @@
 
       const response =
         await fetch(
-          'company.html',
+          'works.html',
           {
             cache: 'no-store'
           }
@@ -8019,7 +8019,7 @@
 
       const response =
         await fetch(
-          'company.html',
+          'works.html',
           {
             cache: 'no-store'
           }
