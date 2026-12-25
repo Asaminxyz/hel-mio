@@ -34,6 +34,21 @@ h3{line-height:1.5;font-weight:900}
 .hero h1{font-size:clamp(31px,4.35vw,53px);line-height:1.32;font-weight:900;letter-spacing:-.025em}
 .hero .s{font-weight:700;font-size:clamp(16px,1.5vw,18px);margin:22px 0 28px}
 .hero .op{font-size:14px;font-weight:500;margin-top:16px}
+.viz{max-width:440px;margin:0 auto;position:relative;background:#f5f6f3;border-radius:28px;padding:24px 22px 18px}
+.viz .st{background:#fff;border:1px solid #d9dcd5;border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.viz .st b{width:100%;font-size:13px}.viz .st span{border:1px solid #d9dcd5;background:#fafbf8;border-radius:99px;padding:3px 12px;font-size:13.5px;font-weight:700}
+.viz .chs{display:flex;flex-wrap:wrap;gap:8px;max-height:160px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.viz .more2{display:block;width:100%;font-style:normal;font-size:11.5px;color:#62665e;margin-top:2px}
+.viz .ai{width:68px;height:68px;margin:22px auto;border-radius:50%;background:var(--lime);border:0;display:flex;align-items:center;justify-content:center;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:24px;position:relative}
+.viz .ai:before,.viz .ai:after{content:"";position:absolute;left:50%;border-left:1.5px solid #b9bdb3;height:22px}.viz .ai:before{bottom:100%}.viz .ai:after{top:100%}
+.viz .jobs{display:grid;gap:10px}
+.viz .jb{background:#fff;border:1px solid #d9dcd5;border-radius:14px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.5}
+.viz .jb{position:relative;padding-right:112px;font-size:14.5px}.viz .lk2{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;background:var(--lime);border:0;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.viz .jb small{display:block;font-size:11.5px;color:#62665e;font-weight:700}
+.viz .jb:nth-child(1){margin-right:30px}.viz .jb:nth-child(2){margin:0 15px}.viz .jb:nth-child(3){margin-left:30px}
+.viz .cap{text-align:center;margin:16px 0 0}.viz .cap span{background:var(--lime);padding:2px 8px;font-weight:800;font-size:16px}
+.viz .ex{display:block;text-align:center;font-size:11.5px;color:var(--sub);margin-top:10px}
+.hero .viz{width:100%;margin-bottom:44px}.vs.flush{padding-bottom:0}.ft .cd h3{font-size:18px;margin:12px 0 4px}@media(max-width:480px){.viz{padding:16px 14px}.viz .jobs .jb{margin:0;padding-right:16px}.viz .lk2{position:static;transform:none;display:inline-block;margin-top:4px}}
 /* phone */
 .ph{width:min(100%,350px);margin:0 auto;background:#fff;border:3px solid var(--ink);border-bottom:0;border-radius:38px 38px 0 0;padding:18px 16px 0}
 .ph .t{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding:0 4px 10px}.ph .t b{font:800 16px "Inter Tight",sans-serif}
@@ -110,13 +125,17 @@ footer{background:var(--ink);color:#cfcfca;padding:28px 0;font-size:13px}footer 
 <div class="bs"><a class="btn" href="#apply" data-k="intern">無料で掲載を申し込む</a><a class="btn w2" href="#apply" data-k="doc">資料を請求する</a></div>
 <p class="op">2027年2月15日 公開予定</p>
 </div>
-<div class="ph" role="img" aria-label="学生のスマホ画面のイメージ。広告業界を志望する学生に、機械メーカーの営業の仕事体験がおすすめされている">
-<div class="t"><b>HELMIO</b><span>広告業界を志望する学生の画面</span></div>
-<div class="cd"><div class="y"><small>おすすめの理由</small>「人の話を聞くのが好き」を使う仕事</div>
-<h3>人を増やさずに、工場の生産量を増やす方法を工場長に提案する</h3><p class="c">機械メーカー・法人営業</p>
-<div class="q"><small>届いた相談</small>「工場の生産量を増やしたい。でも、人は増やせない」</div></div>
-<div class="ac"><span><i>✕</i>今回はなし</span><span><i>？</i>気になる</span><span class="on"><i>♥</i>興味あり</span></div>
-</div></div></div>
+<div class="viz" aria-label="学生の興味から、まだ選んでいない業界の仕事とも出会うイメージ図">
+<div class="st"><b>学生</b><div class="chs"><span>段取りを組むのが得意</span><span>人の話を聞くのが好き</span><span>教育に興味がある</span><span>考えている業界：広告</span><span>成長を大事にしたい</span><span>チームで進める方が力が出る</span><span>経験：文化祭の実行委員</span><span>伸ばしたい力：締切から逆算して動く</span><span>オンラインでも参加したい</span><span>まだ試していない：データ分析</span></div><em class="more2">ほか、回答と経験の記録が続きます</em></div>
+<div class="ai">AI</div>
+<div class="jobs">
+<div class="jb"><small>機械メーカー・営業</small>工場の困りごとを聞いて提案<em class="lk2">♥ 興味あり 128</em></div>
+<div class="jb"><small>IT企業・企画</small>利用者の声から、アプリを良くする<em class="lk2">♥ 興味あり 215</em></div>
+<div class="jb"><small>教育サービス・教室運営</small>生徒に合う学習プランをつくる<em class="lk2">♥ 興味あり 102</em></div>
+</div>
+<p class="cap"><span><i style="font-style:normal;display:inline-block">まだ選んでいない業界の</i><i style="font-style:normal;display:inline-block">仕事とも、出会う</i></span></p>
+<span class="ex">イメージ図</span></div>
+</div></div>
 
 <div class="facts"><div class="w"><ul>
 <li><div class="num">0<small>円</small></div><p>原稿づくり・掲載・参加決定まで</p></li>
@@ -147,7 +166,13 @@ footer{background:var(--ink);color:#cfcfca;padding:28px 0;font-size:13px}footer 
 <section id="feature"><div class="w">
 <h2><span class="nb">HELMIOの</span><span class="nb">4つの特徴</span></h2>
 <div class="ft"><div class="tx"><span class="free">無料</span><h3><span class="nb">AIが、仕事との相性から</span><span class="nb">学生におすすめする</span></h3><p>職業心理学にもとづく質問への回答と、募集への反応から、AIが相性を照らし合わせます。学生には、なぜこの仕事なのかを理由つきで伝えます。</p><p>学生がまだ選んでいない業界の仕事も、おすすめに入ります。</p><p class="note">仕事に合った興味は、入社後の成果や離職と関係することが研究で報告されています（Van Iddekinge et al. 2011）。</p></div>
-<div class="vs l"><div class="st"><b>学生の回答</b><small>好きなこと</small><span class="p">人の話を聞く</span><span class="p">原因を突き止める</span><small>考えている業界</small><span class="p">広告</span></div><p style="text-align:center;font-weight:900;padding:10px 0">↓ 仕事の中身と照らし合わせる</p><div class="st"><small style="margin-top:0">まだ選んでいない業界から</small><b>機械メーカーの法人営業</b><div class="r" style="margin-top:10px">工場長に質問して、時間がかかっている作業を探す仕事です。「人の話を聞く」が生きます。</div></div><p class="note">イメージ図（架空の例）</p></div></div>
+<div class="vs l flush"><div class="ph" role="img" aria-label="学生のスマホ画面のイメージ。広告業界を志望する学生に、機械メーカーの営業の仕事体験がおすすめされている">
+<div class="t"><b>HELMIO</b><span>学生の画面（架空の例）</span></div>
+<div class="cd"><div class="y"><small>おすすめの理由</small>「人の話を聞くのが好き」を使う仕事</div>
+<h3>人を増やさずに、工場の生産量を増やす方法を工場長に提案する</h3><p class="c">機械メーカー・法人営業</p>
+<div class="q"><small>届いた相談</small>「工場の生産量を増やしたい。でも、人は増やせない」</div></div>
+<div class="ac"><span><i>✕</i>今回はなし</span><span><i>？</i>気になる</span><span class="on"><i>♥</i>興味あり</span></div>
+</div></div></div>
 <div class="ft wide"><div class="tx"><span class="free">無料</span><h3><span class="nb">求職者逆算PRのノウハウで</span><span class="nb">学生が集まる求人をつくる</span></h3><p>学生が知りたいことから逆算して、原稿を書き直します。公開は、御社の承認後です。</p></div>
 <div class="ba"><div class="bf"><span class="tg">よくある募集原稿</span><p>法人営業の仕事を体験する、課題解決型のグループワークです。実践的な営業体験を通じて提案力が身につきます。最後に社員からフィードバックがあります。</p><ul><li>誰が、何に困っているの</li><li>自分は何を調べて、何を決めるの</li><li>社員は自分の何を見てくれるの</li><li>どんな力がつき、何に生きるの</li></ul></div>
 <div class="af"><span class="tg">HELMIOが整えた原稿</span><h4>人を増やさずに、工場の生産量を増やす方法を工場長に提案する</h4><small>機械メーカーの法人営業｜仕事体験・1day・対面</small><dl><div><dt>あなたがやること</dt><dd>工場長役の社員に質問し、時間がかかっている作業を探す。限られた予算で、どの工程にどの機械を入れるかをチームで決めて提案</dd></div><div><dt>社員から受け取るもの</dt><dd>現役の営業社員が、一人ずつ質問の仕方と提案の根拠に助言</dd></div><div><dt>身につく力</dt><dd>相手がまだ言葉にしていない困りごとを質問で引き出す力／限られた条件の中で理由をつけて選ぶ力</dd></div><div><dt>ガクチカにできること</dt><dd>「工場長役への質問から作業の詰まりを見つけ、予算内の導入案をチームで提案した」</dd></div><div style="grid-column:1/-1"><dt>社会に出てから</dt><dd>お客さま対応、企画、社内の調整など、相手の話を聞いて提案するどの仕事でも生きます</dd></div></dl></div></div><p class="note" style="margin-top:14px">架空の例です。実際の原稿は、御社に確認した事実だけでつくります。</p></div>
