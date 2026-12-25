@@ -145,6 +145,9 @@ footer{background:var(--stone);margin-top:clamp(104px,12vw,176px);font-size:15px
 <label>ご相談内容 <span>（いくつでも）</span></label>
 <div class="kd">
 <label><input type="checkbox" name="k" value="intern" checked> インターン・仕事体験の掲載（無料）</label>
+<label><input type="checkbox" name="k" value="pr"> 採用広報（動画・記事・採用資料）</label>
+<label><input type="checkbox" name="k" value="speech"> 社員のプレゼン指導</label>
+<label><input type="checkbox" name="k" value="agency"> 人事・採用の代行</label>
 <label><input type="checkbox" name="k" value="sponsor"> 部活・学生団体への協賛（協賛金・物品・場所の貸し出し）</label>
 <label><input type="checkbox" name="k" value="talk"> 座談会・モニター・アンケートへの協力</label>
 <label><input type="checkbox" name="k" value="project"> 学生との共同企画</label>
@@ -157,7 +160,7 @@ footer{background:var(--stone);margin-top:clamp(104px,12vw,176px);font-size:15px
 <label for="a_tx">募集の文章 <span>（任意・社外に出してよい内容だけ）</span></label><textarea id="a_tx" rows="5" maxlength="8000"></textarea>
 </div>
 <div id="other_box" hidden>
-<label for="a_note">提供できること・ご希望 <span>（任意）</span></label><textarea id="a_note" rows="3" maxlength="1000" placeholder="例：土日に会議室（30名）を貸し出せます／自社製品を大会の景品に提供できます"></textarea>
+<label for="a_note"><b id="note_t">提供できること・ご希望</b> <span>（任意）</span></label><textarea id="a_note" rows="3" maxlength="1000" placeholder="例：土日に会議室（30名）を貸し出せます／自社製品を大会の景品に提供できます"></textarea>
 </div>
 <label for="a_want">つながりたい学生・団体 <span>（任意）</span></label><input id="a_want" maxlength="500" placeholder="例：体育会の部活、エンジニア系の学生団体、理系の学生、関西の大学">
 <div class="hp" aria-hidden="true"><label for="a_web">website</label><input id="a_web" tabindex="-1" autocomplete="off"></div>
@@ -178,11 +181,16 @@ const NEWS=[];
 if(NEWS.length){const L=document.getElementById('news_list');L.innerHTML=NEWS.map(n=>'<li><span>'+n.d+'</span><b>'+(n.u?'<a href="'+n.u+'" target="_blank" rel="noopener">'+n.t+'</a>':n.t)+'</b></li>').join('');document.getElementById('news').hidden=false}
 const $=id=>document.getElementById(id);
 const ks=()=>[...document.querySelectorAll('input[name=k]:checked')].map(x=>x.value);
-document.querySelectorAll('input[name=k]').forEach(x=>x.onchange=()=>{const k=ks();$('intern_box').hidden=!k.includes('intern');$('other_box').hidden=!k.some(v=>v!=='intern'&&v!=='doc');$('ai_note').hidden=!k.includes('intern')});
+// 採用広報・プレゼン指導・代行だけの相談では、自由欄の題と例を「ご相談の内容」に替える
+const HR=['pr','speech','agency'],NOTE_PH=$('a_note').placeholder;
+const noteOf=k=>{const v=k.filter(x=>x!=='intern'&&x!=='doc'),h=v.length>0&&v.every(x=>HR.includes(x));$('note_t').textContent=h?'ご相談の内容':'提供できること・ご希望';$('a_note').placeholder=h?'例：説明会で話す社員を、来月までに指導してほしい／採用ページを学生に伝わる内容に直したい':NOTE_PH};
+document.querySelectorAll('input[name=k]').forEach(x=>x.onchange=()=>{const k=ks();$('intern_box').hidden=!k.includes('intern');$('other_box').hidden=!k.some(v=>v!=='intern'&&v!=='doc');$('ai_note').hidden=!k.includes('intern');noteOf(k)});
 document.querySelectorAll('a[data-k]').forEach(a=>a.onclick=()=>{document.querySelectorAll('input[name=k]').forEach(x=>{x.checked=x.value===a.dataset.k;x.onchange()})});
+// 会社サイトの各サービスのボタン（/companies/?k=pr#apply など）から来たら、その相談を選んでおく
+{const v=new URLSearchParams(location.search).get('k'),l=[...document.querySelectorAll('input[name=k]')];if(l.some(x=>x.value===v))l.forEach(x=>{x.checked=x.value===v;x.onchange()})}
 $('f').onsubmit=async e=>{e.preventDefault();const er=$('err');er.hidden=true;
  const b={action:'companyApply',company:$('a_co').value.trim(),name:$('a_nm').value.trim(),email:$('a_em').value.trim(),url:$('a_url').value.trim(),job:$('a_job').value.trim(),text:($('a_job').value.trim()?'職種：'+$('a_job').value.trim()+'\n':'')+$('a_tx').value.trim(),kinds:ks(),want:$('a_want').value.trim(),note:$('a_note').value.trim(),website:$('a_web').value};
- const msg=b.kinds.includes('intern')&&!b.job?'職種を入れてください（例：営業）':!b.company?'会社・団体名を入れてください':!b.name?'ご担当者名を入れてください':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)?'メールアドレスをご確認ください':!b.kinds.length?'ご相談内容を1つ以上選んでください':b.kinds.includes('intern')&&b.url&&!/^https?:\/\/\S+$/.test(b.url)?'URLは https:// から入れてください':b.kinds.includes('intern')&&!b.url&&b.text.length<30?'募集ページのURLか、募集の文章（30字以上）を入れてください':'';
+ const msg=b.kinds.includes('intern')&&!b.job?'インターン掲載の職種を入れてください（例：営業）。掲載が不要な場合は、上の「インターン・仕事体験の掲載」のチェックを外してください':!b.company?'会社・団体名を入れてください':!b.name?'ご担当者名を入れてください':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)?'メールアドレスをご確認ください':!b.kinds.length?'ご相談内容を1つ以上選んでください':b.kinds.includes('intern')&&b.url&&!/^https?:\/\/\S+$/.test(b.url)?'URLは https:// から入れてください':b.kinds.includes('intern')&&!b.url&&b.text.length<30?'募集ページのURLか、募集の文章（30字以上）を入れてください':'';
  if(msg){er.textContent=msg;er.hidden=false;return}
  if(PREVIEW){er.textContent='見本のため、送信はされません。入力の確認までは本番と同じです。';er.hidden=false;return}
  const go=$('go');go.disabled=true;go.textContent='送信中…';
