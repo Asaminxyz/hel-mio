@@ -64,11 +64,8 @@ h3{line-height:1.5;font-weight:900}
 .pr .num{font-size:clamp(60px,7vw,84px);line-height:1;}.pr .num small{font-size:.45em;margin-left:2px}
 .pr .m{height:10px;background:#e7e9e1;margin:14px 0 18px}.pr .m i{display:block;height:100%;background:var(--ink)}
 .pr h3{font-size:21px;margin-bottom:6px}.pr p{color:var(--sub);font-size:15.5px}
-.turn{margin-top:52px;font-size:clamp(20px,2.6vw,28px);font-weight:900;line-height:1.6}.turn span{background:linear-gradient(transparent 60%,var(--lime) 60%)}
-/* effects */
-.ef{display:grid;gap:14px;margin-top:40px}@media(min-width:820px){.ef{grid-template-columns:repeat(3,1fr)}}
-.ef li{background:#fff;border-radius:20px;padding:28px 26px}.ef .fr{display:block;font-size:13.5px;font-weight:700;color:var(--sub)}.ef .fr:after{content:"";display:block;width:0;border:7px solid transparent;border-top-color:var(--ink);border-bottom:0;margin:10px 0 12px}
-.ef h3{font-size:22px;margin-bottom:8px}.ef p{font-size:15.5px;color:var(--sub)}
+.pr .so{font-size:20px;font-weight:900;line-height:1.5;color:var(--ink);margin-bottom:8px;word-break:auto-phrase}.pr .so:before{content:"";display:block;width:0;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0;margin:0 0 14px}@media(min-width:820px){.pr li{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0}}
+.stu{background:var(--lime);border-radius:20px;padding:22px 28px;margin-top:44px;display:grid;gap:8px 32px;align-items:center}@media(min-width:700px){.stu{grid-template-columns:auto 1fr}}.stu .num{font-size:56px;line-height:1.1}.stu small{font-size:.5em}.stu b{display:block;word-break:auto-phrase;font-size:19px}
 .cta{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin-top:44px}.cta>p{font-weight:900;font-size:20px;line-height:1.6}
 /* features */
 .ft{display:grid;gap:28px;padding:clamp(40px,5vw,64px) 0;border-top:2px solid var(--ink)}.ft:first-of-type{margin-top:44px}
@@ -144,22 +141,14 @@ footer{background:var(--ink);color:#cfcfca;padding:28px 0;font-size:13px}footer 
 </ul></div></div>
 
 <section><div class="w">
-<h2><span class="nb">学生と企業のすれ違いは、</span><span class="nb">伝え方で起きています</span></h2>
+<h2><span class="nb">企業のインターンの悩み、</span><span class="nb">上位3つに答えます</span></h2>
 <ul class="pr">
-<li><div class="num">62.8<small>%</small></div><div class="m"><i style="width:62.8%"></i></div><h3>学生が集まらない</h3><p>企業がインターンの問題点に挙げた1位は「母集団（エントリー数）の不足」でした。</p></li>
-<li><div class="num">45.7<small>%</small></div><div class="m"><i style="width:45.7%"></i></div><h3>学生も、選び方が分からない</h3><p>応募先を探す学生の悩みの1位は「自分に合う業界・企業がわからない」。社名や条件だけでは、仕事の違いが見えません。</p></li>
-<li><div class="num">56.9<small>%</small></div><div class="m"><i style="width:56.9%"></i></div><h3>伝え方を磨く時間がない</h3><p>新卒採用の担当部署が1〜2人の企業の割合です。専任の担当者がいない企業も56.1%あります。</p></li>
+<li><h3>母集団（エントリー数）の不足</h3><div class="num">62.8<small>%</small></div><div class="m"><i style="width:62.8%"></i></div><p class="so">御社を検索していない学生にも届ける</p><p>社名や業界で探していない学生にも、志望業界が決まる前の大学1年生にも、募集を紹介します。</p></li>
+<li><h3>マンパワー不足</h3><div class="num">33.3<small>%</small></div><div class="m"><i style="width:33.3%"></i></div><p class="so">募集URLを送るだけで、原稿はHELMIOがつくる</p><p>応募の受付も、反応のまとめもHELMIOが行います。新卒採用の担当部署が1〜2人の企業は56.9%。少ない人数でも始められます。</p></li>
+<li><h3>企業の知名度がない</h3><div class="num">28.2<small>%</small></div><div class="m"><i style="width:28.2%"></i></div><p class="so">学生の興味と仕事内容から出会いをつくる</p><p>誰の、どんな課題に向き合い、何を決めるのか。社名を知らなくても、参加する姿を想像できる原稿にします。</p></li>
 </ul>
-<p class="note" style="margin-top:28px">出典：マイナビ <a href="https://career-research.mynavi.jp/reserch/20260722_112587/">2027年卒 企業新卒採用活動調査</a>（2026年6月）／<a href="https://career-research.mynavi.jp/reserch/20260521_110730/">2028年卒 大学生キャリア意向調査 4月</a>（n=1,587、複数回答）／<a href="https://career-research.mynavi.jp/reserch/20251107_104128/">2026年卒 企業新卒内定状況調査</a>（部署の人数 n=1,427、1人22.9%と2人34.0%の合計。専任担当 n=1,349）</p>
-</div></section>
-
-<section class="soft"><div class="w">
-<h2><span class="nb">掲載すると変わる、</span><span class="nb">3つのこと</span></h2>
-<ul class="ef">
-<li><span class="fr">社名で検索されるのを待つ</span><h3>御社を知らない学生と出会える</h3><p>社名や業界で探していない学生にも、志望業界が決まる前の大学1年生にも、仕事との相性から募集を紹介します。</p></li>
-<li><span class="fr">「課題解決型ワーク」と書いて終わる</span><h3>仕事の面白さが伝わる</h3><p>誰の、どんな課題に向き合い、何を決めるのか。学生が参加する姿を想像できる原稿にします。</p></li>
-<li><span class="fr">原稿も分析も、担当者が抱える</span><h3>手間をかけずに始められる</h3><p>募集ページのURLを送るだけ。原稿づくりも、応募の受付も、反応のまとめもHELMIOが行います。</p></li>
-</ul>
+<div class="stu"><p><span class="num">45.7<small>%</small></span></p><p><b>学生も、選び方が分かりません。</b>応募先を探す学生の悩みの1位は「自分に合う業界・企業がわからない」。学生と企業のすれ違いは、伝え方で起きています。</p></div>
+<p class="note" style="margin-top:28px">出典：マイナビ <a href="https://career-research.mynavi.jp/reserch/20260722_112587/">2027年卒 企業新卒採用活動調査</a>（2026年6月、インターンシップにおける問題点 n=2,045、複数回答）／<a href="https://career-research.mynavi.jp/reserch/20251107_104128/">2026年卒 企業新卒内定状況調査</a>（部署の人数 n=1,427、1人22.9%と2人34.0%の合計）／<a href="https://career-research.mynavi.jp/reserch/20260521_110730/">2028年卒 大学生キャリア意向調査 4月</a>（n=1,587、複数回答）</p>
 <div class="cta"><p>掲載も、原稿も、レポートも、すべて無料です。</p><div class="bs"><a class="btn" href="#apply" data-k="intern">無料で掲載を申し込む</a><a class="btn w2" href="#apply" data-k="doc">資料を請求する</a></div></div>
 </div></section>
 
