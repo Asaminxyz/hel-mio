@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HELMIO 企業向けサービス紹介</title>
+<meta name="claude:search" content="インターン・仕事体験の募集を無料で掲載できるサービスの、企業向け紹介ページ。課題、できること、特徴、料金、流れ、よくある質問、申し込みフォームの順に読める。黄緑と黒のランディングページ。">
+<meta name="description" content="AIで、学生の可能性と出会うべき仕事をつなぐ。インターン・仕事体験の原稿づくり・掲載・反応レポートは無料です。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--sub:#55564f;--soft:#f3f4ef;--lime:#c7f83d;--line:#d9dcd3}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}h1,h2,h3,p,dl,dd,ol,ul{margin:0}ol,ul{padding:0;list-style:none}img{max-width:100%;height:auto;display:block}h1,h2,h3,h4,.cta>p,.msg,.lead,summary,.kd label{word-break:auto-phrase;text-wrap:pretty}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}.num{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.03em}
+.nb{display:inline-block}
+:focus-visible{outline:3px solid #111;outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.logo{font:800 22px "Inter Tight",sans-serif;letter-spacing:-.02em;text-decoration:none}
+header nav{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:700}header nav a{text-decoration:none;white-space:nowrap}
+header .lk{display:none}@media(min-width:900px){header .lk{display:inline}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:10px 28px;font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;text-decoration:none;cursor:pointer}
+.btn:hover{background:#333}.btn.w2{background:#fff;color:var(--ink)}.btn.w2:hover{background:var(--soft)}.btn.lm{background:var(--lime);border-color:var(--lime);color:var(--ink)}.btn.lm:hover{background:#b5ea1f}.btn.sm{min-height:44px;padding:6px 18px;font-size:14px}
+.bs{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:clamp(64px,8vw,104px) 0}
+h2{font-size:clamp(27px,4vw,42px);line-height:1.4;font-weight:900;letter-spacing:-.01em}
+h3{line-height:1.5;font-weight:900}
+.lead{font-size:17px;color:var(--sub);max-width:680px;margin-top:16px}.note{font-size:13px;color:var(--sub);line-height:1.75}
+.soft{background:var(--soft)}
+/* hero */
+.hero{background:var(--lime);padding:clamp(36px,5vw,68px) 0 0}
+.hero .w{display:grid;gap:36px}@media(min-width:940px){.hero .w{grid-template-columns:1.12fr .88fr;align-items:end}.hero .tx{padding-bottom:72px;align-self:center}}
+.hero .k{font-weight:700;font-size:14px;margin-bottom:16px}
+.hero h1{font-size:clamp(31px,4.35vw,53px);line-height:1.32;font-weight:900;letter-spacing:-.025em}
+.hero .s{font-weight:700;font-size:clamp(16px,1.5vw,18px);margin:22px 0 28px}
+.hero .op{font-size:14px;font-weight:500;margin-top:16px}
+/* phone */
+.ph{width:min(100%,350px);margin:0 auto;background:#fff;border:3px solid var(--ink);border-bottom:0;border-radius:38px 38px 0 0;padding:18px 16px 0}
+.ph .t{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding:0 4px 10px}.ph .t b{font:800 16px "Inter Tight",sans-serif}
+.cd{border:2px solid var(--ink);border-radius:22px;padding:12px 14px 14px;box-shadow:5px 5px 0 var(--ink);background:#fff}
+.cd .y{background:var(--lime);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;line-height:1.6}.cd .y small{display:block;font-size:12px}
+.cd h3{font-size:18px;margin:12px 0 4px}.cd .c{font-size:12.5px;color:var(--sub)}
+.cd .q{border:1.5px solid var(--ink);border-left:7px solid var(--lime);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.65;margin-top:10px;font-weight:500}.cd .q small{display:block;font-size:12px;color:var(--sub)}
+.ac{display:flex;justify-content:center;gap:12px;padding:16px 0 18px}.ac span{width:78px;height:78px;border:2px solid var(--ink);border-radius:50%;display:grid;place-content:center;text-align:center;font-size:11.5px;font-weight:700;line-height:1.35;box-shadow:0 4px 0 var(--ink);background:#fff}.ac i{font-style:normal;font-size:20px;line-height:1.1}.ac .on{background:var(--lime)}
+/* facts */
+.facts{background:var(--ink);color:#fff;padding:34px 0}.facts ul{display:grid;gap:22px}@media(min-width:760px){.facts ul{grid-template-columns:repeat(3,1fr);gap:0}.facts li+li{border-left:1px solid #555;padding-left:32px}}
+.facts .num{font-size:52px;line-height:1.1;color:var(--lime)}.facts .num small{font:900 22px "Zen Kaku Gothic New",sans-serif;letter-spacing:0;margin-left:4px}.facts p{font-weight:700;font-size:15px;margin-top:4px}
+/* problems */
+.pr{display:grid;gap:36px;margin-top:44px}@media(min-width:820px){.pr{grid-template-columns:repeat(3,1fr);gap:40px}}
+.pr .num{font-size:clamp(60px,7vw,84px);line-height:1;}.pr .num small{font-size:.45em;margin-left:2px}
+.pr .m{height:10px;background:#e7e9e1;margin:14px 0 18px}.pr .m i{display:block;height:100%;background:var(--ink)}
+.pr h3{font-size:21px;margin-bottom:6px}.pr p{color:var(--sub);font-size:15.5px}
+.turn{margin-top:52px;font-size:clamp(20px,2.6vw,28px);font-weight:900;line-height:1.6}.turn span{background:linear-gradient(transparent 60%,var(--lime) 60%)}
+/* effects */
+.ef{display:grid;gap:14px;margin-top:40px}@media(min-width:820px){.ef{grid-template-columns:repeat(3,1fr)}}
+.ef li{background:#fff;border-radius:20px;padding:28px 26px}.ef .fr{display:block;font-size:13.5px;font-weight:700;color:var(--sub)}.ef .fr:after{content:"";display:block;width:0;border:7px solid transparent;border-top-color:var(--ink);border-bottom:0;margin:10px 0 12px}
+.ef h3{font-size:22px;margin-bottom:8px}.ef p{font-size:15.5px;color:var(--sub)}
+.cta{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin-top:44px}.cta>p{font-weight:900;font-size:20px;line-height:1.6}
+/* features */
+.ft{display:grid;gap:28px;padding:clamp(40px,5vw,64px) 0;border-top:2px solid var(--ink)}.ft:first-of-type{margin-top:44px}
+@media(min-width:900px){.ft{grid-template-columns:1fr 1fr;gap:64px;align-items:center}.ft.r>.tx{order:2}}
+.ft h3{font-size:clamp(23px,2.8vw,31px);margin-bottom:14px}.ft .tx p+p{margin-top:12px}.ft .free{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;font-size:13px;font-weight:700;padding:2px 14px;margin-bottom:12px}
+.vs{background:var(--soft);border-radius:26px;padding:clamp(18px,3vw,34px)}.vs>.note{text-align:center;margin-top:14px}
+.vs.l{background:var(--lime)}.vs.l>.note{color:var(--ink)}
+.wide{display:block!important}.wide .tx{max-width:760px}.wide .ba{margin-top:32px}
+.ba{display:grid;gap:18px}@media(min-width:900px){.ba{grid-template-columns:.72fr 1.28fr;align-items:stretch}}
+.bf,.af{border-radius:20px;padding:24px}.bf{background:var(--soft)}.af{border:3px solid var(--ink)}
+.tg{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 13px;border:1.5px solid var(--ink)}.af .tg{background:var(--lime);border-color:var(--lime)}
+.bf p{font-size:15px;margin-top:12px}.bf ul{margin-top:18px;padding-top:14px;border-top:1.5px solid #c9ccc2;font-size:14.5px}.bf li:before{content:"？";font-weight:900;margin-right:4px}
+.af h4{margin:12px 0 2px;font-size:clamp(19px,2.2vw,24px);line-height:1.5;font-weight:900}.af h4+small{color:var(--sub);font-size:13px}
+.af dl{display:grid;gap:14px 26px;margin-top:16px;font-size:14.5px;line-height:1.75}@media(min-width:640px){.af dl{grid-template-columns:1fr 1fr}}.af dl div{border-top:2px solid var(--ink);padding-top:8px}.af dt{font-weight:900}
+.st{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:18px 18px 20px;font-size:14px}.st>b{font-size:17px}.st small{display:block;color:var(--sub);font-size:13px;margin:10px 0 4px}
+.st span.p{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:1px 12px;font-size:13px;margin:0 4px 5px 0}.st .r{background:var(--soft);border-radius:10px;padding:8px 12px}
+.st .go{display:block;background:var(--ink);color:#fff;text-align:center;border-radius:99px;font-weight:700;padding:9px;margin-top:14px}
+.rp{background:#fff;border-radius:20px;padding:20px 22px}.rp b{font-size:16px}.rp dl{display:grid;gap:9px;margin-top:12px}.rp dl div{display:grid;grid-template-columns:9.4em 1fr 2.8em;gap:10px;align-items:center;font-size:13.5px}.rp dl i{display:block;height:14px;background:#bfc3b8}.rp dl div:first-child i{background:var(--ink)}.rp dd:last-child{text-align:right;font-weight:700}
+.rp .k{display:flex;gap:22px;margin-bottom:16px;padding-bottom:14px;border-bottom:1.5px solid var(--line)}.rp .k span{font-size:13px;font-weight:700;line-height:1.4}.rp .k .num{display:block;font-size:32px;line-height:1.15}
+/* price */
+.price{background:var(--ink);color:#fff}.price .g{display:grid;gap:36px}@media(min-width:900px){.price .g{grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}}
+.price .big{font-size:clamp(110px,17vw,200px);line-height:.95;color:var(--lime)}.price .big small{font:900 .3em "Zen Kaku Gothic New",sans-serif;margin-left:6px}
+.price li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #4b4b4b;padding:10px 0;font-weight:700}.price li span:last-child{color:var(--lime)}
+.price .y{margin-top:36px;padding-top:26px;border-top:1px solid #4b4b4b;display:grid;gap:22px 64px;color:#d8d9d2;font-size:15px}@media(min-width:900px){.price .y{grid-template-columns:1fr 1fr}}.price .y b{display:block;color:#fff;font-size:17px}
+/* steps */
+.sp{display:grid;margin-top:40px}.sp li{display:grid;grid-template-columns:54px 1fr;gap:18px;padding-bottom:26px;position:relative}.sp li:not(:last-child):before{content:"";position:absolute;left:26px;top:54px;bottom:0;border-left:2px solid var(--ink)}
+.sp .num{width:54px;height:54px;border-radius:50%;background:var(--lime);display:grid;place-content:center;font-size:22px}.sp b{font-size:19px;display:block;line-height:1.5}.sp p{color:var(--sub);font-size:15px}.sp .who{font-size:13px;font-weight:700}
+@media(min-width:960px){.sp{grid-template-columns:repeat(5,1fr);gap:20px}.sp li{display:block;padding:0}.sp li:not(:last-child):before{left:62px;right:-12px;top:27px;bottom:auto;border-left:0;border-top:2px solid var(--ink)}.sp .num{margin-bottom:14px}}
+.when{background:var(--lime);border-radius:20px;padding:22px 26px;margin-top:40px}.when b{font-size:18px}
+/* others */
+.ot{display:grid;gap:0;margin-top:34px;border-top:2px solid var(--ink)}.ot li{display:grid;gap:4px 40px;padding:22px 0;border-bottom:1px solid #c9ccc2}@media(min-width:820px){.ot li{grid-template-columns:300px 1fr}}.ot h3{font-size:19px}.ot p{color:var(--sub)}
+/* people */
+.me{display:grid;gap:32px}@media(min-width:860px){.me{grid-template-columns:320px 1fr;gap:60px;align-items:center}}.me img{border-radius:22px;width:100%;max-width:320px}.me .tx p{margin-top:16px}.me .cr{font-size:14px;color:var(--sub)}.me .msg{font-size:clamp(19px,2.3vw,24px);font-weight:900;line-height:1.75}
+details{border-bottom:1.5px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:17px 0}summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-weight:900}details[open] summary:after{content:"－"}details p,details ul{padding:0 0 18px;color:var(--sub)}details li:before{content:"・"}
+.form{border:2px solid var(--ink);border-radius:22px;padding:clamp(18px,3vw,28px);background:#fff;max-width:720px;margin-top:28px}
+.form label{display:block;font-weight:700;margin:16px 0 6px}.form label:first-child{margin-top:0}.form label span{font-weight:400;color:var(--sub);font-size:13px}
+.form input,.form textarea,#l_em{width:100%;font:inherit;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;background:#fff}.or{font-size:13px;color:var(--sub);margin-top:8px}
+.kd label{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0;padding:6px 0}.kd input{width:20px;height:20px;flex:none;margin-top:5px;accent-color:#111}
+.err{color:#b00020;font-weight:700;font-size:14px;margin-top:12px}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{border-radius:22px;padding:24px;background:var(--lime);max-width:720px;font-weight:700;margin-top:28px}
+table{border-collapse:collapse;max-width:760px;width:100%;margin-top:24px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:12px 8px 12px 0;vertical-align:top}th{width:7.5em;color:var(--sub);font-weight:700}
+#login{padding:44px 0;border-top:1px solid var(--line)}#lf{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#l_em{flex:1 1 240px;width:auto}
+footer{background:var(--ink);color:#cfcfca;padding:28px 0;font-size:13px}footer .w{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}footer a{text-decoration:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#top">HELMIO</a><nav><a class="lk" href="#feature">特徴</a><a class="lk" href="#price">料金</a><a class="lk" href="#flow">流れ</a><a class="lk" href="#faq">よくある質問</a><a class="lk" href="#login">企業マイページ</a><a class="btn sm" href="#apply" data-k="intern">無料で申し込む</a></nav></div></header>
+<main id="top">
+<div class="hero"><div class="w">
+<div class="tx">
+<p class="k"><span class="nb">インターン・仕事体験の</span><span class="nb">初期掲載企業を募集しています</span></p>
+<h1><span class="nb">AIで、学生の可能性と</span><br><span class="nb">出会うべき仕事を</span><span class="nb">つなぐ</span></h1>
+<p class="s"><span class="nb">入社後の活躍や定着とも関係する</span><span class="nb">『仕事との相性』を、</span><br><span class="nb">職業心理学と行動データから</span><span class="nb">AIで照らし合わせる</span></p>
+<div class="bs"><a class="btn" href="#apply" data-k="intern">無料で掲載を申し込む</a><a class="btn w2" href="#apply" data-k="doc">資料を請求する</a></div>
+<p class="op">2027年2月15日 公開予定</p>
+</div>
+<div class="ph" role="img" aria-label="学生のスマホ画面のイメージ。広告業界を志望する学生に、機械メーカーの営業の仕事体験がおすすめされている">
+<div class="t"><b>HELMIO</b><span>広告業界を志望する学生の画面</span></div>
+<div class="cd"><div class="y"><small>おすすめの理由</small>「人の話を聞くのが好き」を使う仕事</div>
+<h3>人を増やさずに、工場の生産量を増やす方法を工場長に提案する</h3><p class="c">機械メーカー・法人営業</p>
+<div class="q"><small>届いた相談</small>「工場の生産量を増やしたい。でも、人は増やせない」</div></div>
+<div class="ac"><span><i>✕</i>今回はなし</span><span><i>？</i>気になる</span><span class="on"><i>♥</i>興味あり</span></div>
+</div></div></div>
+
+<div class="facts"><div class="w"><ul>
+<li><div class="num">0<small>円</small></div><p>原稿づくり・掲載・参加決定まで</p></li>
+<li><div class="num">1<small>件のURLから</small></div><p>今の募集ページを送るだけで始められる</p></li>
+<li><div class="num">1<small>か月後</small></div><p>学生の反応が、簡易レポートで届く</p></li>
+</ul></div></div>
+
+<section><div class="w">
+<h2><span class="nb">学生と企業のすれ違いは、</span><span class="nb">伝え方で起きています</span></h2>
+<ul class="pr">
+<li><div class="num">62.8<small>%</small></div><div class="m"><i style="width:62.8%"></i></div><h3>学生が集まらない</h3><p>企業がインターンの問題点に挙げた1位は「母集団（エントリー数）の不足」でした。</p></li>
+<li><div class="num">45.7<small>%</small></div><div class="m"><i style="width:45.7%"></i></div><h3>学生も、選び方が分からない</h3><p>応募先を探す学生の悩みの1位は「自分に合う業界・企業がわからない」。社名や条件だけでは、仕事の違いが見えません。</p></li>
+<li><div class="num">56.9<small>%</small></div><div class="m"><i style="width:56.9%"></i></div><h3>伝え方を磨く時間がない</h3><p>新卒採用の担当部署が1〜2人の企業の割合です。専任の担当者がいない企業も56.1%あります。</p></li>
+</ul>
+<p class="note" style="margin-top:28px">出典：マイナビ <a href="https://career-research.mynavi.jp/reserch/20260722_112587/">2027年卒 企業新卒採用活動調査</a>（2026年6月）／<a href="https://career-research.mynavi.jp/reserch/20260521_110730/">2028年卒 大学生キャリア意向調査 4月</a>（n=1,587、複数回答）／<a href="https://career-research.mynavi.jp/reserch/20251107_104128/">2026年卒 企業新卒内定状況調査</a>（部署の人数 n=1,427、1人22.9%と2人34.0%の合計。専任担当 n=1,349）</p>
+</div></section>
+
+<section class="soft"><div class="w">
+<h2><span class="nb">掲載すると変わる、</span><span class="nb">3つのこと</span></h2>
+<ul class="ef">
+<li><span class="fr">社名で検索されるのを待つ</span><h3>御社を知らない学生と出会える</h3><p>社名や業界で探していない学生にも、志望業界が決まる前の大学1年生にも、仕事との相性から募集を紹介します。</p></li>
+<li><span class="fr">「課題解決型ワーク」と書いて終わる</span><h3>仕事の面白さが伝わる</h3><p>誰の、どんな課題に向き合い、何を決めるのか。学生が参加する姿を想像できる原稿にします。</p></li>
+<li><span class="fr">原稿も分析も、担当者が抱える</span><h3>手間をかけずに始められる</h3><p>募集ページのURLを送るだけ。原稿づくりも、応募の受付も、反応のまとめもHELMIOが行います。</p></li>
+</ul>
+<div class="cta"><p>掲載も、原稿も、レポートも、すべて無料です。</p><div class="bs"><a class="btn" href="#apply" data-k="intern">無料で掲載を申し込む</a><a class="btn w2" href="#apply" data-k="doc">資料を請求する</a></div></div>
+</div></section>
+
+<section id="feature"><div class="w">
+<h2><span class="nb">HELMIOの</span><span class="nb">4つの特徴</span></h2>
+<div class="ft"><div class="tx"><span class="free">無料</span><h3><span class="nb">AIが、仕事との相性から</span><span class="nb">学生におすすめする</span></h3><p>職業心理学にもとづく質問への回答と、募集への反応から、AIが相性を照らし合わせます。学生には、なぜこの仕事なのかを理由つきで伝えます。</p><p>学生がまだ選んでいない業界の仕事も、おすすめに入ります。</p><p class="note">仕事に合った興味は、入社後の成果や離職と関係することが研究で報告されています（Van Iddekinge et al. 2011）。</p></div>
+<div class="vs l"><div class="st"><b>学生の回答</b><small>好きなこと</small><span class="p">人の話を聞く</span><span class="p">原因を突き止める</span><small>考えている業界</small><span class="p">広告</span></div><p style="text-align:center;font-weight:900;padding:10px 0">↓ 仕事の中身と照らし合わせる</p><div class="st"><small style="margin-top:0">まだ選んでいない業界から</small><b>機械メーカーの法人営業</b><div class="r" style="margin-top:10px">工場長に質問して、時間がかかっている作業を探す仕事です。「人の話を聞く」が生きます。</div></div><p class="note">イメージ図（架空の例）</p></div></div>
+<div class="ft wide"><div class="tx"><span class="free">無料</span><h3><span class="nb">求職者逆算PRのノウハウで</span><span class="nb">学生が集まる求人をつくる</span></h3><p>学生が知りたいことから逆算して、原稿を書き直します。公開は、御社の承認後です。</p></div>
+<div class="ba"><div class="bf"><span class="tg">よくある募集原稿</span><p>法人営業の仕事を体験する、課題解決型のグループワークです。実践的な営業体験を通じて提案力が身につきます。最後に社員からフィードバックがあります。</p><ul><li>誰が、何に困っているの</li><li>自分は何を調べて、何を決めるの</li><li>社員は自分の何を見てくれるの</li><li>どんな力がつき、何に生きるの</li></ul></div>
+<div class="af"><span class="tg">HELMIOが整えた原稿</span><h4>人を増やさずに、工場の生産量を増やす方法を工場長に提案する</h4><small>機械メーカーの法人営業｜仕事体験・1day・対面</small><dl><div><dt>あなたがやること</dt><dd>工場長役の社員に質問し、時間がかかっている作業を探す。限られた予算で、どの工程にどの機械を入れるかをチームで決めて提案</dd></div><div><dt>社員から受け取るもの</dt><dd>現役の営業社員が、一人ずつ質問の仕方と提案の根拠に助言</dd></div><div><dt>身につく力</dt><dd>相手がまだ言葉にしていない困りごとを質問で引き出す力／限られた条件の中で理由をつけて選ぶ力</dd></div><div><dt>ガクチカにできること</dt><dd>「工場長役への質問から作業の詰まりを見つけ、予算内の導入案をチームで提案した」</dd></div><div style="grid-column:1/-1"><dt>社会に出てから</dt><dd>お客さま対応、企画、社内の調整など、相手の話を聞いて提案するどの仕事でも生きます</dd></div></dl></div></div><p class="note" style="margin-top:14px">架空の例です。実際の原稿は、御社に確認した事実だけでつくります。</p></div>
+<div class="ft r"><div class="tx"><span class="free">無料</span><h3><span class="nb">待つだけでなく、</span><span class="nb">御社からお誘いを送れる</span></h3><p>興味・関心分野・経験の記録・卒業年度で学生を探し、募集へのお誘いを送れます。お誘いのあとは、学生が応募し、面談でお互いの相性を確かめる流れです。</p><p class="note">募集を公開中の企業が使えます。見られるのは、お誘いの受け取りをオンにした学生が公開した項目だけです。名前・連絡先・大学名は表示しません。</p></div>
+<div class="vs"><div class="st"><b>2029年卒・経済学部</b><small>好きなこと</small><span class="p">データや情報を集めて、原因を突き止める</span><span class="p">人を説得して、周りを巻き込む</span><small>やってみたい仕事</small>データを使って売り方を考える仕事<small>経験の記録</small><div class="r">部の新歓で、SNSの投稿時間を変えて問い合わせを2倍にした</div><span class="go">お誘いを送る</span></div><p class="note">画面のイメージ（架空の学生）</p></div></div>
+<div class="ft" style="padding-bottom:0"><div class="tx"><span class="free">無料</span><h3><span class="nb">選ばれなかった理由まで</span><span class="nb">分かる</span></h3><p>何人が興味を持ち、なぜ見送ったのか。掲載の約1か月後に、簡易レポートでお届けします。学生個人が分からない集計だけを載せます。</p><p>採用サイトや説明会まで見直す詳しい分析・改善のご提案は、有料で承ります（提供予定）。</p><p><a href="https://hel-mio.com/companies/report-sample.html" style="font-weight:700">レポートの見本を見る</a></p></div>
+<div class="vs l"><div class="rp"><div class="k"><span><i class="num" style="font-style:normal">320</i>見た</span><span><i class="num" style="font-style:normal">41</i>興味あり</span><span><i class="num" style="font-style:normal">118</i>今回はなし</span></div><b>「今回はなし」の理由</b><dl><div><dt>内容がピンとこない</dt><dd><i style="width:100%"></i></dd><dd>38%</dd></div><div><dt>日程の都合</dt><dd><i style="width:71%"></i></dd><dd>27%</dd></div><div><dt>業界のイメージ</dt><dd><i style="width:55%"></i></dd><dd>21%</dd></div><div><dt>場所が遠い</dt><dd><i style="width:47%"></i></dd><dd>18%</dd></div></dl></div><p class="note">見本（数字は架空・理由は複数回答）</p></div></div>
+</div></section>
+
+<section class="price" id="price"><div class="w">
+<div class="g"><div><h2><span class="nb">原稿作成から</span><span class="nb">参加決定まで</span></h2><p class="num big">0<small>円</small></p></div>
+<ul><li><span>初期費用</span><span>0円</span></li><li><span>募集原稿の作成</span><span>0円</span></li><li><span>掲載・おすすめへの表示</span><span>0円</span></li><li><span>学生へのお誘い</span><span>0円</span></li><li><span>応募の受付</span><span>0円</span></li><li><span>反応の簡易レポート</span><span>0円</span></li><li><span>参加決定時の成果報酬</span><span>0円</span></li></ul></div>
+<div class="y"><p><b>なぜ無料なのですか</b>HELMIOの収益源は、企業の採用マーケティング支援と、採用広報の企画・制作です。多くの学生がいろいろな仕事に出会えるよう、掲載は無料にしています。</p><p><b>あとから有料になりませんか</b>有料のサービスはすべて任意です。無料掲載から有料契約に自動で切り替わることはありません。</p></div>
+</div></section>
+
+<section id="flow"><div class="w">
+<h2>掲載までの流れ</h2>
+<ol class="sp">
+<li><span class="num">1</span><div><span class="who">御社</span><b>申し込む</b><p>会社名と募集ページのURL、職種を入れます。</p></div></li>
+<li><span class="num">2</span><div><span class="who">HELMIO</span><b>原稿をつくる</b><p>AIがその場で下書きし、HELMIOが確認して整えます。</p></div></li>
+<li><span class="num">3</span><div><span class="who">御社</span><b>確認・承認する</b><p>専用リンクで内容を確かめ、直したいところを直せます。</p></div></li>
+<li><span class="num">4</span><div><span class="who">HELMIO</span><b>公開・応募の受付</b><p>応募の内容は、ご担当者のメールへすぐに届きます。</p></div></li>
+<li><span class="num">5</span><div><span class="who">HELMIO</span><b>反応をレポート</b><p>約1か月後に、学生の反応をまとめてお届けします。</p></div></li>
+</ol>
+<div class="when"><b>2月15日の公開時から掲載する場合</b><p>1月31日までにお申し込みください。2月10日までにご承認いただいた募集から公開します。2月1日以降も随時受け付けます。</p></div>
+<div class="cta"><p>まずは、募集のURLを1件送ってください。</p><div class="bs"><a class="btn" href="#apply" data-k="intern">無料で掲載を申し込む</a><a class="btn w2" href="#apply" data-k="doc">資料を請求する</a></div></div>
+</div></section>
+
+<section class="soft"><div class="w">
+<h2><span class="nb">インターン以外にも、</span><span class="nb">学生と出会う方法</span></h2>
+<ul class="ot"><li><h3>部活・学生団体への協賛</h3><p>協賛金、物品の提供、練習や活動の場所の貸し出しなど。団体の活動を通して、御社の名前と仕事を知ってもらえます。協賛のおつなぎにHELMIOの手数料はかかりません。</p></li><li><h3>座談会・調査への協力</h3><p>社員との座談会や、商品・サービスのモニター、アンケートに学生が参加します。謝礼は、御社から参加した学生や団体へお支払いいただく形です。</p></li><li><h3>学生との共同企画</h3><p>御社の課題に、学生チームが取り組む企画です。内容と進め方はご相談のうえで決めます。</p></li></ul>
+<p style="margin-top:28px"><a class="btn w2" href="#apply" data-k="sponsor">協賛・協力を相談する</a></p>
+</div></section>
+
+<section><div class="w me"><img src="niijima.jpg" width="720" height="806" alt="代表取締役 新島麻生"><div class="tx"><h2><span class="nb">社名だけでは、</span><span class="nb">仕事の違いは分からなかった</span></h2>
+<p>就活でも、転職活動でも、社名や条件だけでは仕事の違いが分かりませんでした。今も多くの学生から「情報は多いけれど、結局何をしているのか分からない」という声をよく聞きます。</p>
+<p class="msg">学生には、想像していなかった仕事との出会いを。企業には、自社の仕事に可能性を感じる学生との出会いを。</p>
+<p><b>株式会社HELMIO 代表取締役　新島 麻生</b></p><p class="cr" style="margin-top:2px">NHK地方局アナウンサー、教育・医療スタートアップのマーケティング責任者（採用広報も担当）、マーケティング支援会社を経て、HELMIOを設立。</p></div></div></section>
+
+<section id="faq" class="soft"><div class="w"><h2 style="margin-bottom:20px">よくある質問</h2>
+<details><summary>費用はかかりますか？</summary><p>すべて無料です。</p></details>
+<details><summary>学生の応募は、どこに届きますか？</summary><p>学生がHELMIOの応募フォームに入力した内容（氏名・メール・大学・卒業予定年など）を、HELMIOが加工せずにそのまま、ご担当者のメールへすぐにお送りします。そのあとのご連絡は、学生と直接お願いします。</p></details>
+<details><summary>学生の個人情報はもらえますか？</summary><p>学生が御社の募集に応募したときだけ、本人が応募フォームに入力した氏名・連絡先などをお送りします。応募していない学生の情報や、学生の自己理解の回答はお渡ししません。レポートは、個人が分からない人数の集計です。</p></details>
+<details><summary>どんな募集を載せられますか？</summary><p>職場見学・1日体験、数日の仕事体験、共同プロジェクト、長期インターン（有給）などです。社員との座談会やアンケートは「座談会・調査への協力」としてお受けします。オンラインの募集も載せられます。</p></details>
+<details><summary>有料のサービスはありますか？</summary><ul><li>仕事体験の企画づくり（学生インサイトから、仕事体験の内容を御社と一緒に設計します）</li><li>得られたデータを活用した、採用広報の支援</li></ul></details>
+<details><summary>AIに送った内容は、学習に使われますか？</summary><p>原稿の下書きには OpenAI のAPIを、送った内容を学習に使わない設定で利用しています。</p></details>
+<details><summary>協賛や場所の提供だけでも相談できますか？</summary><p>はい。申込フォームの「ご相談内容」で協賛・協力を選び、できることを書いてください。HELMIOから、合いそうな学生団体をご相談します。</p></details>
+<details><summary>掲載をやめたいときは？</summary><p>御社専用のリンクにある「募集を終了する」を押すと、すぐに学生に表示されなくなります。</p></details>
+
+</div></section>
+
+<section id="apply"><div class="w"><h2>申し込む・相談する</h2>
+<p class="lead" style="margin-bottom:26px">送信後、3営業日以内にHELMIOからメールでご連絡します。分からない項目は空欄で大丈夫です。インターンの掲載は、HELMIOから御社専用の確認リンクをメールでお送りします。</p>
+<div id="fbox">
+<form class="form" id="f" novalidate>
+<label for="a_co">会社・団体名</label><input id="a_co" maxlength="200" autocomplete="organization" required>
+<label for="a_nm">ご担当者名</label><input id="a_nm" maxlength="100" autocomplete="name" required>
+<label for="a_em">メールアドレス</label><input id="a_em" type="email" maxlength="200" autocomplete="email" required>
+<label>ご相談内容 <span>（いくつでも）</span></label>
+<div class="kd">
+<label><input type="checkbox" name="k" value="intern" checked> インターン・仕事体験の掲載（無料）</label>
+<label><input type="checkbox" name="k" value="sponsor"> 部活・学生団体への協賛（協賛金・物品・場所の貸し出し）</label>
+<label><input type="checkbox" name="k" value="talk"> 座談会・モニター・アンケートへの協力</label>
+<label><input type="checkbox" name="k" value="project"> 学生との共同企画</label>
+<label><input type="checkbox" name="k" value="doc"> サービス資料がほしい（HELMIOからメールでお送りします）</label>
+</div>
+<div id="intern_box">
+<label for="a_url">募集ページのURL</label><input id="a_url" type="url" maxlength="500" placeholder="https://">
+<label for="a_job">職種</label><input id="a_job" maxlength="40" placeholder="例：営業、商品企画、エンジニア">
+<p class="or">URLがない場合は、下に募集の文章を貼ってください。</p>
+<label for="a_tx">募集の文章 <span>（任意・社外に出してよい内容だけ）</span></label><textarea id="a_tx" rows="5" maxlength="8000"></textarea>
+</div>
+<div id="other_box" hidden>
+<label for="a_note">提供できること・ご希望 <span>（任意）</span></label><textarea id="a_note" rows="3" maxlength="1000" placeholder="例：土日に会議室（30名）を貸し出せます／自社製品を大会の景品に提供できます"></textarea>
+</div>
+<label for="a_want">つながりたい学生・団体 <span>（任意）</span></label><input id="a_want" maxlength="500" placeholder="例：体育会の部活、エンジニア系の学生団体、理系の学生、関西の大学">
+<div class="hp" aria-hidden="true"><label for="a_web">website</label><input id="a_web" tabindex="-1" autocomplete="off"></div>
+<p class="note">ご担当者名・メールアドレスは、掲載とご相談の連絡にだけ使い、学生には公開しません（<a href="https://hel-mio.com/karte/privacy.html#company">プライバシーポリシー</a>）。<span id="ai_note">募集の文章は、原稿の下書きのためにAI（OpenAI）が読みます。</span></p>
+<p class="err" id="err" hidden></p>
+<button class="btn" type="submit" id="go" style="margin-top:14px;width:100%">送信する</button>
+</form></div>
+<p class="note">ご質問は <a href="mailto:info@hel-mio.com">info@hel-mio.com</a> まで。</p>
+
+</div></section>
+<section id="company" style="padding-top:0"><div class="w"><h2>運営会社</h2>
+<table class="co"><tr><th>会社名</th><td>株式会社HELMIO</td></tr><tr><th>所在地</th><td>〒107-0062 東京都港区南青山3丁目1番36号 青山丸竹ビル6F</td></tr><tr><th>代表取締役</th><td>新島 麻生</td></tr><tr><th>設立</th><td>2026年11月</td></tr><tr><th>取引銀行</th><td>みずほ銀行</td></tr><tr><th>事業内容</th><td>新卒採用のマーケティング支援、学生と企業のマッチングサービスの運営</td></tr><tr><th>お問い合わせ</th><td><a href="mailto:info@hel-mio.com">info@hel-mio.com</a></td></tr></table>
+</div></section>
+</main>
+<section id="login"><div class="w" style="max-width:560px">
+<h2 style="font-size:22px;margin:0 0 8px">企業マイページ</h2>
+<p style="font-size:14px;margin:0 0 14px">お申し込みのときのメールアドレスを入れてください。原稿の確認・修正、学生へのお誘いができるページの入口を、メールでお送りします。パスワードはありません。</p>
+<form id="lf" style="display:flex;gap:8px;flex-wrap:wrap"><input id="l_em" type="email" maxlength="200" autocomplete="email" placeholder="you@example.co.jp" required style="flex:1 1 240px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;font:inherit"><button class="btn" id="l_go" type="submit">入口のリンクを受け取る</button></form>
+<p id="l_msg" style="font-size:13px;margin:10px 0 0" hidden></p>
+</div></section>
+<footer><div class="w"><span>運営：株式会社HELMIO</span><nav><a href="https://hel-mio.com/students/">学生の方へ</a><a href="https://hel-mio.com/karte/privacy.html">プライバシーポリシー</a><a href="mailto:info@hel-mio.com">お問い合わせ</a></nav></div></footer>
+<script>
+// hel-mio.com 以外（見本）では送信しない
+const PREVIEW=!/(^|\.)hel-mio\.com$/.test(location.hostname);
+const API='https://qqvcrpilftxbqszodanu.supabase.co/functions/v1/karte-api';
+const $=id=>document.getElementById(id);
+const ks=()=>[...document.querySelectorAll('input[name=k]:checked')].map(x=>x.value);
+document.querySelectorAll('input[name=k]').forEach(x=>x.onchange=()=>{const k=ks();$('intern_box').hidden=!k.includes('intern');$('other_box').hidden=!k.some(v=>v!=='intern'&&v!=='doc');$('ai_note').hidden=!k.includes('intern')});
+document.querySelectorAll('a[data-k]').forEach(a=>a.onclick=()=>{document.querySelectorAll('input[name=k]').forEach(x=>{x.checked=x.value===a.dataset.k;x.onchange()})});
+$('f').onsubmit=async e=>{e.preventDefault();const er=$('err');er.hidden=true;
+ const b={action:'companyApply',company:$('a_co').value.trim(),name:$('a_nm').value.trim(),email:$('a_em').value.trim(),url:$('a_url').value.trim(),job:$('a_job').value.trim(),text:($('a_job').value.trim()?'職種：'+$('a_job').value.trim()+'\n':'')+$('a_tx').value.trim(),kinds:ks(),want:$('a_want').value.trim(),note:$('a_note').value.trim(),website:$('a_web').value};
+ const msg=b.kinds.includes('intern')&&!b.job?'職種を入れてください（例：営業）':!b.company?'会社・団体名を入れてください':!b.name?'ご担当者名を入れてください':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)?'メールアドレスをご確認ください':!b.kinds.length?'ご相談内容を1つ以上選んでください':b.kinds.includes('intern')&&b.url&&!/^https?:\/\/\S+$/.test(b.url)?'URLは https:// から入れてください':b.kinds.includes('intern')&&!b.url&&b.text.length<30?'募集ページのURLか、募集の文章（30字以上）を入れてください':'';
+ if(msg){er.textContent=msg;er.hidden=false;return}
+ if(PREVIEW){er.textContent='見本のため、送信はされません。入力の確認までは本番と同じです。';er.hidden=false;return}
+ const go=$('go');go.disabled=true;go.textContent='送信中…';
+ try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+  if(r.status===429)throw 429;if(!r.ok)throw r.status;let TK='';try{TK=(await r.json()).t||''}catch(e){}
+  $('fbox').innerHTML='<div class="done">'+(b.kinds.length===1&&b.kinds[0]==='doc'?'':'お申し込みありがとうございます。<br>')+(b.kinds.length===1&&b.kinds[0]==='doc'?'資料のご請求ありがとうございます。<br>内容を確認し、3営業日以内に '+b.email.replace(/[<>&"]/g,'')+' あてにサービス資料をお送りします。':b.kinds.includes('intern')?(TK?'続けて、企業マイページでAIが原稿をつくります。<br><a class="btn" style="margin-top:14px;display:inline-block" href="https://hel-mio.com/karte/company.html?t='+encodeURIComponent(TK)+'&auto=1">企業マイページで原稿をつくる</a><br><small style="display:block;margin-top:10px">同じリンクを '+b.email.replace(/[<>&"]/g,'')+' あてにもお送りしました。ご承認いただくまで、学生に公開されることはありません。</small>':'HELMIOが原稿をつくり、御社専用の確認リンクを '+b.email.replace(/[<>&"]/g,'')+' あてにお送りします。ご承認いただくまで、学生に公開されることはありません。'):'内容を確認し、3営業日以内にHELMIOから '+b.email.replace(/[<>&"]/g,'')+' あてにご連絡します。')+'</div>'}
+ catch(x){go.disabled=false;go.textContent='送信する';er.textContent=x===429?'送信が集中しています。時間をおいてお試しいただくか、メールでご連絡ください。':'送信できませんでした。時間をおいてお試しいただくか、メールでご連絡ください。';er.hidden=false}};
+$('lf').onsubmit=async e=>{e.preventDefault();const em=$('l_em').value.trim(),M=$('l_msg'),g=$('l_go');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){M.textContent='メールアドレスをご確認ください';M.hidden=false;return}if(PREVIEW){M.textContent='見本のため、送信はされません。';M.hidden=false;return}g.disabled=true;try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'companyLinks',email:em})});if(!r.ok)throw 0;M.textContent='お申し込みのあるメールアドレスでしたら、入口のリンクをお送りしました。数分たっても届かない場合は、迷惑メールフォルダをご確認いただくか、info@hel-mio.com までご連絡ください。'}catch(x){M.textContent='送信できませんでした。時間をおいてお試しください。';g.disabled=false}M.hidden=false};
+</script>
+</body></html>
+
