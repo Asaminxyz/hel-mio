@@ -996,5 +996,6 @@ try{const sv=null;if(sv&&sv.s&&sv.screen&&sv.screen!=='intro'){Object.assign(s,s
 const GO0=(()=>{try{const q=new URLSearchParams(location.search);let g=q.get('go');if(!g&&q.get('liff.state')){const st=decodeURIComponent(q.get('liff.state'));g=new URLSearchParams(st.includes('?')?st.split('?')[1]:st).get('go')}return g||''}catch(e){return ''}})();
 boot();
 </script>
+<script>if(location.hash==='#log'){const go=()=>{if(!ready){setTimeout(go,60);return}s.gy=s.gy||2029;s.plans=[{id:9,co:'サンプル精機',what:'展示会の来場者に聞く1日インターン',date:lgDay(new Date(Date.now()-3*864e5)),st:'参加予定',post:3,src:'helmio'}];s.tab='log';s.lsub='rec';screen='result';render()};go()}</script>
 </body>
 </html>
